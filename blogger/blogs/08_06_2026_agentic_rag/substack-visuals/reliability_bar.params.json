@@ -1,0 +1,15 @@
+{
+  "type": "bar",
+  "title": "Factuality Comparison",
+  "output": "/Users/msp/repo/agentforge/blogger/output/substack-visuals/reliability_bar.png",
+  "data": [
+    {
+      "label": "Vanilla RAG",
+      "value": 56.2
+    },
+    {
+      "label": "Agentic RAG",
+      "value": 90.1
+    }
+  ]
+}

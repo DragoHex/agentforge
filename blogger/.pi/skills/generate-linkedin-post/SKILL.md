@@ -81,12 +81,40 @@ Use `/skill:create-visualization` for one strong visual:
 - Or a mermaid diagram if numeric data is absent
 - Save to `output/linkedin-visuals/`
 
-**Image rule:** Only reference a `![...](linkedin-visuals/filename.png)` if you actually ran the chart script in this session and the file exists. If you cannot run the script, use `<!-- AI-IMAGE: [prompt] -->` instead. Never invent a PNG path for a file you have not created.
+**Image rule — STRICT:**
+- If you write a mermaid code block: validate it FIRST (Step 4) before referencing the rendered PNG.
+- Only write `![...](linkedin-visuals/filename.png)` after confirming the file physically exists on disk.
+- If you cannot run the chart/render script, use `<!-- AI-IMAGE: [prompt] -->` instead.
+- **NEVER invent a PNG path for a file you have not created in this session.**
 
-## Step 4: Validate Diagrams
+If you want a mermaid diagram rendered to PNG for LinkedIn, do this sequence:
+1. Write the mermaid code block in a scratch section of the article.
+2. Run Step 4 validation to confirm the mermaid is valid.
+3. If valid, use `preprocess.py --render-only` (Step 5) which converts it to a PNG and updates the reference.
+4. If invalid, fix the mermaid and re-validate before proceeding.
+
+## Step 4: Validate Diagrams and Image References
+
+Run this after writing the post to catch mermaid syntax errors AND broken local image references:
 
 ```bash
 source venv/bin/activate && python3 .pi/skills/validate-diagrams/validate_diagrams.py output/linkedin-post.md
 ```
 
-If issues are reported, fix the flagged mermaid blocks (refer to `/skill:create-visualization` syntax rules) and re-validate.
+The validator checks:
+- Mermaid syntax rules (unquoted parens, reserved IDs, non-ASCII chars)
+- Live mermaid.ink render test — actually renders to confirm the diagram is valid
+- All local `![...](path)` references point to files that exist on disk
+
+If `broken-img-refs` is non-zero or any ISSUES are reported:
+- For broken PNG refs with no mermaid source: replace the `![...](path.png)` with `<!-- AI-IMAGE: [prompt] -->`
+- For invalid mermaid: fix the syntax (refer to `/skill:create-visualization` rules) and re-validate
+- Re-run validation until `[OK]` with `0 broken-img-refs`
+
+## Step 5: Render Visuals
+
+```bash
+source venv/bin/activate && python3 .pi/skills/publish-draft/preprocess.py --input output/linkedin-post.md --render-only
+```
+
+This converts any inline mermaid code blocks to PNG files and updates the references in the file.

@@ -1,0 +1,21 @@
+sequenceDiagram
+    participant User
+    participant PWA as Frontend (PWA)
+    participant API as Backend (FastAPI)
+    participant DB as ChromaDB (Vector Store)
+    participant LLM as Local LLM Engine
+    participant Tool as Local Tools (Bash, Web Scraper)
+
+    User->>PWA: Submit Prompt/Command
+    PWA->>API: REST/WebSocket Request
+    API->>DB: Search Context (RAG)
+    DB-->>API: Return Historical Context
+    API->>LLM: Context + Prompt + Tools
+    LLM-->>API: Intermediate Output w/ Tags
+    API->>Tool: Execute Tool Request (e.g., bash)
+    Tool->>Tool: Execute Local Operation
+    Tool-->>API: Return Raw Output (Text/Data)
+    API->>LLM: Raw Output + Context
+    LLM-->>API: Final Synthesized Response
+    API-->>PWA: Streamed Text Response
+    PWA->>User: Display Result

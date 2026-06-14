@@ -1,0 +1,6 @@
+{
+  "type": "bar",
+  "title": "Accuracy Percentage Comparison",
+  "output": "/Users/msp/repo/agentforge/blogger/output/teaching-visuals/reliability_bar.png",
+  "data_file": "/Users/msp/repo/agentforge/blogger/output/teaching-visuals/accuracy_data.json"
+}

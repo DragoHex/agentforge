@@ -1,0 +1,1 @@
+<!-- AI-IMAGE: A conceptual data visualization showing a linear sequence (Vanilla RAG) failing to connect key points across separated text chunks versus a highly interconnected network graph structure (GraphRAG/RAPTOR) successfully tracing causal relationships between nodes and concepts -->

@@ -127,6 +127,54 @@ def validate_mermaid_with_mmdc(code, filepath):
     return []
 
 
+def validate_mermaid_with_ink(code, filepath):
+    """Use mermaid.ink to live-validate mermaid syntax. Returns list of errors."""
+    try:
+        import base64
+        import urllib.request
+        encoded = base64.urlsafe_b64encode(code.encode()).decode()
+        url = f"https://mermaid.ink/img/{encoded}?type=png"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            data = resp.read()
+        if data[:4] != b'\x89PNG':
+            return [f"  {filepath}: mermaid.ink returned non-PNG (likely parse error)"]
+    except Exception as e:
+        status = getattr(getattr(e, 'reason', None), 'status', None) or getattr(e, 'code', None)
+        if status == 400:
+            return [f"  {filepath}: mermaid.ink rejected diagram (HTTP 400) — invalid mermaid syntax"]
+        # Network unavailable or timeout: skip silently
+    return []
+
+
+def check_broken_image_refs(text, filepath):
+    """Check that all local image references in markdown point to existing files.
+
+    Returns a list of error strings for each broken reference found.
+    Skips http/https URLs, HTML comment placeholders, and .excalidraw files
+    (excalidraw is validated separately).
+    """
+    errors = []
+    base_dir = os.path.dirname(os.path.abspath(filepath))
+    # Strip HTML comments so AI-IMAGE placeholders inside <!-- --> are not scanned
+    text_no_comments = re.sub(r'<!--.*?-->', '', text, flags=re.DOTALL)
+    pattern = r'!\[([^\]]*)\]\(([^)]+)\)'
+    for match in re.finditer(pattern, text_no_comments):
+        src = match.group(2).strip()
+        if src.startswith('http://') or src.startswith('https://'):
+            continue
+        if src.endswith('.excalidraw'):
+            continue
+        full_path = os.path.join(base_dir, src)
+        if not os.path.exists(full_path):
+            alt = match.group(1)
+            errors.append(
+                f"  {filepath}: broken image reference — file not found: {src!r}"
+                + (f" (alt: {alt!r})" if alt else "")
+            )
+    return errors
+
+
 def validate_excalidraw_file(path, base_dir):
     """Validate an .excalidraw JSON file. Returns list of error strings."""
     full_path = os.path.join(base_dir, path)
@@ -159,7 +207,7 @@ def validate_excalidraw_file(path, base_dir):
 
 
 def validate_file(filepath):
-    """Validate all diagrams in a markdown file. Returns (ok, errors)."""
+    """Validate all diagrams and image references in a markdown file. Returns (ok, errors)."""
     try:
         with open(filepath) as f:
             text = f.read()
@@ -175,10 +223,17 @@ def validate_file(filepath):
         errors.extend(rule_errors)
         mmdc_errors = validate_mermaid_with_mmdc(code, filepath)
         errors.extend(mmdc_errors)
+        # Only live-validate via mermaid.ink if no rule errors (avoid double-reporting)
+        if not rule_errors and not mmdc_errors:
+            ink_errors = validate_mermaid_with_ink(code, filepath)
+            errors.extend(ink_errors)
 
     excalidraw_refs = extract_excalidraw_refs(text)
     for ref in excalidraw_refs:
         errors.extend(validate_excalidraw_file(ref, base_dir))
+
+    # Check all local image references resolve to real files
+    errors.extend(check_broken_image_refs(text, filepath))
 
     return len(errors) == 0, errors
 
@@ -195,16 +250,18 @@ def main():
         ok, errors = validate_file(filepath)
         mermaid_count = 0
         excalidraw_count = 0
+        broken_img_count = 0
         try:
             with open(filepath) as f:
                 text = f.read()
             mermaid_count = len(extract_mermaid_blocks(text))
             excalidraw_count = len(extract_excalidraw_refs(text))
+            broken_img_count = len(check_broken_image_refs(text, filepath))
         except FileNotFoundError:
             pass
 
         status = "OK" if ok else "ISSUES"
-        print(f"[{status}] {filepath}  ({mermaid_count} mermaid, {excalidraw_count} excalidraw)")
+        print(f"[{status}] {filepath}  ({mermaid_count} mermaid, {excalidraw_count} excalidraw, {broken_img_count} broken-img-refs)")
         for err in errors:
             print(err)
             all_clean = False

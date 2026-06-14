@@ -1,0 +1,15 @@
+{
+  "type": "bar",
+  "title": "Retrieval Accuracy by Architecture",
+  "output": "/Users/msp/repo/agentforge/blogger/output/linkedin-visuals/reliability_bar.png",
+  "data": [
+    {
+      "label": "Vanilla RAG",
+      "value": 67.2
+    },
+    {
+      "label": "Agentic Research Dept.",
+      "value": 90.1
+    }
+  ]
+}
