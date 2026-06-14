@@ -80,13 +80,25 @@ Use `/skill:create-visualization` for:
 
 **Image rule:** Mermaid diagrams must be embedded as fenced ` ```mermaid ``` ` code blocks — never as `.mermaid` file references. Only reference a `![...](path.png)` if you actually ran a script in this session that created that file. If you cannot run a script, use `<!-- AI-IMAGE: [prompt] -->` instead.
 
-## Step 4: Validate Diagrams
+## Step 4: Validate Diagrams and Image References
+
+Run this after generating visuals:
 
 ```bash
 source venv/bin/activate && python3 .pi/skills/validate-diagrams/validate_diagrams.py output/teaching-article.md
 ```
 
-If issues are reported, fix the flagged mermaid blocks (refer to `/skill:create-visualization` syntax rules) and re-validate.
+The validator now checks three things:
+- Mermaid syntax rules (unquoted parens, reserved node IDs, non-ASCII chars)
+- Live mermaid.ink render test — actually renders each mermaid block to confirm validity
+- All local `![...](path)` references point to files that exist on disk
+
+If `broken-img-refs` is non-zero or mermaid issues are reported:
+- For broken PNG refs: either run the chart script to produce the file, or replace with `<!-- AI-IMAGE: [prompt] -->`
+- For invalid mermaid: fix the syntax following `/skill:create-visualization` rules, then re-validate
+- Re-run validation until `[OK]` with `0 broken-img-refs`
+
+**Never reference a local image path that does not exist on disk.**
 
 ## Step 5: Chain
 

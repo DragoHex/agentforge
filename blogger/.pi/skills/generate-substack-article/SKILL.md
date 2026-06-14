@@ -14,7 +14,7 @@ Check in order. Use the first that exists:
 
 ## Step 2: Write the Article
 
-Target: **1500–2500 words**. Adhere to every writing constraint in the system prompt.
+The teaching article includes different methods for RAG. Don't skip any of the methods at all. Keep it well structured. Adhere to every writing constraint in the system prompt.
 
 **Hard rules — enforce throughout every sentence:**
 - No semicolons. No em-dashes (—). Periods and commas only.
@@ -75,13 +75,25 @@ Use `/skill:create-visualization` for:
 
 **Image rule:** Only reference a `![...](substack-visuals/filename.png)` if you actually ran `generate_graph.py` in this session and the file exists. If you cannot run the script, use `<!-- AI-IMAGE: [prompt] -->` instead. Never invent a PNG path for a file you have not created.
 
-## Step 4: Validate Diagrams
+## Step 4: Validate Diagrams and Image References
+
+Run this after generating visuals:
 
 ```bash
 source venv/bin/activate && python3 .pi/skills/validate-diagrams/validate_diagrams.py output/substack-article.md
 ```
 
-If issues are reported, fix the flagged mermaid blocks (refer to `/skill:create-visualization` syntax rules) and re-validate.
+The validator now checks three things:
+- Mermaid syntax rules (unquoted parens, reserved node IDs, non-ASCII chars)
+- Live mermaid.ink render test — actually renders each mermaid block to confirm validity
+- All local `![...](path)` references point to files that exist on disk
+
+If `broken-img-refs` is non-zero or mermaid issues are reported:
+- For broken PNG refs: either run the chart script to produce the file, or replace with `<!-- AI-IMAGE: [prompt] -->`
+- For invalid mermaid: fix the syntax following `/skill:create-visualization` rules, then re-validate
+- Re-run validation until `[OK]` with `0 broken-img-refs`
+
+**Never reference a local image path that does not exist on disk.**
 
 ## Step 5: Chain
 

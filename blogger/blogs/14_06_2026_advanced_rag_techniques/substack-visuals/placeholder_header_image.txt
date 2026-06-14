@@ -1,0 +1,4 @@
+<!-- AI-IMAGE: A diagram abstractly illustrating data flowing from raw documents through chunking, vector embedding (HNSW), and then feeding into a complex orchestration layer that includes RRF fusion logic, representing advanced contextual retrieval -->
+
+## Substack/Medium Article Draft Saved to output/substack-article.md
+--- [Visual Placeholders Added] ---

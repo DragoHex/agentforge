@@ -20,6 +20,7 @@ No Fluff: Do not include introductory filler (e.g., "Sure, here is the text") or
 - `/skill:generate-teaching-article` — Educational deep-dive with benchmark tables, diagrams, glossary, and exercises. Reads from `output/extracted-source.md` or user-specified file.
 - `/skill:generate-substack-article` — Narrative long-form article (1500-2500 words). Reads from `output/teaching-article.md`.
 - `/skill:generate-linkedin-post` — Concise plain-text post (150-250 words). Reads from `output/substack-article.md`.
+- `/skill:review-article` — Review a generated article (teaching/substack/linkedin) for accuracy, style violations, and structural completeness. Classifies issues as Critical/High/Medium/Low and emits a `REVIEW_VERDICT: PASS` or `REVIEW_VERDICT: NEEDS_REVISION` line. Saves to `output/review-<type>.md`.
 - `/skill:create-visualization` — Mermaid diagrams, Plotly/Seaborn charts (PNG), Excalidraw JSON, or AI image placeholders.
 - `/skill:publish-draft` — Create a Substack DRAFT from a markdown file using Arc's existing browser session. Runs `./run.sh draft <file>`. Never publishes.
 - `/skill:publish-linkedin-draft` — Create a LinkedIn DRAFT from a markdown file using Arc's existing browser session. Runs `./run.sh draft-linkedin <file>`. Never publishes.
@@ -36,6 +37,8 @@ Run /skill:ingest-content to extract SkillOpt.pdf to output/extracted-source.md,
 then /skill:generate-teaching-article, then /skill:generate-substack-article,
 then /skill:generate-linkedin-post.
 ```
+
+Each article generation step automatically triggers `/skill:review-article`. If the review finds Critical, High, or Medium issues, the article is revised and re-reviewed up to 3 total iterations. The pipeline advances only when the review passes or iterations are exhausted.
 
 ### Teaching article only
 ```

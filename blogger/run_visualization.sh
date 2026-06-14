@@ -1,0 +1,1 @@
+Use `/skill:create-visualization` to generate an image that illustrates the multi-agent workflow of Agentic RAG compared to standard RAG, preferably showing an "Information Gap Report" loop in the agentic approach and a linear failure path in the traditional approach. Save output to `output/linkedin-visuals/`.
