@@ -4,14 +4,15 @@ cd "$(dirname "$0")"
 
 # Local model (ollama)
 # MODEL="${PI_MODEL:-blogger-gemma4-12}"
-MODEL="${PI_MODEL:-blogger-gemma4}"
-PROVIDER="${PI_PROVIDER:-ollama}"
-THINKING="${PI_THINKING:-medium}"
+# MODEL="${PI_MODEL:-blogger-gemma4}"
+# PROVIDER="${PI_PROVIDER:-ollama}"
+# THINKING="${PI_THINKING:-medium}"
 
 # Remote model — uncomment these two lines (and comment the local block above) to use Gemini:
-# MODEL="${PI_MODEL:-gemini-3.1-pro-preview}"
-# PROVIDER="${PI_PROVIDER:-google}"
-# THINKING="${PI_THINKING:-medium}"
+MODEL="${PI_MODEL:-gemini-3.1-flash-lite-preview}"
+PROVIDER="${PI_PROVIDER:-google}"
+THINKING="${PI_THINKING:-off}"
+OUT="${BLOG_OUT:-output}"
 
 # ollama is built-in; disable extensions to skip MCP startup delay.
 # Other providers (nvidia-nim, etc.) may be extension-registered — keep extensions on.
@@ -198,13 +199,14 @@ render_visuals() {
 ingest_source() {
     activate_venv
     local src="${1:?Usage: ingest_source <file.pdf|url>}"
+    mkdir -p "${OUT}"
     log_step "Ingesting: $src"
     if [[ "$src" == http* ]]; then
-        python3 .pi/skills/ingest-content/extract_webpage.py "$src" --output output/extracted-source.md
+        python3 .pi/skills/ingest-content/extract_webpage.py "$src" --output "${OUT}/extracted-source.md"
     else
-        python3 .pi/skills/ingest-content/extract_pdf.py "$src" --output output/extracted-source.md
+        python3 .pi/skills/ingest-content/extract_pdf.py "$src" --output "${OUT}/extracted-source.md"
     fi
-    log_done "Ingestion complete → output/extracted-source.md"
+    log_done "Ingestion complete → ${OUT}/extracted-source.md"
 }
 
 # ── Review helpers ────────────────────────────────────────────────────────────
@@ -217,7 +219,7 @@ ingest_source() {
 run_review() {
     local article_file="$1"
     local article_type="$2"
-    local review_file="output/review-${article_type}.md"
+    local review_file="${OUT}/review-${article_type}.md"
 
     ensure_model_warm
     log_step "Reviewing ${article_type} article..."
@@ -245,7 +247,13 @@ article_pipeline() {
     local initial_prompt="$3"
     local revision_skill="$4"    # skill name to invoke for revision (re-enters generate mode)
     local revision_source="$5"   # source file the skill should read for revision
-    local review_file="output/review-${article_type}.md"
+    local review_file="${OUT}/review-${article_type}.md"
+
+    # ── Staleness check ───────────────────────────────────────────────────────
+    if [[ "${FORCE:-0}" != "1" && -f "$article_file" && -s "$article_file" ]]; then
+        log_info "${article_file} exists — skipping generation. Set FORCE=1 to regenerate."
+        return 0
+    fi
 
     # ── Initial generation with up to 3 attempts ──────────────────────────────
     local gen_ok=false gen_attempt=0
@@ -301,35 +309,36 @@ case "${1:-}" in
   teaching) # ./run.sh teaching [file.pdf|url]
     [[ -n "${2:-}" ]] && ingest_source "$2"
     ensure_model_warm
-    article_pipeline "teaching" "output/teaching-article.md" \
-        "/skill:generate-teaching-article Source is at output/extracted-source.md. Read it and generate the article now." \
-        "generate-teaching-article" "output/extracted-source.md"
+    article_pipeline "teaching" "${OUT}/teaching-article.md" \
+        "/skill:generate-teaching-article Source is at ${OUT}/extracted-source.md. Read it and generate the article now. Save to ${OUT}/teaching-article.md." \
+        "generate-teaching-article" "${OUT}/extracted-source.md"
     ;;
   substack) # ./run.sh substack [file.pdf|url]
     [[ -n "${2:-}" ]] && ingest_source "$2"
     ensure_model_warm
-    article_pipeline "substack" "output/substack-article.md" \
-        "/skill:generate-substack-article Input is at output/teaching-article.md. Read it and generate the article now." \
-        "generate-substack-article" "output/teaching-article.md"
+    article_pipeline "substack" "${OUT}/substack-article.md" \
+        "/skill:generate-substack-article Input is at ${OUT}/teaching-article.md. Read it and generate the article now. Save to ${OUT}/substack-article.md." \
+        "generate-substack-article" "${OUT}/teaching-article.md"
     ;;
   linkedin) # ./run.sh linkedin [file.pdf|url]
     [[ -n "${2:-}" ]] && ingest_source "$2"
+    THINKING="${PI_THINKING:-off}"
     ensure_model_warm
-    article_pipeline "linkedin" "output/linkedin-post.md" \
-        "/skill:generate-linkedin-post Input is at output/substack-article.md. Read it and generate the post now." \
-        "generate-linkedin-post" "output/substack-article.md"
+    article_pipeline "linkedin" "${OUT}/linkedin-post.md" \
+        "/skill:generate-linkedin-post Input is at ${OUT}/substack-article.md. Read it and generate the post now. Save to ${OUT}/linkedin-post.md." \
+        "generate-linkedin-post" "${OUT}/substack-article.md"
     ;;
   review)   # ./run.sh review <teaching|substack|linkedin>
     ensure_model_warm
     case "${2:-}" in
       teaching)
-        run_review "output/teaching-article.md" "teaching"
+        run_review "${OUT}/teaching-article.md" "teaching"
         ;;
       substack)
-        run_review "output/substack-article.md" "substack"
+        run_review "${OUT}/substack-article.md" "substack"
         ;;
       linkedin)
-        run_review "output/linkedin-post.md" "linkedin"
+        run_review "${OUT}/linkedin-post.md" "linkedin"
         ;;
       *)
         printf "\nUsage: ./run.sh review <teaching|substack|linkedin>\n" >&2
@@ -342,25 +351,33 @@ case "${1:-}" in
     ;;
   all)      # ./run.sh all <file.pdf|url>
     ingest_source "${2:?Usage: ./run.sh all <file.pdf|url>}"
-    bash "$0" teaching
-    bash "$0" substack
-    bash "$0" linkedin
+    ensure_model_warm
+    article_pipeline "teaching" "${OUT}/teaching-article.md" \
+        "/skill:generate-teaching-article Source is at ${OUT}/extracted-source.md. Read it and generate the article now. Save to ${OUT}/teaching-article.md." \
+        "generate-teaching-article" "${OUT}/extracted-source.md"
+    article_pipeline "substack" "${OUT}/substack-article.md" \
+        "/skill:generate-substack-article Input is at ${OUT}/teaching-article.md. Read it and generate the article now. Save to ${OUT}/substack-article.md." \
+        "generate-substack-article" "${OUT}/teaching-article.md"
+    THINKING="${PI_THINKING:-off}"
+    article_pipeline "linkedin" "${OUT}/linkedin-post.md" \
+        "/skill:generate-linkedin-post Input is at ${OUT}/substack-article.md. Read it and generate the post now. Save to ${OUT}/linkedin-post.md." \
+        "generate-linkedin-post" "${OUT}/substack-article.md"
     ;;
   draft)    # ./run.sh draft [markdown-file]
     activate_venv
     log_step "Preparing Substack draft..."
     python3 -u .pi/skills/publish-draft/preprocess.py \
-      --input "${2:-output/substack-article.md}" \
-      --output output/draft-preprocessed.json
+      --input "${2:-${OUT}/substack-article.md}" \
+      --output "${OUT}/draft-preprocessed.json"
     python3 -u .pi/skills/publish-draft/publish_substack.py \
-      --preprocessed output/draft-preprocessed.json
+      --preprocessed "${OUT}/draft-preprocessed.json"
     log_done "Draft created."
     ;;
   draft-linkedin)  # ./run.sh draft-linkedin [markdown-file]
     activate_venv
     log_step "Preparing LinkedIn draft..."
     python3 -u .pi/skills/publish-linkedin-draft/publish_linkedin.py \
-      --input "${2:-output/linkedin-post.md}"
+      --input "${2:-${OUT}/linkedin-post.md}"
     log_done "Draft ready — follow the instructions above."
     ;;
 esac

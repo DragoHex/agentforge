@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_build_schedules",
+  "version": "0.2.0",
+  "description": "Populate Schedule OS, CG, CFL, FSI, TR, FA and the Schedule AL skeleton, and select the ITR form from the obligations engine rather than from a local income test. Emits country names rather than guessed numeric codes; reports Schedule FA incomplete without a 31-December valuation; never populates Schedule AL, whose every figure is a cost no ITR source document carries.",
+  "command": [
+    "python3",
+    "scripts/build_schedules.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "itr_form": {
+        "type": "string"
+      },
+      "form_reason": {
+        "type": "string"
+      },
+      "schedules_built": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "CG_unresolved_lots": {
+        "type": "integer"
+      },
+      "FA_complete": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_validate_taxpack",
+  "version": "0.2.0",
+  "description": "Enforce the provenance rule: reject any monetary figure carrying neither a document source nor a derived_from chain. Also checks PAN shape, that the regime election came from the user, and whether the computation is provisional.",
+  "command": [
+    "python3",
+    "scripts/validate_taxpack.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "strict": {
+        "type": "boolean",
+        "description": "Treat warnings as failures."
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "valid": {
+        "type": "boolean"
+      },
+      "problems": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "blocking_findings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

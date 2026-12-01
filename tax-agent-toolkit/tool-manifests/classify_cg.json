@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_classify_cg",
+  "version": "0.2.0",
+  "description": "Classify capital-gains lots short/long by asset class and bucket them for the tax engine. Applies India's 24-month test to foreign listed shares rather than the 12-month test for Indian listed securities, and applies s.71(3) so a capital loss carries forward instead of reducing other heads. Must run before compute_tax.",
+  "command": [
+    "python3",
+    "scripts/classify_cg.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "lots": {
+        "type": "integer"
+      },
+      "classified": {
+        "type": "integer"
+      },
+      "unclassified_no_basis": {
+        "type": "integer"
+      },
+      "ambiguous": {
+        "type": "integer"
+      },
+      "buckets": {
+        "type": "object"
+      },
+      "net_position": {
+        "type": "number"
+      },
+      "contributes_to_tax": {
+        "type": "boolean"
+      },
+      "carry_forward": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

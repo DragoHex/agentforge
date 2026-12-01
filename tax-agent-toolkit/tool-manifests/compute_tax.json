@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_compute_tax",
+  "version": "0.2.0",
+  "description": "Compute tax under both regimes via the pinned itr-wala engine, with slab rates injected from the verified config. Includes 87A and surcharge marginal relief, cess, and 234A/B/C/234F. Re-derives the certified Form 16 liability as a control, and reports the effective marginal rate where surcharge marginal relief applies.",
+  "command": [
+    "python3",
+    "scripts/compute_tax.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "filing-date": {
+        "type": "string",
+        "description": "YYYY-MM-DD; drives 234A/234B."
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "engine": {
+        "type": "object"
+      },
+      "by_regime": {
+        "type": "object"
+      },
+      "recommended_regime": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "new",
+          "old",
+          null
+        ]
+      },
+      "regime_delta": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "marginal_rate_analysis": {
+        "type": "object"
+      },
+      "form16_control_check": {
+        "type": [
+          "object",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

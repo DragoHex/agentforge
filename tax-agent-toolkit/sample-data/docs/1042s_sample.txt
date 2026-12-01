@@ -1,0 +1,23 @@
+Form 1042-S
+Foreign Person's U.S. Source Income Subject to Withholding
+2025
+1 Income
+code
+06 2 Gross income 100.00
+3 Chapter indicator. Enter "3" or "4"
+3
+3b Tax rate .
+25.00 4b Tax rate .
+00.00
+7a Federal tax withheld
+25.00
+10 Total withholding credit (combine boxes 7a, 8, and 9)
+25.00
+13a Recipient's name TEST ASSESSEE ONE 13b Recipient's country code
+IN
+13i Recipient's foreign tax identification
+number, if any
+AAAPA0000A
+12d Withholding agent's name
+EXAMPLE BROKERAGE LLC
+Form 1042-S (2025)

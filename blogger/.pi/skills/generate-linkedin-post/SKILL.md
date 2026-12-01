@@ -17,10 +17,7 @@ Check in order. Use the first that exists:
 
 Target: **150–250 words**. Save to `output/linkedin-post.md`.
 
-**Hard rules — enforce throughout every sentence:**
-- No semicolons. No em-dashes (—). Periods and commas only.
-- Vary sentence length drastically: short punchy sentences mixed with longer ones.
-- Active voice. No intro filler. End abruptly when the point is made.
+Apply all writing constraints from the system prompt.
 
 ### Format Rules
 
@@ -95,21 +92,7 @@ If you want a mermaid diagram rendered to PNG for LinkedIn, do this sequence:
 
 ## Step 4: Validate Diagrams and Image References
 
-Run this after writing the post to catch mermaid syntax errors AND broken local image references:
-
-```bash
-source venv/bin/activate && python3 .pi/skills/validate-diagrams/validate_diagrams.py output/linkedin-post.md
-```
-
-The validator checks:
-- Mermaid syntax rules (unquoted parens, reserved IDs, non-ASCII chars)
-- Live mermaid.ink render test — actually renders to confirm the diagram is valid
-- All local `![...](path)` references point to files that exist on disk
-
-If `broken-img-refs` is non-zero or any ISSUES are reported:
-- For broken PNG refs with no mermaid source: replace the `![...](path.png)` with `<!-- AI-IMAGE: [prompt] -->`
-- For invalid mermaid: fix the syntax (refer to `/skill:create-visualization` rules) and re-validate
-- Re-run validation until `[OK]` with `0 broken-img-refs`
+Use `/skill:validate-diagrams` on `output/linkedin-post.md`. Fix all reported issues before proceeding.
 
 ## Step 5: Render Visuals
 

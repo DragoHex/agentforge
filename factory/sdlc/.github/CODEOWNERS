@@ -1,0 +1,7 @@
+# Agents must not be able to weaken the pipeline. Replace @your-handle.
+/.github/            @your-handle
+/scripts/            @your-handle
+/.claude/            @your-handle
+/AGENTS.md           @your-handle
+/Makefile            @your-handle
+/.agent/tests.lock   @your-handle

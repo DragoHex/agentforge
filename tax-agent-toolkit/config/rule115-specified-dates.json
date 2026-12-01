@@ -1,0 +1,65 @@
+{
+  "_README": "Rule 115 of the Income-tax Rules, 1962 - the 'specified date' whose SBI TT buying rate converts foreign-currency income into INR. The date DIFFERS BY INCOME HEAD; using one rate for everything is a common and material error.",
+  "schema_version": "1.0",
+  "rule": "115",
+  "rate_type": "SBI_TT_BUYING",
+
+  "specified_date_by_head": {
+    "salary": {
+      "rule": "last_day_of_month_preceding",
+      "anchor": "date_salary_due_or_paid",
+      "clause": "Rule 115(1) Expl. (a)"
+    },
+    "interest_on_securities": {
+      "rule": "last_day_of_month_preceding",
+      "anchor": "date_income_due",
+      "clause": "Rule 115(1) Expl. (b)"
+    },
+    "house_property": {
+      "rule": "last_day_of_previous_year",
+      "anchor": "fy_end",
+      "clause": "Rule 115(1) Expl. (c)"
+    },
+    "business_profession": {
+      "rule": "last_day_of_previous_year",
+      "anchor": "fy_end",
+      "clause": "Rule 115(1) Expl. (c)"
+    },
+    "other_sources": {
+      "rule": "last_day_of_previous_year",
+      "anchor": "fy_end",
+      "clause": "Rule 115(1) Expl. (c)",
+      "_note": "Applies to Other Sources income that is NOT dividend and NOT interest on securities."
+    },
+    "dividend": {
+      "rule": "last_day_of_month_preceding",
+      "anchor": "date_declared_distributed_or_paid",
+      "clause": "Rule 115(1) Expl. (d)",
+      "_note": "Foreign dividends use the month PRECEDING payment - not the payment date itself, and not the FY end."
+    },
+    "capital_gains": {
+      "rule": "last_day_of_month_preceding",
+      "anchor": "date_of_transfer",
+      "clause": "Rule 115(1) Expl. (e)",
+      "_note": "Convert the computed gain/loss; the same specified date applies to both consideration and cost."
+    }
+  },
+
+  "foreign_tax_conversion": {
+    "rule": "last_day_of_month_preceding",
+    "anchor": "date_foreign_tax_paid_or_deducted",
+    "clause": "Rule 128 - conversion of foreign tax",
+    "_note": "Foreign TAX is converted on its own specified date, which can differ from the income's date when withholding is not same-day."
+  },
+
+  "unpublished_rate_policy": {
+    "method": "carry_forward_last_published_on_or_before",
+    "_why": "SBI does not publish rates on Sundays and bank holidays, and often not on Saturdays. In FY 2025-26 three of the five month-end specified dates for a typical US dividend stream had no published rate.",
+    "must_disclose_actual_date_used": true,
+    "escalate_if_gap_days_exceeds": 3,
+    "escalation_pause_point": "A11",
+    "forbid_interpolation": true,
+    "forbid_rbi_substitution": true,
+    "_forbid_note": "Rule 115 specifies the SBI TT buying rate. Do not silently substitute an RBI reference rate or interpolate between days - fail or escalate instead."
+  }
+}

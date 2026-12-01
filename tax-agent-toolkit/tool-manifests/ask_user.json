@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_ask_user",
+  "version": "0.2.0",
+  "description": "Render a pending pause point for the host agent and record the answer. Maps one canonical payload to Claude Code's AskUserQuestion, pi's ask_user_question, a clarification_needed pause for agents without a prompt tool, or stdin. Validates the 4-question / 2-4-option bounds both hosts share.",
+  "command": [
+    "python3",
+    "scripts/ask_user.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "host": {
+        "type": "string",
+        "enum": [
+          "claude",
+          "pi",
+          "json",
+          "cli"
+        ],
+        "default": "json"
+      },
+      "id": {
+        "type": "string",
+        "description": "Ask one specific pause point."
+      },
+      "list": {
+        "type": "boolean"
+      },
+      "answer": {
+        "type": "string",
+        "description": "ID=answer, e.g. A2=New regime."
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "host": {
+        "type": "string"
+      },
+      "tool": {
+        "type": "string"
+      },
+      "arguments": {
+        "type": "object"
+      },
+      "recorded": {
+        "type": [
+          "array",
+          "object"
+        ]
+      },
+      "remaining_questions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

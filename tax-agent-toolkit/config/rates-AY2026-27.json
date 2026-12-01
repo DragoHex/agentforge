@@ -1,0 +1,162 @@
+{
+  "_README": "VERIFY BEFORE EACH FILING SEASON. Slabs, surcharge bands, rebate, cess and interest rates change by Finance Act every year. Do not copy this file forward without re-verifying every value against the sources listed below and updating verified_on.",
+  "schema_version": "1.0",
+  "assessment_year": "2026-27",
+  "financial_year": "2025-26",
+  "verified": true,
+  "verified_on": "2026-07-29",
+  "verified_by": "manual cross-check against a certified Form 16 (re-derived liability agreed within s.288A/288B rounding) plus the sources below",
+  "sources": [
+    "Finance Act 2025 - s.115BAC(1A) slab revision effective 01-Apr-2025",
+    "https://www.incometax.gov.in/iec/foportal/help/new-tax-vs-old-tax-regime-faqs",
+    "Budget 2026 - slabs left unchanged for FY 2026-27 (confirms this table is the current one)"
+  ],
+
+  "new_regime": {
+    "_note": "s.115BAC(1A). Default regime. Slab upper bounds are inclusive; null = no upper limit.",
+    "slabs": [
+      { "upto": 400000, "rate": 0.00 },
+      { "upto": 800000, "rate": 0.05 },
+      { "upto": 1200000, "rate": 0.10 },
+      { "upto": 1600000, "rate": 0.15 },
+      { "upto": 2000000, "rate": 0.20 },
+      { "upto": 2400000, "rate": 0.25 },
+      { "upto": null, "rate": 0.30 }
+    ],
+    "standard_deduction_16ia": 75000,
+    "basic_exemption": 400000,
+    "surcharge_cap": 0.25,
+    "_surcharge_cap_note": "The 37% tier does not apply under s.115BAC; 25% is the ceiling.",
+    "nps_80ccd2_pct": 0.14,
+    "_nps_note": "s.80CCD(2) employer contribution, 14% of basic+DA under the new regime (10% under the old). One of the very few deductions the new regime still allows.",
+    "rebate_87a": {
+      "max_total_income": 1200000,
+      "max_rebate": 60000,
+      "marginal_relief": true,
+      "_note": "Threshold tested on income chargeable at slab rates; special-rate income excluded."
+    },
+    "surcharge_bands": [
+      { "above": 5000000, "upto": 10000000, "rate": 0.10 },
+      { "above": 10000000, "upto": 20000000, "rate": 0.15 },
+      { "above": 20000000, "upto": null, "rate": 0.25 }
+    ],
+    "chapter_via_allowed": ["80CCD(2)", "80CCH", "80JJAA"],
+    "exemptions_withdrawn": ["10(5)", "10(13A)", "10(14) (most)", "16(ii)", "16(iii)"]
+  },
+
+  "old_regime": {
+    "_slabs_note": "Unlike the new regime, the old-regime basic exemption varies with age, so slabs are keyed by age band.",
+    "slabs_by_age": {
+      "regular": [
+        { "upto": 250000, "rate": 0.00 },
+        { "upto": 500000, "rate": 0.05 },
+        { "upto": 1000000, "rate": 0.20 },
+        { "upto": null, "rate": 0.30 }
+      ],
+      "senior": [
+        { "upto": 300000, "rate": 0.00 },
+        { "upto": 500000, "rate": 0.05 },
+        { "upto": 1000000, "rate": 0.20 },
+        { "upto": null, "rate": 0.30 }
+      ],
+      "super_senior": [
+        { "upto": 500000, "rate": 0.00 },
+        { "upto": 1000000, "rate": 0.20 },
+        { "upto": null, "rate": 0.30 }
+      ]
+    },
+    "slabs": [
+      { "upto": 250000, "rate": 0.00 },
+      { "upto": 500000, "rate": 0.05 },
+      { "upto": 1000000, "rate": 0.20 },
+      { "upto": null, "rate": 0.30 }
+    ],
+    "_slabs_alias_note": "Mirror of slabs_by_age.regular, kept for callers that do not model age.",
+    "standard_deduction_16ia": 50000,
+    "surcharge_cap": 0.37,
+    "nps_80ccd2_pct": 0.10,
+    "rebate_87a": { "max_total_income": 500000, "max_rebate": 12500, "marginal_relief": false },
+    "surcharge_bands": [
+      { "above": 5000000, "upto": 10000000, "rate": 0.10 },
+      { "above": 10000000, "upto": 20000000, "rate": 0.15 },
+      { "above": 20000000, "upto": 50000000, "rate": 0.25 },
+      { "above": 50000000, "upto": null, "rate": 0.37 }
+    ],
+    "deduction_caps": {
+      "80C": 150000, "80CCD_1B": 50000, "80D_self": 25000, "80D_self_senior": 50000,
+      "80D_parents": 25000, "80D_parents_senior": 50000, "80TTA": 10000, "80TTB": 50000,
+      "24b_self_occupied": 200000, "house_property_loss_setoff": 200000
+    }
+  },
+
+  "surcharge_common": {
+    "marginal_relief": true,
+    "special_income_cap": 0.15,
+    "_special_income_cap_note": "Surcharge on 111A / 112A / 112 / dividend income is capped at 15% even when the slab band is higher."
+  },
+  "cess": { "name": "Health and Education Cess", "rate": 0.04 },
+
+  "special_rates": {
+    "stcg_111a": 0.20,
+    "ltcg_112a": 0.125,
+    "ltcg_112a_exempt_limit": 125000,
+    "ltcg_112_other": 0.125,
+    "vda_115bbh": 0.30,
+    "winnings_115bb": 0.30,
+    "_note": "Post Finance (No.2) Act 2024 rates, transfers on or after 23-Jul-2024."
+  },
+
+  "holding_periods_months": {
+    "_note": "s.2(42A). Threshold at or below which the asset is SHORT term.",
+    "listed_equity_india_stt": 12,
+    "listed_security_india": 12,
+    "equity_mutual_fund_india": 12,
+    "unlisted_shares": 24,
+    "foreign_listed_shares": 24,
+    "_foreign_listed_note": "Shares of a company not listed on a recognised stock exchange IN INDIA get the 24-month test, not 12 - this is the classic RSU/ESPP trap.",
+    "immovable_property": 24,
+    "other_capital_assets": 24
+  },
+
+  "interest_and_fees": {
+    "234A_rate_pm": 0.01,
+    "234B_rate_pm": 0.01,
+    "234B_threshold_pct": 0.90,
+    "234C_rate_pm": 0.01,
+    "234C_instalments": [
+      { "due": "06-15", "cumulative_pct": 0.15, "months": 3 },
+      { "due": "09-15", "cumulative_pct": 0.45, "months": 3 },
+      { "due": "12-15", "cumulative_pct": 0.75, "months": 3 },
+      { "due": "03-15", "cumulative_pct": 1.00, "months": 1 }
+    ],
+    "234C_proviso_exempt_heads": ["capital_gains", "casual_income", "dividend", "first_time_business"],
+    "_234C_proviso_note": "Shortfall attributable to these heads escapes 234C if tax is paid in the remaining instalments.",
+    "234F_fee": { "upto_500000": 1000, "above_500000": 5000 },
+    "rounding_rule_119A": 100,
+    "rounding_288A_income": 10,
+    "rounding_288B_tax": 10
+  },
+
+  "statutory_dates": {
+    "fy_start": "2025-04-01",
+    "fy_end": "2026-03-31",
+    "due_date_139_1_non_audit": "2026-07-31",
+    "due_date_139_1_itr3_itr4_non_audit": "2026-08-31",
+    "belated_return_139_4": "2027-03-31",
+    "revised_return_139_5": "2027-03-31",
+    "form_67_deadline": "2027-03-31",
+    "_form_67_note": "Rule 128(9) as amended by CBDT Notification 100/2022 allows Form 67 up to the END OF THE ASSESSMENT YEAR where the return is filed within s.139(1)/139(4). It is NOT due before the ITR - but FTC cannot be claimed in the return without the acknowledgement, so file it first in practice.",
+    "regime_election_deadline": "2026-07-31",
+    "_regime_election_note": "s.115BAC(6): a non-business taxpayer can opt out only in a return filed within s.139(1). A belated return under s.139(4) is locked into the new regime.",
+    "loss_carry_forward_deadline": "2026-07-31",
+    "_loss_cf_note": "s.80 read with s.139(3): losses carry forward only if the return is filed within the s.139(1) due date."
+  },
+
+  "hra_rule_2a": {
+    "metro_rate": 0.50,
+    "non_metro_rate": 0.40,
+    "salary_pct_deduction": 0.10,
+    "metro_cities": ["Delhi", "Mumbai", "Kolkata", "Chennai"],
+    "_note": "Only these four are metros for HRA. Bengaluru, Hyderabad, Pune etc. get 40%."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "_README": "Pinned external dependencies. install.sh fetches exactly these revisions; compute_tax.py and fx_lookup.py refuse to run on a checksum mismatch. A mismatch means the upstream file changed and the assumptions built on it (injection points, column names) may no longer hold - re-verify before bumping.",
+  "schema_version": "1.0",
+  "locked_on": "2026-07-29",
+
+  "itr_wala": {
+    "purpose": "Domestic tax engine: slab tax, 87A + surcharge marginal relief, 15% special-income cap, 234A/B/C, 234F, s.89, ITR form selection.",
+    "repo": "https://github.com/karanb192/itr-wala",
+    "commit": "05c88d0cf13f45528039b77c3e61542a15783b51",
+    "path": "skills/itr-wala/scripts/tax_engine.py",
+    "raw_url": "https://raw.githubusercontent.com/karanb192/itr-wala/05c88d0cf13f45528039b77c3e61542a15783b51/skills/itr-wala/scripts/tax_engine.py",
+    "sha256": "b407ae86e9c1e09fd38cb39f0976d90ca3ab1b801c70407a15fa7c0ffdcfa6e5",
+    "lines": 884,
+    "license": "MIT",
+    "license_note": "LICENSE file is verbatim MIT. GitHub's licence detector reports NOASSERTION only because an attribution paragraph for the MIT-licensed file-itr project was appended - the grant itself is unmodified MIT.",
+    "cache_path": "scripts/.cache/itr_wala/tax_engine.py",
+    "injection_targets": {
+      "_note": "compute_tax.py overwrites these module attributes from config/rates-AY<ay>.json before calling, so slab values never live in code. verify_rates.py diffs upstream's own values against the config and fails on drift.",
+      "NEW_REGIME": "dict: slabs, standard deduction, rebate",
+      "OLD_REGIME": "dict: slabs, standard deduction, rebate",
+      "RATE_STCG_111A": "float",
+      "RATE_LTCG_112A": "float",
+      "RATE_LTCG_OTHER": "float",
+      "RATE_VDA": "float",
+      "RATE_WINNINGS": "float",
+      "SURCHARGE_CAP_SPECIAL": "float",
+      "CESS_RATE": "float",
+      "FY": "str",
+      "AY": "str"
+    },
+    "known_gaps": [
+      "No foreign tax credit / Rule 128 / Form 67",
+      "No Schedule FSI, TR or FA",
+      "No foreign-share capital gains (applies the 12-month test, not India's 24-month test for foreign listed shares)",
+      "No FX conversion",
+      "Resident individuals only"
+    ],
+    "_gaps_note": "These gaps are the reason this toolkit exists. compute_ftc.py, classify_cg.py, fx_lookup.py and build_schedules.py cover them, and classify_cg.py must run BEFORE compute_tax.py so the engine receives correctly classified gains."
+  },
+
+  "sbi_fx_ratekeeper": {
+    "purpose": "Historical SBI TT buying rates. SBI publishes no official archive, so this is the only citable source - and each row carries the archived card-rate PDF URL, which supplies per-figure provenance.",
+    "repo": "https://github.com/sahilgupta/sbi-fx-ratekeeper",
+    "path": "csv_files/SBI_REFERENCE_RATES_USD.csv",
+    "raw_url": "https://raw.githubusercontent.com/sahilgupta/sbi-fx-ratekeeper/main/csv_files/SBI_REFERENCE_RATES_USD.csv",
+    "sha256": "a94e387fae618b5d9e41259c5365b1a1943774fea16a87d65c1b5938e38757ed",
+    "snapshot_date": "2026-07-29",
+    "coverage": "2020-01-04 to 2026-07-29",
+    "license": "MIT",
+    "cache_path": "data/sbi-ttbr/SBI_REFERENCE_RATES_USD.csv",
+    "refresh": "python3 scripts/fx_lookup.py --refresh",
+    "checksum_enforced": false,
+    "_checksum_note": "This file grows daily, so its hash is a snapshot record rather than a gate. fx_lookup.py validates structure and date coverage instead of the hash.",
+    "quirks": [
+      "TT BUY is 0.00 on rows where SBI published a card without a TT quote - treat as NOT PUBLISHED and carry forward, never as a zero rate.",
+      "No rows on Sundays and most bank holidays; Saturdays are inconsistent.",
+      "DATE column carries a time suffix ('2025-05-31 09:48') - slice to 10 chars."
+    ]
+  },
+
+  "pdfplumber": {
+    "purpose": "PDF text extraction.",
+    "pypi": "pdfplumber",
+    "min_version": "0.11.0",
+    "license": "MIT",
+    "required": false,
+    "fallback": "scripts/extract_text.py falls back to macOS PDFKit via JXA (osascript) when pdfplumber is absent. Verified working on real Form 16 / AIS / 1042-S documents on a machine with no poppler and no Python PDF libraries installed.",
+    "_why_not_pymupdf": "PyMuPDF is AGPL - unsuitable for a toolkit users may embed in closed workflows.",
+    "_why_not_poppler": "pdftotext/pdftoppm need a system package that was absent on the reference machine; pdfplumber is pure Python via pdfminer.six."
+  },
+
+  "itr2_schema": {
+    "purpose": "Validate emitted ITR-2 JSON against the official schema rather than a guessed format.",
+    "source": "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns",
+    "assessment_year": "2026-27",
+    "schema_version": "1.1",
+    "released": "2026-05-26",
+    "change_doc": "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-06/ITR%202_Schema%20change%20document_AY2026-27_V1.1.pdf",
+    "cache_path": "schema/itr2/",
+    "required": false,
+    "_note": "Not redistributable with confidence, so install.sh downloads it on demand. If absent, emit_itr_json.py still emits but marks json_validated_against_official_schema=false and warns."
+  },
+
+  "ask_user_pi_extension": {
+    "purpose": "Native interactive prompt tool for pi-agent, so pause points A1-A12 behave the same as under Claude Code.",
+    "install": "pi install npm:@juicesharp/rpiv-ask-user-question",
+    "tool_name": "ask_user_question",
+    "required": false,
+    "_note": "Without it, ask_user.py --host json returns a clarification_needed payload and the orchestration pauses instead."
+  }
+}

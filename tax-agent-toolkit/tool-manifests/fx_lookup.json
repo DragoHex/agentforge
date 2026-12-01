@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_fx_lookup",
+  "version": "0.2.0",
+  "description": "Convert foreign income and foreign tax to INR using SBI TT buying rates under Rule 115 / Rule 128. Applies the correct specified date per income head, and where SBI published no rate that day (Sundays, most holidays) carries forward the last published rate and records which date was actually used.",
+  "command": [
+    "python3",
+    "scripts/fx_lookup.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "date": {
+        "type": "string",
+        "description": "One-off lookup: anchor date YYYY-MM-DD."
+      },
+      "head": {
+        "type": "string",
+        "enum": [
+          "salary",
+          "interest_on_securities",
+          "house_property",
+          "business_profession",
+          "other_sources",
+          "dividend",
+          "capital_gains"
+        ]
+      },
+      "currency": {
+        "type": "string",
+        "default": "USD"
+      },
+      "refresh": {
+        "type": "boolean",
+        "description": "Re-download the rate archive."
+      }
+    },
+    "required": [],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "conversions": {
+        "type": "integer"
+      },
+      "exact_date_rates": {
+        "type": "integer"
+      },
+      "carried_forward_rates": {
+        "type": "integer"
+      },
+      "detail": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

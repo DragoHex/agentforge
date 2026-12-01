@@ -1,0 +1,26 @@
+{
+  "_README": "UNVERIFIED STUB. check_obligations.py refuses to run for this AY while \"verified\" is false. Compliance thresholds are not stable: the Schedule AL trigger moved from Rs 50 lakh to Rs 1 crore and the LRS TCS threshold from Rs 7 lakh to Rs 10 lakh, both within two Finance Acts. Do NOT flip the flag by copying AY 2026-27 forward - re-verify every threshold and every new schedule against the notified ITR forms and their instructions, fill verified_on/verified_by/sources, then run: python3 scripts/verify_rates.py --ay 2027-28",
+  "schema_version": "1.0",
+  "assessment_year": "2027-28",
+  "financial_year": "2026-27",
+  "verified": false,
+  "verified_on": null,
+  "verified_by": null,
+  "sources": [],
+
+  "_verification_checklist": [
+    "Schedule AL applicability threshold - it changed for AY 2026-27 and may change again",
+    "ITR-1/ITR-4 eligibility ceilings and the disqualifying conditions in Rule 12",
+    "Rule 12AB / seventh-proviso thresholds for compulsory filing",
+    "s.206C(1G) LRS threshold and rates, including the education and medical carve-outs",
+    "s.194-IA property threshold and rate; s.194-IB rent threshold and rate",
+    "Whether any NEW schedule was added to ITR-2 (Schedule VDA and the TDS section-code column both arrived this way) or any existing one withdrawn",
+    "Form 10-IEA and Form 10E procedural requirements and their deadlines",
+    "Every deadline_key referenced here must exist in rates-AY2027-28.json statutory_dates",
+    "Re-read the Schedule AL instruction clauses - scope by residential status, cost basis, and the jewellery definition"
+  ],
+
+  "proximity_band_pct": null,
+  "questions": null,
+  "rules": null
+}

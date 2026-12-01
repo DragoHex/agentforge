@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_parse_doc",
+  "version": "0.2.0",
+  "description": "Parse a tax document into the TaxPack: Form 16 + 12BA, AIS, Form 26AS, Form 1042-S, direct-tax challan, or broker transaction/realised-gain exports. Reads only - never interprets or resolves conflicts.",
+  "command": [
+    "python3",
+    "scripts/parse_doc.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "file": {
+        "type": "string",
+        "description": "Single document; omit when using auto."
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "form16",
+          "form12ba",
+          "ais",
+          "26as",
+          "1042s",
+          "challan",
+          "broker_txn",
+          "broker_gl"
+        ]
+      },
+      "auto": {
+        "type": "boolean",
+        "description": "Parse every inventoried document."
+      },
+      "dir": {
+        "type": "string",
+        "description": "Folder, required with auto."
+      },
+      "broker": {
+        "type": "string",
+        "default": "schwab",
+        "description": "Broker profile in config/broker-profiles/."
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "parsed": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "file": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "parsed",
+                "partial",
+                "failed"
+              ]
+            },
+            "missing_fields": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

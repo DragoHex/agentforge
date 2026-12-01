@@ -1,0 +1,99 @@
+{
+  "product_name": "Yappes",
+  "product_description": "Unified self-hosted Zero Trust API platform (API manager, gateway, marketplace, analytics, monetization) with single control plane and no external data egress.",
+  "tiers": {
+    "tier_1": {
+      "name": "Regulated Enterprise / Data Sovereignty",
+      "industries": [
+        "Banking (PSU, Private, Cooperative, SFB)",
+        "NBFC / Lending",
+        "Insurance (Life, General, Health)",
+        "Payments / Fintech Infra",
+        "Government (Central/State Departments, PSUs, Smart Cities)",
+        "Healthcare (ABDM Ecosystem, Hospital Networks)",
+        "Telecommunications"
+      ],
+      "min_headcount": 1000,
+      "min_engineers": 50,
+      "drivers": [
+        "Cert-IN compliance",
+        "RBI Master Direction on IT Governance",
+        "DPDP Act 2023 data localization",
+        "Zero Trust air-gapped / on-prem deployment",
+        "No data leaving private network"
+      ]
+    },
+    "tier_2": {
+      "name": "API-as-a-Product / Monetization",
+      "industries": [
+        "B2B SaaS Data Providers",
+        "FinTech Infrastructure",
+        "GovTech / Civic Tech",
+        "Logistics & Supply Chain Tech"
+      ],
+      "min_headcount": 50,
+      "max_headcount": 1000,
+      "drivers": [
+        "API marketplace & developer portal",
+        "API monetization, invoicing & metering",
+        "Payment gateway integration",
+        "Self-serve onboarding wizard"
+      ]
+    },
+    "tier_3": {
+      "name": "Enterprise API Sprawl & Governance",
+      "industries": [
+        "IT Services & System Integrators",
+        "Conglomerates / Manufacturing",
+        "Retail & E-commerce"
+      ],
+      "min_headcount": 1000,
+      "drivers": [
+        "Internal API marketplace",
+        "Eliminating shadow APIs",
+        "Unified lifecycle governance & versioning",
+        "Migration from fragmented multi-tool stacks"
+      ]
+    }
+  },
+  "target_geographies": [
+    "North America (United States, Canada)",
+    "Europe (United Kingdom, Germany, France, Switzerland, Netherlands, Nordics)",
+    "Asia-Pacific (Singapore, Australia, Japan, Hong Kong, Southeast Asia)",
+    "Middle East & Africa (UAE, Saudi Arabia, South Africa)",
+    "Latin America (Brazil, Mexico)",
+    "India"
+  ],
+  "decision_makers": [
+    "Chief Information Security Officer (CISO)",
+    "Chief Technology Officer (CTO)",
+    "Chief Information Officer (CIO)",
+    "Head of Digital Banking",
+    "Head of Platform Engineering",
+    "Enterprise Integration Architect",
+    "Head of Open Banking / Partnerships"
+  ],
+  "competitor_incumbents": [
+    "Apigee",
+    "Kong",
+    "WSO2",
+    "MuleSoft",
+    "Axway",
+    "Tyk",
+    "Software AG",
+    "IBM API Connect",
+    "Azure APIM",
+    "AWS API Gateway",
+    "Gravitee",
+    "DigitalAPI"
+  ],
+  "disqualifiers": {
+    "max_startup_engineers": 20,
+    "pure_cloud_native_no_compliance": true,
+    "staffing_or_recruitment_agency": true,
+    "direct_competitor_vendor": true,
+    "requires_heavy_esb_ipaas": true,
+    "requires_ai_gateway_llm_only": true,
+    "requires_graphql_grpc_only": true
+  }
+}
