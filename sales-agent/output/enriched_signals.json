@@ -1,0 +1,5418 @@
+[
+  {
+    "account_id": "acc_state_bank_of_india",
+    "company_name": "State Bank of India",
+    "normalized_name": "state bank of india",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 500,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "GeM RFP: Supply, Implementation and Support of Enterprise API Management Platform & Security Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_rfp_sbi_api_2026",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "Cert-IN",
+          "Zero Trust"
+        ],
+        "summary": "State Bank of India invites bids for on-premises enterprise API Gateway with developer portal and Cert-IN zero trust compliance. Must run on sovereign private cloud infrastructure without external data egress.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead API Architect - Core Banking & Open Banking Ecosystem",
+        "source_url": "https://bank.sbi/careers/job_api_lead_09",
+        "date": "2026-09-08",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "RBI",
+          "Zero Trust"
+        ],
+        "summary": "Looking for Enterprise API Architect to manage migration of legacy WSO2 API Manager stack to modern high-throughput Zero Trust gateway. Experience with RBI IT governance directions required.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Senior API Platform Engineer (Enterprise Digital Banking)",
+        "source_url": "https://bankofindia.co.in/careers/api_engineer_09",
+        "date": "2026-08-29",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead maintenance and upgrade of API gateway cluster connecting core banking Finacle system to external fintech aggregators.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_punjab_national_bank",
+    "company_name": "Punjab National Bank",
+    "normalized_name": "punjab national bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 250,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Revamp and Modernization of Enterprise Integration and API Gateway",
+        "source_url": "https://eprocure.gov.in/cppp/tender_pnb_api_modernize",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "PNB requires on-premise API Gateway replacement for legacy IBM stack. Must support 2000+ RPS, OpenAPI 3.0 import, and zero telemetry egress.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "IBM API Connect"
+  },
+  {
+    "account_id": "acc_bank_of_baroda",
+    "company_name": "Bank of Baroda",
+    "normalized_name": "bank of baroda",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 300,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Next-Gen API Management & Developer Sandbox Platform for Fintech Alliances",
+        "source_url": "https://bankofbaroda.in/tenders/rfp_api_management_2026",
+        "date": "2026-08-30",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "Account Aggregator"
+        ],
+        "summary": "Bank of Baroda RFP for self-hosted API Gateway, developer sandbox portal, and real-time monitoring for UPI, Account Aggregator, and co-lending partners.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_canara_bank",
+    "company_name": "Canara Bank",
+    "normalized_name": "canara bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 200,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Chief Technology Manager - API Security & Platform Infrastructure",
+        "source_url": "https://canarabank.com/careers/ctm_api_security",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "Cert-IN"
+        ],
+        "summary": "Oversee enterprise API security gateway, OAuth2 token service, and Cert-IN compliance for internet banking and mobile banking APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_union_bank_of_india",
+    "company_name": "Union Bank of India",
+    "normalized_name": "union bank of india",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 200,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Selection of Vendor for Enterprise Integration Layer and Microservices API Gateway",
+        "source_url": "https://unionbankofindia.co.in/tenders/tender_api_gateway_2026",
+        "date": "2026-08-25",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Replacement of end-of-support integration bus with containerized lightweight API gateway supporting 1500+ RPS and on-premises deployment.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Senior API Platform Engineer (Enterprise Digital Banking)",
+        "source_url": "https://bankofindia.co.in/careers/api_engineer_09",
+        "date": "2026-08-29",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead maintenance and upgrade of API gateway cluster connecting core banking Finacle system to external fintech aggregators.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "IBM API Connect"
+  },
+  {
+    "account_id": "acc_bank_of_india",
+    "company_name": "Bank of India",
+    "normalized_name": "bank of india",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "GeM RFP: Supply, Implementation and Support of Enterprise API Management Platform & Security Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_rfp_sbi_api_2026",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "Cert-IN",
+          "Zero Trust"
+        ],
+        "summary": "State Bank of India invites bids for on-premises enterprise API Gateway with developer portal and Cert-IN zero trust compliance. Must run on sovereign private cloud infrastructure without external data egress.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead API Architect - Core Banking & Open Banking Ecosystem",
+        "source_url": "https://bank.sbi/careers/job_api_lead_09",
+        "date": "2026-09-08",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "RBI",
+          "Zero Trust"
+        ],
+        "summary": "Looking for Enterprise API Architect to manage migration of legacy WSO2 API Manager stack to modern high-throughput Zero Trust gateway. Experience with RBI IT governance directions required.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Selection of Vendor for Enterprise Integration Layer and Microservices API Gateway",
+        "source_url": "https://unionbankofindia.co.in/tenders/tender_api_gateway_2026",
+        "date": "2026-08-25",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Replacement of end-of-support integration bus with containerized lightweight API gateway supporting 1500+ RPS and on-premises deployment.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Senior API Platform Engineer (Enterprise Digital Banking)",
+        "source_url": "https://bankofindia.co.in/careers/api_engineer_09",
+        "date": "2026-08-29",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead maintenance and upgrade of API gateway cluster connecting core banking Finacle system to external fintech aggregators.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "API Gateway- GeeksforGeeks",
+        "source_url": "https://www.bing.com/ck/a?!&&p=246ac3abd25b4008c326a8e181b0f7f2a72988c7be854d4ce26d01ea3eed54f9JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly93d3cuZ2Vla3Nmb3JnZWVrcy5vcmcvc3lzdGVtLWRlc2lnbi93aGF0LWlzLWFwaS1nYXRld2F5LXN5c3RlbS1kZXNpZ24v&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "May 4, 2026\u00b7 An API Gateway is a centralized entry point that manages client requests and directs them to the appropriate backend \u2026",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_indian_bank",
+    "company_name": "Indian Bank",
+    "normalized_name": "indian bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 160,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Implementation of API Banking Gateway & Open Banking Sandbox",
+        "source_url": "https://indianbank.in/tenders/rfp_open_banking_api",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Indian Bank invites bids for secure on-premise API Gateway to replace legacy MuleSoft licensing. Focus on RBI Master Direction for IT Governance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "MuleSoft"
+  },
+  {
+    "account_id": "acc_central_bank_of_india",
+    "company_name": "Central Bank of India",
+    "normalized_name": "central bank of india",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 150,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Senior API Platform Engineer (Enterprise Digital Banking)",
+        "source_url": "https://bankofindia.co.in/careers/api_engineer_09",
+        "date": "2026-08-29",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead maintenance and upgrade of API gateway cluster connecting core banking Finacle system to external fintech aggregators.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "API Gateway- GeeksforGeeks",
+        "source_url": "https://www.bing.com/ck/a?!&&p=246ac3abd25b4008c326a8e181b0f7f2a72988c7be854d4ce26d01ea3eed54f9JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly93d3cuZ2Vla3Nmb3JnZWVrcy5vcmcvc3lzdGVtLWRlc2lnbi93aGF0LWlzLWFwaS1nYXRld2F5LXN5c3RlbS1kZXNpZ24v&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "May 4, 2026\u00b7 An API Gateway is a centralized entry point that manages client requests and directs them to the appropriate backend \u2026",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "IBM API Connect"
+  },
+  {
+    "account_id": "acc_indian_overseas_bank",
+    "company_name": "Indian Overseas Bank",
+    "normalized_name": "indian overseas bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 140,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Implementation of API Banking Gateway & Open Banking Sandbox",
+        "source_url": "https://indianbank.in/tenders/rfp_open_banking_api",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Indian Bank invites bids for secure on-premise API Gateway to replace legacy MuleSoft licensing. Focus on RBI Master Direction for IT Governance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "MuleSoft"
+  },
+  {
+    "account_id": "acc_uco_bank",
+    "company_name": "UCO Bank",
+    "normalized_name": "uco bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 130,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bank_of_maharashtra",
+    "company_name": "Bank of Maharashtra",
+    "normalized_name": "bank of maharashtra",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 120,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_punjab_sind_bank",
+    "company_name": "Punjab & Sind Bank",
+    "normalized_name": "punjab sind bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 90,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Revamp and Modernization of Enterprise Integration and API Gateway",
+        "source_url": "https://eprocure.gov.in/cppp/tender_pnb_api_modernize",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "PNB requires on-premise API Gateway replacement for legacy IBM stack. Must support 2000+ RPS, OpenAPI 3.0 import, and zero telemetry egress.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "IBM API Connect"
+  },
+  {
+    "account_id": "acc_hdfc_bank",
+    "company_name": "HDFC Bank",
+    "normalized_name": "hdfc bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1200,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Vice President - API Platform Engineering & Developer Experience",
+        "source_url": "https://hdfcbank.com/careers/vp_api_platform",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "Zero Trust"
+        ],
+        "summary": "Lead the enterprise API gateway platform managing over 250 million daily transactions. Experience in Apigee hybrid and modern Zero Trust API architecture.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Chief Architect - API First Ecosystem & InsurTech Alliances",
+        "source_url": "https://hdfclife.com/careers/chief_architect_api",
+        "date": "2026-09-09",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale HDFC Life's B2B partner APIs connecting 50+ banks, web aggregators (PolicyBazaar), and brokers. Compliance with IRDAI Bima Sugam initiative.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_icici_bank",
+    "company_name": "ICICI Bank",
+    "normalized_name": "icici bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1000,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Open Banking & Partner Ecosystem APIs",
+        "source_url": "https://icicibank.com/careers/arch_open_banking",
+        "date": "2026-09-11",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Architect high-speed low-latency API gateway handling partner integrations for corporate banking, trade finance, and FASTag.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead Integration Architect - Partner APIs & Cloud Security",
+        "source_url": "https://iciciprulife.com/careers/lead_integration_arch",
+        "date": "2026-09-03",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Maintain enterprise gateway for policy issuance, premium payment, and claims settlement APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_axis_bank",
+    "company_name": "Axis Bank",
+    "normalized_name": "axis bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 800,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Director - Cloud & Core Integration Services (API First Transformation)",
+        "source_url": "https://axisbank.com/careers/dir_integration_api",
+        "date": "2026-09-07",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "DPDP",
+          "Data Sovereignty"
+        ],
+        "summary": "Drive cloud-agnostic containerized API gateway adoption across retail and commercial lending. Strict data sovereignty under DPDP Act.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_kotak_mahindra_bank",
+    "company_name": "Kotak Mahindra Bank",
+    "normalized_name": "kotak mahindra bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 600,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead DevSecOps Engineer - API Security & Traffic Management",
+        "source_url": "https://kotak.com/careers/devsecops_api_security",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "OWASP"
+        ],
+        "summary": "Implement OWASP API Security Top 10 mitigation policies, mTLS, HMAC, and DDoS protection on API gateway infrastructure.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "API Lead - Rural Lending Partner Integrations",
+        "source_url": "https://mahindrafinance.com/careers/api_lead_rural",
+        "date": "2026-08-26",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "DPDP"
+        ],
+        "summary": "Architect partner APIs for rural tractor and auto loans with strict data privacy under DPDP.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_indusind_bank",
+    "company_name": "IndusInd Bank",
+    "normalized_name": "indusind bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 400,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_yes_bank",
+    "company_name": "Yes Bank",
+    "normalized_name": "yes bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 350,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Head of API Banking Infrastructure & FinTech Partnerships",
+        "source_url": "https://yesbank.in/careers/head_api_banking",
+        "date": "2026-09-02",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead Yes Bank's market-leading API banking stack powering major UPI third-party apps and corporate ERP integrations.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "MuleSoft"
+  },
+  {
+    "account_id": "acc_federal_bank",
+    "company_name": "Federal Bank",
+    "normalized_name": "federal bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 150,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Senior Manager - API Gateway & Cloud Microservices",
+        "source_url": "https://federalbank.co.in/careers/mgr_api_cloud",
+        "date": "2026-08-27",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Manage on-premise and hybrid API gateway clusters for neo-banking fintech partnerships and remittances.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_idbi_bank",
+    "company_name": "IDBI Bank",
+    "normalized_name": "idbi bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 250,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_idfc_first_bank",
+    "company_name": "IDFC First Bank",
+    "normalized_name": "idfc first bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 450,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead API Architect - Platform Modernization",
+        "source_url": "https://idfcfirstbank.com/careers/lead_api_arch",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Design modular, microservice-based API gateway architectures supporting high-concurrency retail transactions.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_south_indian_bank",
+    "company_name": "South Indian Bank",
+    "normalized_name": "south indian bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Implementation of API Banking Gateway & Open Banking Sandbox",
+        "source_url": "https://indianbank.in/tenders/rfp_open_banking_api",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Indian Bank invites bids for secure on-premise API Gateway to replace legacy MuleSoft licensing. Focus on RBI Master Direction for IT Governance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "MuleSoft"
+  },
+  {
+    "account_id": "acc_rbl_bank",
+    "company_name": "RBL Bank",
+    "normalized_name": "rbl bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bandhan_bank",
+    "company_name": "Bandhan Bank",
+    "normalized_name": "bandhan bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 220,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_city_union_bank",
+    "company_name": "City Union Bank",
+    "normalized_name": "city union bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 90,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Selection of Vendor for Enterprise Integration Layer and Microservices API Gateway",
+        "source_url": "https://unionbankofindia.co.in/tenders/tender_api_gateway_2026",
+        "date": "2026-08-25",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Replacement of end-of-support integration bus with containerized lightweight API gateway supporting 1500+ RPS and on-premises deployment.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Tender for Smart City Integrated Command & Control Centre (ICCC) Open Data API Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_smartcity_blr_api",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Supply and deployment of Open Data API Gateway and developer marketplace for city IoT sensors and citizen mobile applications.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_karur_vysya_bank",
+    "company_name": "Karur Vysya Bank",
+    "normalized_name": "karur vysya bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 95,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tamilnad_mercantile_bank",
+    "company_name": "Tamilnad Mercantile Bank",
+    "normalized_name": "tamilnad mercantile bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 70,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_karnataka_bank",
+    "company_name": "Karnataka Bank",
+    "normalized_name": "karnataka bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 100,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_csb_bank",
+    "company_name": "CSB Bank",
+    "normalized_name": "csb bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 75,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_dcb_bank",
+    "company_name": "DCB Bank",
+    "normalized_name": "dcb bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 85,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_jammu_kashmir_bank",
+    "company_name": "Jammu & Kashmir Bank",
+    "normalized_name": "jammu kashmir bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 130,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_nainital_bank",
+    "company_name": "Nainital Bank",
+    "normalized_name": "nainital bank",
+    "industry": "BFSI - Banking",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 40,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Scheduled Commercial Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_au_small_finance_bank",
+    "company_name": "AU Small Finance Bank",
+    "normalized_name": "au small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Procurement of API Management Solution & Enterprise Service Bus",
+        "source_url": "https://aubank.in/tenders/api_management_rfp_2026",
+        "date": "2026-09-03",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "AU Small Finance Bank invites bids for turnkey supply of Enterprise API Manager, Gateway, and Partner Portal with on-premises installation.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "APIPortal",
+        "source_url": "https://www.bing.com/ck/a?!&&p=5f4dd9351eb05bc002f0b82e419433ac04a1253b08d7a289212e85a5d8fc28baJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=0fec93ca-4853-6360-0b2b-84104995625a&u=a1aHR0cHM6Ly9teXBvcnRhbC5hcGkub3JnLw&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Aug 28, 2026\u00b7 The API Portal is your login for everything you do with API including the Webstore, the ICP Portal, myCerts, Engine \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is anAPI gateway? -IBM",
+        "source_url": "https://www.bing.com/ck/a?!&&p=b803dff1e79eef01337097bc447e9e56b391560c238f6ab4c656469d3bf290ebJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly93d3cuaWJtLmNvbS90aGluay90b3BpY3MvYXBpLWdhdGV3YXk&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Aug 15, 2024\u00b7 An API gateway is a software layer that presents a single entry point for clients (such as web or mobile applications) \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is anAPI Gatewayand Why is it Useful? - freeCodeCamp.org",
+        "source_url": "https://www.bing.com/ck/a?!&&p=868f743ad3da0cf64d9e89e7923661879e64788d1aa51cc9d37fc85c039d9617JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly93d3cuZnJlZWNvZGVjYW1wLm9yZy9uZXdzL3doYXQtYXJlLWFwaS1nYXRld2F5cy8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Dec 11, 2023\u00b7 API gateways often integrate with identity providers and support various authentication and authorisation mechanisms \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Gateway API- Kubernetes",
+        "source_url": "https://www.bing.com/ck/a?!&&p=37e23aabae72d529c99ddfc1e2f3637c6b1bf72d6699275c41e5588bbdb48047JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly9rdWJlcm5ldGVzLmlvL2RvY3MvY29uY2VwdHMvc2VydmljZXMtbmV0d29ya2luZy9nYXRld2F5Lw&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Aug 19, 2026\u00b7 Gateway API is a family of API kinds that provide dynamic infrastructure provisioning and advanced traffic routing. \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "APIPortal",
+        "source_url": "https://www.bing.com/ck/a?!&&p=1278d8ef4cafa2c3bda8fd740d8e5a11e2f6b66b5b6e3973068a26adb4ad3008JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=3c0b1eb3-9ee9-639c-1c57-09699f356275&u=a1aHR0cHM6Ly9teXBvcnRhbC5hcGkub3JnLw&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Aug 28, 2026\u00b7 The API Portal is your login for everything you do with API including the Webstore, the ICP Portal, myCerts, Engine \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "APIPortal",
+        "source_url": "https://www.bing.com/ck/a?!&&p=4c33b4fba0a0ee8ecd428b6d8f86e1be7bfef66393e1d3fdb2375cad4dd2cd2dJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=1b9038c7-51b8-6db4-17b1-2f1d50646c64&u=a1aHR0cHM6Ly9teXBvcnRhbC5hcGkub3JnLw&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Aug 28, 2026\u00b7 The API Portal is your login for everything you do with API including the Webstore, the ICP Portal, myCerts, Engine \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "APIPortal",
+        "source_url": "https://www.bing.com/ck/a?!&&p=1a594530c4eb7d5255d59bbe67feba85a1a7dfba6ca3552c674d0e533599c7d1JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=300c8e1f-32ce-6de7-0fc8-99c533ba6c40&u=a1aHR0cHM6Ly9teXBvcnRhbC5hcGkub3JnLw&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Aug 28, 2026\u00b7 The API Portal is your login for everything you do with API including the Webstore, the ICP Portal, myCerts, Engine \u2026",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_equitas_small_finance_ba",
+    "company_name": "Equitas Small Finance Bank",
+    "normalized_name": "equitas small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 140,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "API Integration Specialist - Co-Lending & Microfinance Gateway",
+        "source_url": "https://equitasbank.com/careers/api_integration_spec",
+        "date": "2026-08-20",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Build and secure API interfaces connecting partner BCs and fintech lenders to core banking systems.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_ujjivan_small_finance_ba",
+    "company_name": "Ujjivan Small Finance Bank",
+    "normalized_name": "ujjivan small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 130,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_capital_small_finance_ba",
+    "company_name": "Capital Small Finance Bank",
+    "normalized_name": "capital small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 55,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_suryoday_small_finance_b",
+    "company_name": "Suryoday Small Finance Bank",
+    "normalized_name": "suryoday small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 70,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_utkarsh_small_finance_ba",
+    "company_name": "Utkarsh Small Finance Bank",
+    "normalized_name": "utkarsh small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 80,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_esaf_small_finance_bank",
+    "company_name": "ESAF Small Finance Bank",
+    "normalized_name": "esaf small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 65,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_jana_small_finance_bank",
+    "company_name": "Jana Small Finance Bank",
+    "normalized_name": "jana small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 120,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_fincare_small_finance_ba",
+    "company_name": "Fincare Small Finance Bank",
+    "normalized_name": "fincare small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 100,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_shivalik_small_finance_b",
+    "company_name": "Shivalik Small Finance Bank",
+    "normalized_name": "shivalik small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 45,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_unity_small_finance_bank",
+    "company_name": "Unity Small Finance Bank",
+    "normalized_name": "unity small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 85,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_north_east_small_finance",
+    "company_name": "North East Small Finance Bank",
+    "normalized_name": "north east small finance bank",
+    "industry": "BFSI - Small Finance Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 40,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Small Finance Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_airtel_payments_bank",
+    "company_name": "Airtel Payments Bank",
+    "normalized_name": "airtel payments bank",
+    "industry": "BFSI - Payments Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 150,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Payments Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead Platform Engineer - Partner Gateway & Merchant APIs",
+        "source_url": "https://airtel.in/bank/careers/api_lead",
+        "date": "2026-09-06",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Manage API gateway infrastructure handling millions of daily merchant QR and remittance transactions.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Airtel IQ CPaaS & API Gateway",
+        "source_url": "https://airtel.in/careers/arch_airtel_iq",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale Airtel IQ communication and omnichannel APIs with monetization, rate plans, and developer sandbox.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_india_post_payments_bank",
+    "company_name": "India Post Payments Bank (IPPB)",
+    "normalized_name": "india post payments bank ippb",
+    "industry": "BFSI - Payments Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Payments Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Enterprise API Management Platform with Sovereign Cloud Hosting",
+        "source_url": "https://ippbonline.com/tenders/tender_api_sovereign_cloud",
+        "date": "2026-08-31",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "IPPB RFP for on-premise / MeitY-empaneled sovereign cloud API Gateway for doorstep banking ecosystem.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "IBM API Connect"
+  },
+  {
+    "account_id": "acc_fino_payments_bank",
+    "company_name": "Fino Payments Bank",
+    "normalized_name": "fino payments bank",
+    "industry": "BFSI - Payments Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Payments Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_paytm_payments_bank",
+    "company_name": "Paytm Payments Bank",
+    "normalized_name": "paytm payments bank",
+    "industry": "BFSI - Payments Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 120,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Payments Banks",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_standard_chartered_bank_",
+    "company_name": "Standard Chartered Bank India",
+    "normalized_name": "standard chartered bank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 400,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_citibank_india",
+    "company_name": "Citibank India",
+    "normalized_name": "citibank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 300,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hsbc_india",
+    "company_name": "HSBC India",
+    "normalized_name": "hsbc india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 500,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_deutsche_bank_india",
+    "company_name": "Deutsche Bank India",
+    "normalized_name": "deutsche bank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 450,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_barclays_bank_india",
+    "company_name": "Barclays Bank India",
+    "normalized_name": "barclays bank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 350,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_dbs_bank_india",
+    "company_name": "DBS Bank India",
+    "normalized_name": "dbs bank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 400,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_j_p_morgan_chase_bank_in",
+    "company_name": "J.P. Morgan Chase Bank India",
+    "normalized_name": "jp morgan chase bank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 600,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bank_of_america_india",
+    "company_name": "Bank of America India",
+    "normalized_name": "bank of america india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 500,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bnp_paribas_india",
+    "company_name": "BNP Paribas India",
+    "normalized_name": "bnp paribas india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 250,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_mizuho_bank_india",
+    "company_name": "Mizuho Bank India",
+    "normalized_name": "mizuho bank india",
+    "industry": "BFSI - Foreign Bank",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 80,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Foreign Banks in India",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bajaj_finance",
+    "company_name": "Bajaj Finance",
+    "normalized_name": "bajaj finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 700,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Platform Engineer - API Security & Partner Gateway",
+        "source_url": "https://naukri.com/job/bajaj-finance-principal-api-platform",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Apigee",
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead our high-throughput lending partner API gateway. Managing 50M+ daily API hits across NBFC co-lending ecosystem. Experience with Apigee hybrid or high-throughput Kong/Yappes.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_tata_capital",
+    "company_name": "Tata Capital",
+    "normalized_name": "tata capital",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_muthoot_finance",
+    "company_name": "Muthoot Finance",
+    "normalized_name": "muthoot finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 120,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead API Security & Gateway Engineer",
+        "source_url": "https://muthootfinance.com/careers/lead_api_sec",
+        "date": "2026-09-08",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Maintain secure perimeter for mobile loan disbursal APIs and branch banking integration.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_cholamandalam_investment",
+    "company_name": "Cholamandalam Investment and Finance",
+    "normalized_name": "cholamandalam investment and finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 160,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Senior Integration Engineer - Vehicle Finance Partner APIs",
+        "source_url": "https://cholamandalam.com/careers/api_engineer",
+        "date": "2026-08-28",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Manage dealer management system API integrations and payment gateway webhooks. Compliance with RBI NBFC master guidelines.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_shriram_finance",
+    "company_name": "Shriram Finance",
+    "normalized_name": "shriram finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 250,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Deputy General Manager - Enterprise Architecture & API Management",
+        "source_url": "https://shriramfinance.in/careers/dgm_api_architecture",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Leading unification of merged lending entity API gateways across commercial vehicle, MSME, and gold loans.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_mahindra_mahindra_financ",
+    "company_name": "Mahindra & Mahindra Financial Services",
+    "normalized_name": "mahindra mahindra financial services",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 200,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead DevSecOps Engineer - API Security & Traffic Management",
+        "source_url": "https://kotak.com/careers/devsecops_api_security",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "OWASP"
+        ],
+        "summary": "Implement OWASP API Security Top 10 mitigation policies, mTLS, HMAC, and DDoS protection on API gateway infrastructure.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "API Lead - Rural Lending Partner Integrations",
+        "source_url": "https://mahindrafinance.com/careers/api_lead_rural",
+        "date": "2026-08-26",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "DPDP"
+        ],
+        "summary": "Architect partner APIs for rural tractor and auto loans with strict data privacy under DPDP.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_l_t_finance_holdings",
+    "company_name": "L&T Finance Holdings",
+    "normalized_name": "lt finance holdings",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_aditya_birla_finance",
+    "company_name": "Aditya Birla Finance",
+    "normalized_name": "aditya birla finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 190,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hdb_financial_services",
+    "company_name": "HDB Financial Services",
+    "normalized_name": "hdb financial services",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 150,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tata_motors_finance",
+    "company_name": "Tata Motors Finance",
+    "normalized_name": "tata motors finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_piramal_capital_housing_",
+    "company_name": "Piramal Capital & Housing Finance",
+    "normalized_name": "piramal capital housing finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 140,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_poonawalla_fincorp",
+    "company_name": "Poonawalla Fincorp",
+    "normalized_name": "poonawalla fincorp",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 130,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_sundaram_finance",
+    "company_name": "Sundaram Finance",
+    "normalized_name": "sundaram finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 90,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_manappuram_finance",
+    "company_name": "Manappuram Finance",
+    "normalized_name": "manappuram finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 100,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_iifl_finance",
+    "company_name": "IIFL Finance",
+    "normalized_name": "iifl finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 170,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hero_fincorp",
+    "company_name": "Hero FinCorp",
+    "normalized_name": "hero fincorp",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 140,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bajaj_housing_finance",
+    "company_name": "Bajaj Housing Finance",
+    "normalized_name": "bajaj housing finance",
+    "industry": "BFSI - Housing Finance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 120,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Upper Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Platform Engineer - API Security & Partner Gateway",
+        "source_url": "https://naukri.com/job/bajaj-finance-principal-api-platform",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Apigee",
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead our high-throughput lending partner API gateway. Managing 50M+ daily API hits across NBFC co-lending ecosystem. Experience with Apigee hybrid or high-throughput Kong/Yappes.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_pnb_housing_finance",
+    "company_name": "PNB Housing Finance",
+    "normalized_name": "pnb housing finance",
+    "industry": "BFSI - Housing Finance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 95,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_aadhar_housing_finance",
+    "company_name": "Aadhar Housing Finance",
+    "normalized_name": "aadhar housing finance",
+    "industry": "BFSI - Housing Finance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 80,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_home_first_finance",
+    "company_name": "Home First Finance",
+    "normalized_name": "home first finance",
+    "industry": "BFSI - Housing Finance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 65,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead API Architect - Platform Modernization",
+        "source_url": "https://idfcfirstbank.com/careers/lead_api_arch",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Design modular, microservice-based API gateway architectures supporting high-concurrency retail transactions.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_clix_capital",
+    "company_name": "Clix Capital",
+    "normalized_name": "clix capital",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 60,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_dmi_finance",
+    "company_name": "DMI Finance",
+    "normalized_name": "dmi finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_northern_arc_capital",
+    "company_name": "Northern Arc Capital",
+    "normalized_name": "northern arc capital",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 85,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_avendus_finance",
+    "company_name": "Avendus Finance",
+    "normalized_name": "avendus finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 60,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_incred_financial_service",
+    "company_name": "InCred Financial Services",
+    "normalized_name": "incred financial services",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 130,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_vivriti_capital",
+    "company_name": "Vivriti Capital",
+    "normalized_name": "vivriti capital",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 90,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Lending APIs & Developer Ecosystem",
+        "source_url": "https://piramalfinance.com/careers/arch_lending_apis",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Building partner API platform for DSA and loan aggregators with real-time rate-limiting and audit logging.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_neogrowth_credit",
+    "company_name": "NeoGrowth Credit",
+    "normalized_name": "neogrowth credit",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 70,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_oxyzo_financial_services",
+    "company_name": "Oxyzo Financial Services",
+    "normalized_name": "oxyzo financial services",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 85,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_aye_finance",
+    "company_name": "Aye Finance",
+    "normalized_name": "aye finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 75,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_krazybee_services_kredit",
+    "company_name": "KrazyBee Services (KreditBee)",
+    "normalized_name": "krazybee services kreditbee",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 160,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_navi_finserv",
+    "company_name": "Navi Finserv",
+    "normalized_name": "navi finserv",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 220,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Staff Engineer - Core Lending API Gateway",
+        "source_url": "https://navi.com/careers/staff_api_gw",
+        "date": "2026-09-13",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "High-scale instant digital personal loan and home loan API gateway. Handling 10,000+ peak RPS with sub-10ms latency.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_fedbank_financial_servic",
+    "company_name": "Fedbank Financial Services",
+    "normalized_name": "fedbank financial services",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 70,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_sbfc_finance",
+    "company_name": "SBFC Finance",
+    "normalized_name": "sbfc finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 65,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC Register",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_five_star_business_finan",
+    "company_name": "Five-Star Business Finance",
+    "normalized_name": "fivestar business finance",
+    "industry": "BFSI - NBFC",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 80,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI Middle Layer NBFCs",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_life_insurance_corporati",
+    "company_name": "Life Insurance Corporation of India (LIC)",
+    "normalized_name": "life insurance of india lic",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 400,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Secure API Gateway and Partner Developer Portal for B2B Insurtech Integration",
+        "source_url": "https://gem.gov.in/tenders/gem_lic_b2b_api_gateway",
+        "date": "2026-08-28",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "LIC invites e-bids for containerized self-hosted API management with in-portal rate metering, monetization plans, and partner deal room. Replacing legacy MuleSoft licensing.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Introduction toAPI(Application Programming Interface)",
+        "source_url": "https://www.bing.com/ck/a?!&&p=056a308429e667d94c919b6d2997abec623a9f6bc9dacfb604e93ec0a5cfc609JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=0fec93ca-4853-6360-0b2b-84104995625a&u=a1aHR0cHM6Ly93d3cuZ2Vla3Nmb3JnZWVrcy5vcmcvc29mdHdhcmUtdGVzdGluZy93aGF0LWlzLWFuLWFwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Sep 1, 2026\u00b7 API architectures define the approaches and technologies used to design communication between applications. \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is anAPI? A Beginner's Guide to APIs | Postman",
+        "source_url": "https://www.bing.com/ck/a?!&&p=01ab9135b253ed19fc67f4576d1635a602cac8226ec68fcb92d7942ce446dfeaJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=0fec93ca-4853-6360-0b2b-84104995625a&u=a1aHR0cHM6Ly93d3cucG9zdG1hbi5jb20vd2hhdC1pcy1hbi1hcGkv&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Developers use APIs to bridge the gaps between small, discrete chunks of code in order to create applications that are powerful, \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is anAPI(application programming interface)? -IBM",
+        "source_url": "https://www.bing.com/ck/a?!&&p=395ea13b602ac02119e8bab7c21c235b5c79c51ab4c5486baee5767dfb390fcaJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=0fec93ca-4853-6360-0b2b-84104995625a&u=a1aHR0cHM6Ly93d3cuaWJtLmNvbS90aGluay90b3BpY3MvYXBp&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Apr 9, 2024\u00b7 An API is a set of rules or protocols that enables software applications to communicate with each other to exchange \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is an API? - Application Programming Interfaces Explained - AWS",
+        "source_url": "https://www.bing.com/ck/a?!&&p=230c1c5311d1299500aeeea85ad3694361c714edc3ccd8a7fd04a31521f51e9eJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=0fec93ca-4853-6360-0b2b-84104995625a&u=a1aHR0cHM6Ly9hd3MuYW1hem9uLmNvbS93aGF0LWlzL2FwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "API stands for Application Programming Interface. In the context of APIs, the word Application refers to any software with a distinct \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Welcome - AmazonAPI Gateway",
+        "source_url": "https://www.bing.com/ck/a?!&&p=e319ee53b9170995b02b89fdad80676d2e24ed73871154b7b3ce5a2ed745beb0JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly9kb2NzLmF3cy5hbWF6b24uY29tL2FwaWdhdGV3YXkvbGF0ZXN0L2FwaS9XZWxjb21lLmh0bWw&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "2 days ago\u00b7 API Gateway allows developers to securely connect mobile and web applications to APIs that run on AWS Lambda, \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Introduction toAPI(Application Programming Interface)",
+        "source_url": "https://www.bing.com/ck/a?!&&p=e461d2c226cfaa0ff1aa37d1c77e15e8f4e387c47ef7eb83dc5c197eb510229cJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=3c0b1eb3-9ee9-639c-1c57-09699f356275&u=a1aHR0cHM6Ly93d3cuZ2Vla3Nmb3JnZWVrcy5vcmcvc29mdHdhcmUtdGVzdGluZy93aGF0LWlzLWFuLWFwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Sep 1, 2026\u00b7 API architectures define the approaches and technologies used to design communication between applications. \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "What is anAPI? A Beginner's Guide to APIs | Postman",
+        "source_url": "https://www.bing.com/ck/a?!&&p=3bc5881c27a8b359f0241781b37bd32b5f08582b91595b7e723787ed82488947JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=3c0b1eb3-9ee9-639c-1c57-09699f356275&u=a1aHR0cHM6Ly93d3cucG9zdG1hbi5jb20vd2hhdC1pcy1hbi1hcGkv&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Developers use APIs to bridge the gaps between small, discrete chunks of code in order to create applications that are powerful, \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "What is anAPI(application programming interface)? -IBM",
+        "source_url": "https://www.bing.com/ck/a?!&&p=3cdd653f9fc47cc9a6337d8874e22e1770d1ae7d0f2c38f28750deff6b783d2cJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=3c0b1eb3-9ee9-639c-1c57-09699f356275&u=a1aHR0cHM6Ly93d3cuaWJtLmNvbS90aGluay90b3BpY3MvYXBp&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Apr 9, 2024\u00b7 An API is a set of rules or protocols that enables software applications to communicate with each other to exchange \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "What is an API? - Application Programming Interfaces Explained - AWS",
+        "source_url": "https://www.bing.com/ck/a?!&&p=87b3865750c77a49bd1db3dc3226d0c8dcf30b6cf237c3da0fc629d32fc56a01JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=3c0b1eb3-9ee9-639c-1c57-09699f356275&u=a1aHR0cHM6Ly9hd3MuYW1hem9uLmNvbS93aGF0LWlzL2FwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "API stands for Application Programming Interface. In the context of APIs, the word Application refers to any software with a distinct \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Introduction toAPI(Application Programming Interface)",
+        "source_url": "https://www.bing.com/ck/a?!&&p=160ce93e26331950fac727643bc7293bb4dc305e04f9d63e450da0a85f57bfafJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=1b9038c7-51b8-6db4-17b1-2f1d50646c64&u=a1aHR0cHM6Ly93d3cuZ2Vla3Nmb3JnZWVrcy5vcmcvc29mdHdhcmUtdGVzdGluZy93aGF0LWlzLWFuLWFwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Sep 1, 2026\u00b7 API architectures define the approaches and technologies used to design communication between applications. \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "What is anAPI? A Beginner's Guide to APIs | Postman",
+        "source_url": "https://www.bing.com/ck/a?!&&p=8ebc1859d1932ecca75badd8fc46c417586566195f0f3508ce69035509c0e921JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=1b9038c7-51b8-6db4-17b1-2f1d50646c64&u=a1aHR0cHM6Ly93d3cucG9zdG1hbi5jb20vd2hhdC1pcy1hbi1hcGkv&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Developers use APIs to bridge the gaps between small, discrete chunks of code in order to create applications that are powerful, \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "What is anAPI(application programming interface)? -IBM",
+        "source_url": "https://www.bing.com/ck/a?!&&p=8d7f721ed06c1fe80480c5b3d60fbb25d9a3c938816ec4de2085b1ea57cd954fJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=1b9038c7-51b8-6db4-17b1-2f1d50646c64&u=a1aHR0cHM6Ly93d3cuaWJtLmNvbS90aGluay90b3BpY3MvYXBp&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Apr 9, 2024\u00b7 An API is a set of rules or protocols that enables software applications to communicate with each other to exchange \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "What is an API? - Application Programming Interfaces Explained - AWS",
+        "source_url": "https://www.bing.com/ck/a?!&&p=96255b937c9546572645daa5459b64526b76136b531ef30b4b82253c73592d5cJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=1b9038c7-51b8-6db4-17b1-2f1d50646c64&u=a1aHR0cHM6Ly9hd3MuYW1hem9uLmNvbS93aGF0LWlzL2FwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "API stands for Application Programming Interface. In the context of APIs, the word Application refers to any software with a distinct \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Introduction toAPI(Application Programming Interface)",
+        "source_url": "https://www.bing.com/ck/a?!&&p=b1e24f9397980bd657dd2c3b315a2b7ceb81bf5666f5158c708b64ee42a19893JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=300c8e1f-32ce-6de7-0fc8-99c533ba6c40&u=a1aHR0cHM6Ly93d3cuZ2Vla3Nmb3JnZWVrcy5vcmcvc29mdHdhcmUtdGVzdGluZy93aGF0LWlzLWFuLWFwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Sep 1, 2026\u00b7 API architectures define the approaches and technologies used to design communication between applications. \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is anAPI? A Beginner's Guide to APIs | Postman",
+        "source_url": "https://www.bing.com/ck/a?!&&p=cd230f3defa7662891b8709149612a25400dcaf4daec9d187274130308430dc3JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=300c8e1f-32ce-6de7-0fc8-99c533ba6c40&u=a1aHR0cHM6Ly93d3cucG9zdG1hbi5jb20vd2hhdC1pcy1hbi1hcGkv&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Developers use APIs to bridge the gaps between small, discrete chunks of code in order to create applications that are powerful, \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is anAPI(application programming interface)? -IBM",
+        "source_url": "https://www.bing.com/ck/a?!&&p=5ff5331cc0e796e50fd39fd8b283132ffde0b9bd47a2ddf9d639106329d116fdJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=300c8e1f-32ce-6de7-0fc8-99c533ba6c40&u=a1aHR0cHM6Ly93d3cuaWJtLmNvbS90aGluay90b3BpY3MvYXBp&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Apr 9, 2024\u00b7 An API is a set of rules or protocols that enables software applications to communicate with each other to exchange \u2026",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "What is an API? - Application Programming Interfaces Explained - AWS",
+        "source_url": "https://www.bing.com/ck/a?!&&p=3f66a0b4d16df5c53e8aa3e20f0eafb21d83cb65390569883e2e650e59016169JmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=300c8e1f-32ce-6de7-0fc8-99c533ba6c40&u=a1aHR0cHM6Ly9hd3MuYW1hem9uLmNvbS93aGF0LWlzL2FwaS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "API stands for Application Programming Interface. In the context of APIs, the word Application refers to any software with a distinct \u2026",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "MuleSoft"
+  },
+  {
+    "account_id": "acc_hdfc_life_insurance",
+    "company_name": "HDFC Life Insurance",
+    "normalized_name": "hdfc life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 300,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Vice President - API Platform Engineering & Developer Experience",
+        "source_url": "https://hdfcbank.com/careers/vp_api_platform",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "Zero Trust"
+        ],
+        "summary": "Lead the enterprise API gateway platform managing over 250 million daily transactions. Experience in Apigee hybrid and modern Zero Trust API architecture.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Chief Architect - API First Ecosystem & InsurTech Alliances",
+        "source_url": "https://hdfclife.com/careers/chief_architect_api",
+        "date": "2026-09-09",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale HDFC Life's B2B partner APIs connecting 50+ banks, web aggregators (PolicyBazaar), and brokers. Compliance with IRDAI Bima Sugam initiative.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_icici_prudential_life_in",
+    "company_name": "ICICI Prudential Life Insurance",
+    "normalized_name": "icici prudential life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 280,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Open Banking & Partner Ecosystem APIs",
+        "source_url": "https://icicibank.com/careers/arch_open_banking",
+        "date": "2026-09-11",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Architect high-speed low-latency API gateway handling partner integrations for corporate banking, trade finance, and FASTag.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead Integration Architect - Partner APIs & Cloud Security",
+        "source_url": "https://iciciprulife.com/careers/lead_integration_arch",
+        "date": "2026-09-03",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Maintain enterprise gateway for policy issuance, premium payment, and claims settlement APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_sbi_life_insurance",
+    "company_name": "SBI Life Insurance",
+    "normalized_name": "sbi life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 250,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Enterprise API Security Gateway & Sandbox Environment",
+        "source_url": "https://sbilife.co.in/tenders/rfp_api_security_gw_2026",
+        "date": "2026-09-06",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "Cert-IN",
+          "Zero Trust"
+        ],
+        "summary": "Supply, installation and maintenance of Enterprise API Gateway with Cert-IN Zero Trust compliance and on-premise deployment.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_max_life_insurance",
+    "company_name": "Max Life Insurance",
+    "normalized_name": "max life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 220,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bajaj_allianz_life_insur",
+    "company_name": "Bajaj Allianz Life Insurance",
+    "normalized_name": "bajaj allianz life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 200,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Platform Engineer - API Security & Partner Gateway",
+        "source_url": "https://naukri.com/job/bajaj-finance-principal-api-platform",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Apigee",
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead our high-throughput lending partner API gateway. Managing 50M+ daily API hits across NBFC co-lending ecosystem. Experience with Apigee hybrid or high-throughput Kong/Yappes.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_kotak_mahindra_life_insu",
+    "company_name": "Kotak Mahindra Life Insurance",
+    "normalized_name": "kotak mahindra life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead DevSecOps Engineer - API Security & Traffic Management",
+        "source_url": "https://kotak.com/careers/devsecops_api_security",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "OWASP"
+        ],
+        "summary": "Implement OWASP API Security Top 10 mitigation policies, mTLS, HMAC, and DDoS protection on API gateway infrastructure.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "API Lead - Rural Lending Partner Integrations",
+        "source_url": "https://mahindrafinance.com/careers/api_lead_rural",
+        "date": "2026-08-26",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "DPDP"
+        ],
+        "summary": "Architect partner APIs for rural tractor and auto loans with strict data privacy under DPDP.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_aditya_birla_sun_life_in",
+    "company_name": "Aditya Birla Sun Life Insurance",
+    "normalized_name": "aditya birla sun life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 170,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tata_aia_life_insurance",
+    "company_name": "Tata AIA Life Insurance",
+    "normalized_name": "tata aia life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 190,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_pnb_metlife_india_insura",
+    "company_name": "PNB MetLife India Insurance",
+    "normalized_name": "pnb metlife india insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 150,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_indiafirst_life_insuranc",
+    "company_name": "IndiaFirst Life Insurance",
+    "normalized_name": "indiafirst life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_canara_hsbc_life_insuran",
+    "company_name": "Canara HSBC Life Insurance",
+    "normalized_name": "canara hsbc life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 105,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Chief Technology Manager - API Security & Platform Infrastructure",
+        "source_url": "https://canarabank.com/careers/ctm_api_security",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "Cert-IN"
+        ],
+        "summary": "Oversee enterprise API security gateway, OAuth2 token service, and Cert-IN compliance for internet banking and mobile banking APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_star_union_dai_ichi_life",
+    "company_name": "Star Union Dai-ichi Life Insurance",
+    "normalized_name": "star union daiichi life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 90,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Selection of Vendor for Enterprise Integration Layer and Microservices API Gateway",
+        "source_url": "https://unionbankofindia.co.in/tenders/tender_api_gateway_2026",
+        "date": "2026-08-25",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Replacement of end-of-support integration bus with containerized lightweight API gateway supporting 1500+ RPS and on-premises deployment.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Head of Digital Engineering & Cashless Hospital APIs (ABDM / NHCX)",
+        "source_url": "https://starhealth.in/careers/head_digital_eng",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "ABDM"
+        ],
+        "summary": "Architect integration with National Health Claims Exchange (NHCX) and hospital provider networks under ABDM.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_ageas_federal_life_insur",
+    "company_name": "Ageas Federal Life Insurance",
+    "normalized_name": "ageas federal life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 75,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Senior Manager - API Gateway & Cloud Microservices",
+        "source_url": "https://federalbank.co.in/careers/mgr_api_cloud",
+        "date": "2026-08-27",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Manage on-premise and hybrid API gateway clusters for neo-banking fintech partnerships and remittances.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_aviva_life_insurance_ind",
+    "company_name": "Aviva Life Insurance India",
+    "normalized_name": "aviva life insurance india",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 70,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_edelweiss_tokio_life_ins",
+    "company_name": "Edelweiss Tokio Life Insurance",
+    "normalized_name": "edelweiss tokio life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 85,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bharti_axa_life_insuranc",
+    "company_name": "Bharti AXA Life Insurance",
+    "normalized_name": "bharti axa life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 80,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Airtel IQ CPaaS & API Gateway",
+        "source_url": "https://airtel.in/careers/arch_airtel_iq",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale Airtel IQ communication and omnichannel APIs with monetization, rate plans, and developer sandbox.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_future_generali_india_li",
+    "company_name": "Future Generali India Life Insurance",
+    "normalized_name": "future generali india life insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 75,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_icici_lombard_general_in",
+    "company_name": "ICICI Lombard General Insurance",
+    "normalized_name": "icici lombard general insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 220,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Open Banking & Partner Ecosystem APIs",
+        "source_url": "https://icicibank.com/careers/arch_open_banking",
+        "date": "2026-09-11",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Architect high-speed low-latency API gateway handling partner integrations for corporate banking, trade finance, and FASTag.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead Integration Architect - Partner APIs & Cloud Security",
+        "source_url": "https://iciciprulife.com/careers/lead_integration_arch",
+        "date": "2026-09-03",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Maintain enterprise gateway for policy issuance, premium payment, and claims settlement APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_the_new_india_assurance",
+    "company_name": "The New India Assurance",
+    "normalized_name": "the new india assurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 180,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_united_india_insurance",
+    "company_name": "United India Insurance",
+    "normalized_name": "united india insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 150,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_national_insurance_compa",
+    "company_name": "National Insurance Company",
+    "normalized_name": "national insurance company",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 140,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_the_oriental_insurance_c",
+    "company_name": "The Oriental Insurance Company",
+    "normalized_name": "the oriental insurance company",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 130,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bajaj_allianz_general_in",
+    "company_name": "Bajaj Allianz General Insurance",
+    "normalized_name": "bajaj allianz general insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 210,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Platform Engineer - API Security & Partner Gateway",
+        "source_url": "https://naukri.com/job/bajaj-finance-principal-api-platform",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Apigee",
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead our high-throughput lending partner API gateway. Managing 50M+ daily API hits across NBFC co-lending ecosystem. Experience with Apigee hybrid or high-throughput Kong/Yappes.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_hdfc_ergo_general_insura",
+    "company_name": "HDFC ERGO General Insurance",
+    "normalized_name": "hdfc ergo general insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 240,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Vice President - API Platform Engineering & Developer Experience",
+        "source_url": "https://hdfcbank.com/careers/vp_api_platform",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "Zero Trust"
+        ],
+        "summary": "Lead the enterprise API gateway platform managing over 250 million daily transactions. Experience in Apigee hybrid and modern Zero Trust API architecture.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Chief Architect - API First Ecosystem & InsurTech Alliances",
+        "source_url": "https://hdfclife.com/careers/chief_architect_api",
+        "date": "2026-09-09",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale HDFC Life's B2B partner APIs connecting 50+ banks, web aggregators (PolicyBazaar), and brokers. Compliance with IRDAI Bima Sugam initiative.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_tata_aig_general_insuran",
+    "company_name": "Tata AIG General Insurance",
+    "normalized_name": "tata aig general insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 200,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_star_health_and_allied_i",
+    "company_name": "Star Health and Allied Insurance",
+    "normalized_name": "star health and allied insurance",
+    "industry": "BFSI - Health Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 260,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Head of Digital Engineering & Cashless Hospital APIs (ABDM / NHCX)",
+        "source_url": "https://starhealth.in/careers/head_digital_eng",
+        "date": "2026-09-14",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "ABDM"
+        ],
+        "summary": "Architect integration with National Health Claims Exchange (NHCX) and hospital provider networks under ABDM.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_care_health_insurance",
+    "company_name": "Care Health Insurance",
+    "normalized_name": "care health insurance",
+    "industry": "BFSI - Health Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 190,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_niva_bupa_health_insuran",
+    "company_name": "Niva Bupa Health Insurance",
+    "normalized_name": "niva bupa health insurance",
+    "industry": "BFSI - Health Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_aditya_birla_health_insu",
+    "company_name": "Aditya Birla Health Insurance",
+    "normalized_name": "aditya birla health insurance",
+    "industry": "BFSI - Health Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 140,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_manipalcigna_health_insu",
+    "company_name": "ManipalCigna Health Insurance",
+    "normalized_name": "manipalcigna health insurance",
+    "industry": "BFSI - Health Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 120,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_go_digit_general_insuran",
+    "company_name": "Go Digit General Insurance",
+    "normalized_name": "go digit general insurance",
+    "industry": "BFSI - InsurTech / General",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 220,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Senior Platform Engineer - Partner API Monetization & Developer Sandbox",
+        "source_url": "https://godigit.com/careers/api_platform_engineer",
+        "date": "2026-09-11",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Build high-throughput partner APIs for motor and health insurance distribution. In-portal analytics, rate metering, and auto-onboarding.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_acko_general_insurance",
+    "company_name": "Acko General Insurance",
+    "normalized_name": "acko general insurance",
+    "industry": "BFSI - InsurTech / General",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 200,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_sbi_general_insurance",
+    "company_name": "SBI General Insurance",
+    "normalized_name": "sbi general insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 160,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Enterprise API Security Gateway & Sandbox Environment",
+        "source_url": "https://sbilife.co.in/tenders/rfp_api_security_gw_2026",
+        "date": "2026-09-06",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "Cert-IN",
+          "Zero Trust"
+        ],
+        "summary": "Supply, installation and maintenance of Enterprise API Gateway with Cert-IN Zero Trust compliance and on-premise deployment.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_cholamandalam_ms_general",
+    "company_name": "Cholamandalam MS General Insurance",
+    "normalized_name": "cholamandalam ms general insurance",
+    "industry": "BFSI - Insurance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 130,
+    "regulatory_body": "IRDAI",
+    "registry_source": "IRDAI Registered Insurers",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Senior Integration Engineer - Vehicle Finance Partner APIs",
+        "source_url": "https://cholamandalam.com/careers/api_engineer",
+        "date": "2026-08-28",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Manage dealer management system API integrations and payment gateway webhooks. Compliance with RBI NBFC master guidelines.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_national_payments_corpor",
+    "company_name": "National Payments Corporation of India (NPCI)",
+    "normalized_name": "national payments of india npci",
+    "industry": "BFSI - Payments Infra",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 450,
+    "regulatory_body": "RBI",
+    "registry_source": "NPCI Umbrella Entity",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Infrastructure Specialist (UPI / ONDC Ecosystem)",
+        "source_url": "https://npci.org.in/careers/api_infra_specialist",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Architect mission-critical zero-trust API management infrastructure. Strict compliance with RBI and data-localization mandates.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_pine_labs",
+    "company_name": "Pine Labs",
+    "normalized_name": "pine labs",
+    "industry": "BFSI - Payments / Merchant Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 350,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Director of Engineering - Merchant API Gateway & Developer Platform",
+        "source_url": "https://pinelabs.com/careers/dir_eng_api",
+        "date": "2026-09-08",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Managing POS, payment gateway, and loyalty APIs for over 500,000 merchant points across India and SEA.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead Product Architect - Partner API Monetization & Marketplace",
+        "source_url": "https://setu.co/careers/lead_product_architect",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "RBI",
+          "Account Aggregator"
+        ],
+        "summary": "Scaling developer marketplace, usage metering, and automated invoicing for Account Aggregator APIs under RBI data localization.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_razorpay_software",
+    "company_name": "Razorpay Software",
+    "normalized_name": "razorpay software",
+    "industry": "BFSI - Payments / Gateway",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 500,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Staff Software Engineer - Core API Platform & Traffic Engineering",
+        "source_url": "https://razorpay.com/careers/staff_api_platform",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Manage API gateway routing, rate limiting, and mTLS security for millions of payment transactions daily.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_phonepe_private_limited",
+    "company_name": "PhonePe Private Limited",
+    "normalized_name": "phonepe private",
+    "industry": "BFSI - Payments / Fintech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 800,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Distributed API Gateway & Microservices Edge",
+        "source_url": "https://phonepe.com/careers/principal_arch_edge",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale private cloud API edge processing over 100M+ UPI and wallet transactions daily. Data localization compliance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_paytm_one97_communicatio",
+    "company_name": "Paytm (One97 Communications)",
+    "normalized_name": "paytm one97 communications",
+    "industry": "BFSI - Payments / Fintech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 650,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_billdesk_indiaideas_com",
+    "company_name": "BillDesk (IndiaIdeas.com)",
+    "normalized_name": "billdesk indiaideascom",
+    "industry": "BFSI - Payments Infra",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 280,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_payu_payments_private_li",
+    "company_name": "PayU Payments Private Limited",
+    "normalized_name": "payu payments private",
+    "industry": "BFSI - Payments Gateway",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 300,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Distributed API Gateway & Microservices Edge",
+        "source_url": "https://phonepe.com/careers/principal_arch_edge",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale private cloud API edge processing over 100M+ UPI and wallet transactions daily. Data localization compliance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_cashfree_payments_india",
+    "company_name": "Cashfree Payments India",
+    "normalized_name": "cashfree payments india",
+    "industry": "BFSI - Payments / Payouts",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 220,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_ccavenue_infibeam_avenue",
+    "company_name": "CCAvenue (Infibeam Avenues)",
+    "normalized_name": "ccavenue infibeam avenues",
+    "industry": "BFSI - Payments Gateway",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 200,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_cred_dreamplug_technolog",
+    "company_name": "CRED (Dreamplug Technologies)",
+    "normalized_name": "cred dreamplug technologies",
+    "industry": "BFSI - FinTech Platform",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 250,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI NBFC & Account Aggregator",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bharatpe_resilient_innov",
+    "company_name": "BharatPe (Resilient Innovations)",
+    "normalized_name": "bharatpe resilient innovations",
+    "industry": "BFSI - Merchant Fintech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_zeta_directi",
+    "company_name": "Zeta (Directi)",
+    "normalized_name": "zeta directi",
+    "industry": "BFSI - Core Banking Fintech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 400,
+    "regulatory_body": "RBI",
+    "registry_source": "Fintech Infrastructure Provider",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_juspay_technologies",
+    "company_name": "Juspay Technologies",
+    "normalized_name": "juspay technologies",
+    "industry": "BFSI - Payments Orchestration",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 350,
+    "regulatory_body": "RBI",
+    "registry_source": "RBI PA/PG Authorization",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_setu_pine_labs",
+    "company_name": "Setu (Pine Labs)",
+    "normalized_name": "setu pine labs",
+    "industry": "BFSI - Open Banking / AA Infra",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 120,
+    "regulatory_body": "RBI",
+    "registry_source": "Account Aggregator TSP",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Director of Engineering - Merchant API Gateway & Developer Platform",
+        "source_url": "https://pinelabs.com/careers/dir_eng_api",
+        "date": "2026-09-08",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Managing POS, payment gateway, and loyalty APIs for over 500,000 merchant points across India and SEA.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead Product Architect - Partner API Monetization & Marketplace",
+        "source_url": "https://setu.co/careers/lead_product_architect",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [
+          "RBI",
+          "Account Aggregator"
+        ],
+        "summary": "Scaling developer marketplace, usage metering, and automated invoicing for Account Aggregator APIs under RBI data localization.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_m2p_fintech_yap",
+    "company_name": "M2P Fintech (Yap)",
+    "normalized_name": "m2p fintech yap",
+    "industry": "BFSI - Banking-as-a-Service",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 250,
+    "regulatory_body": "RBI",
+    "registry_source": "Fintech Infrastructure TSP",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead Architect - Banking-as-a-Service API Orchestration",
+        "source_url": "https://m2pfintech.com/careers/lead_arch_baas",
+        "date": "2026-09-02",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Architect multi-tenant BaaS API platform powering co-branded cards and lending products across 30+ sponsor banks.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_fpl_technologies_onecard",
+    "company_name": "FPL Technologies (OneCard)",
+    "normalized_name": "fpl technologies onecard",
+    "industry": "BFSI - Credit Card Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 140,
+    "regulatory_body": "RBI",
+    "registry_source": "Co-Branded Card Tech",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_zaggle_prepaid_ocean_ser",
+    "company_name": "Zaggle Prepaid Ocean Services",
+    "normalized_name": "zaggle prepaid ocean services",
+    "industry": "BFSI - Corporate FinTech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 100,
+    "regulatory_body": "RBI",
+    "registry_source": "Fintech Platform Provider",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_slice_garagepreneurs",
+    "company_name": "Slice (GaragePreneurs)",
+    "normalized_name": "slice garagepreneurs",
+    "industry": "BFSI - Small Finance Bank Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "RBI",
+    "registry_source": "SFB Amalgamation Partner",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_national_informatics_cen",
+    "company_name": "National Informatics Centre (NIC)",
+    "normalized_name": "national informatics centre nic",
+    "industry": "Government / IT Infra",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 1200,
+    "regulatory_body": "MeitY",
+    "registry_source": "Government IT Bodies",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Zero Trust API Gateway & Management Suite for National E-Governance Portals",
+        "source_url": "https://eprocure.gov.in/cppp/tender_nic_zerotrust_api",
+        "date": "2026-08-30",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "Cert-IN",
+          "Zero Trust"
+        ],
+        "summary": "NIC invites bids for on-premises Zero Trust API management software with Cert-IN certification and sovereign hosting in national data centers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_centre_for_railway_infor",
+    "company_name": "Centre for Railway Information Systems (CRIS)",
+    "normalized_name": "centre for railway information systems cris",
+    "industry": "Government / Railway Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 300,
+    "regulatory_body": "Ministry of Railways",
+    "registry_source": "Ministry of Railways",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for High Availability API Gateway for Next Gen Passenger Reservation System",
+        "source_url": "https://cris.org.in/tenders/rfp_api_gateway_prs",
+        "date": "2026-09-07",
+        "incumbents_detected": [
+          "IBM API Connect"
+        ],
+        "compliance_signals": [],
+        "summary": "CRIS invites bids for replacement of integration layer with containerized, high-throughput on-premise API Gateway.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "IBM API Connect"
+  },
+  {
+    "account_id": "acc_gem_government_e_marketp",
+    "company_name": "GeM - Government e-Marketplace SPV",
+    "normalized_name": "gem government emarketplace",
+    "industry": "Government / E-Procurement",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 150,
+    "regulatory_body": "Ministry of Commerce",
+    "registry_source": "GeM Special Purpose Vehicle",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Head of Platform Engineering & API Governance",
+        "source_url": "https://gem.gov.in/careers/head_platform_engineering",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead the e-procurement API platform connecting over 100,000 government buyers and sellers. Experience in API lifecycle, RBAC, and gateway monitoring.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "Amazon API Gateway|APIManagement | Amazon Web Services",
+        "source_url": "https://www.bing.com/ck/a?!&&p=f6cec9278b15a35b3c603d46ecd2446d5b0903a6730345252f52b2506420d3feJmltdHM9MTc4OTc3NjAwMA&ptn=3&ver=2&hsh=4&fclid=2577866c-103b-6eb5-3067-91b611146ff6&u=a1aHR0cHM6Ly9hd3MuYW1hem9uLmNvbS9hcGktZ2F0ZXdheS8&ntb=1",
+        "date": "2026-09-20",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "Amazon API Gateway is a fully managed service that makes it easy for developers to create, publish, maintain, monitor, and secure \u2026",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_national_health_authorit",
+    "company_name": "National Health Authority (NHA / ABDM)",
+    "normalized_name": "national health authority nha abdm",
+    "industry": "Healthcare / E-Health Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "MoHFW",
+    "registry_source": "Ayushman Bharat Digital Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for High-Throughput ABDM Gateway and Consent API Manager",
+        "source_url": "https://gem.gov.in/tenders/nha_abdm_gateway_rfp",
+        "date": "2026-09-02",
+        "incumbents_detected": [],
+        "compliance_signals": [],
+        "summary": "National Health Authority requires self-contained API gateway and developer marketplace for hospitals and diagnostic labs under Ayushman Bharat Digital Mission.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_unique_identification_au",
+    "company_name": "Unique Identification Authority of India (UIDAI)",
+    "normalized_name": "unique identification authority of india uidai",
+    "industry": "Government / Identity Infra",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 400,
+    "regulatory_body": "MeitY",
+    "registry_source": "Aadhaar Regulatory Body",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Aadhaar Authentication API Security Gateway Revamp",
+        "source_url": "https://uidai.gov.in/tenders/rfp_aadhaar_api_security",
+        "date": "2026-08-22",
+        "incumbents_detected": [],
+        "compliance_signals": [
+          "Zero Trust"
+        ],
+        "summary": "Supply of ultra-secure Zero Trust API gateway for billion-scale Aadhaar e-KYC authentication with strict data residency.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_goods_and_services_tax_n",
+    "company_name": "Goods and Services Tax Network (GSTN)",
+    "normalized_name": "goods and services tax network gstn",
+    "industry": "Government / Tax Tech Infra",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 280,
+    "regulatory_body": "Ministry of Finance",
+    "registry_source": "GST Network SPV",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Enhancement of GSP / ASP API Gateway & Rate Metering Platform",
+        "source_url": "https://gstn.org.in/tenders/tender_gsp_api_gw",
+        "date": "2026-08-25",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "GSTN requires scalable API Gateway supporting 50,000+ RPS peak return filing traffic with granular throttling and partner quotas.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_irctc_indian_railway_cat",
+    "company_name": "IRCTC (Indian Railway Catering & Tourism)",
+    "normalized_name": "irctc indian railway catering tourism",
+    "industry": "Government / Travel Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 160,
+    "regulatory_body": "Ministry of Railways",
+    "registry_source": "Railway Central Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Implementation of API Banking Gateway & Open Banking Sandbox",
+        "source_url": "https://indianbank.in/tenders/rfp_open_banking_api",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Indian Bank invites bids for secure on-premise API Gateway to replace legacy MuleSoft licensing. Focus on RBI Master Direction for IT Governance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "MuleSoft"
+  },
+  {
+    "account_id": "acc_centre_for_development_o",
+    "company_name": "Centre for Development of Advanced Computing (C-DAC)",
+    "normalized_name": "centre for development of advanced computing cdac",
+    "industry": "Government / R&D Computing",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 600,
+    "regulatory_body": "MeitY",
+    "registry_source": "MeitY Research Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bharat_electronics_limit",
+    "company_name": "Bharat Electronics Limited (BEL)",
+    "normalized_name": "bharat electronics bel",
+    "industry": "Government / Defense Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 500,
+    "regulatory_body": "Ministry of Defence",
+    "registry_source": "Navratna Defense PSU",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_digital_india_corporatio",
+    "company_name": "Digital India Corporation (DIC)",
+    "normalized_name": "digital india dic",
+    "industry": "Government / E-Governance",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 120,
+    "regulatory_body": "MeitY",
+    "registry_source": "MeitY E-Gov SPV",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_national_e_governance_di",
+    "company_name": "National E-Governance Division (NeGD)",
+    "normalized_name": "national egovernance division negd",
+    "industry": "Government / E-Gov Platform",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 140,
+    "regulatory_body": "MeitY",
+    "registry_source": "DigiLocker & UMANG Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_income_tax_department_cp",
+    "company_name": "Income Tax Department (CPC / Systems)",
+    "normalized_name": "income tax department cpc systems",
+    "industry": "Government / Direct Tax Tech",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 350,
+    "regulatory_body": "CBDT / Ministry of Finance",
+    "registry_source": "Central Processing Centre",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Enhancement of GSP / ASP API Gateway & Rate Metering Platform",
+        "source_url": "https://gstn.org.in/tenders/tender_gsp_api_gw",
+        "date": "2026-08-25",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "GSTN requires scalable API Gateway supporting 50,000+ RPS peak return filing traffic with granular throttling and partner quotas.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_ministry_of_corporate_af",
+    "company_name": "Ministry of Corporate Affairs (MCA21)",
+    "normalized_name": "ministry of corporate affairs mca21",
+    "industry": "Government / Corporate Affairs",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 150,
+    "regulatory_body": "MCA",
+    "registry_source": "MCA Portal Systems",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_employees_provident_fund",
+    "company_name": "Employees' Provident Fund Organisation (EPFO)",
+    "normalized_name": "employees provident fund organisation epfo",
+    "industry": "Government / Social Security",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 200,
+    "regulatory_body": "Ministry of Labour",
+    "registry_source": "EPFO Central Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_pension_fund_regulatory_",
+    "company_name": "Pension Fund Regulatory and Development Authority (PFRDA)",
+    "normalized_name": "pension fund regulatory and development authority pfrda",
+    "industry": "BFSI - Regulator / Pension",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 60,
+    "regulatory_body": "PFRDA",
+    "registry_source": "National Pension System",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_securities_and_exchange_",
+    "company_name": "Securities and Exchange Board of India (SEBI)",
+    "normalized_name": "securities and exchange board of india sebi",
+    "industry": "BFSI - Capital Markets Regulator",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 2,000",
+    "est_engineering_team": 120,
+    "regulatory_body": "SEBI",
+    "registry_source": "Capital Markets Regulator",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_mahaonline_government_of",
+    "company_name": "MahaOnline (Government of Maharashtra)",
+    "normalized_name": "mahaonline government of maharashtra",
+    "industry": "Government / State E-Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "Govt of Maharashtra",
+    "registry_source": "State E-Gov Joint Venture",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_kerala_state_it_mission_",
+    "company_name": "Kerala State IT Mission (KSITM)",
+    "normalized_name": "kerala state it mission ksitm",
+    "industry": "Government / State E-Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 90,
+    "regulatory_body": "Govt of Kerala",
+    "registry_source": "State E-Governance Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "GeM RFP: Supply, Implementation and Support of Enterprise API Management Platform & Security Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_rfp_sbi_api_2026",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "Cert-IN",
+          "Zero Trust"
+        ],
+        "summary": "State Bank of India invites bids for on-premises enterprise API Gateway with developer portal and Cert-IN zero trust compliance. Must run on sovereign private cloud infrastructure without external data egress.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Lead API Architect - Core Banking & Open Banking Ecosystem",
+        "source_url": "https://bank.sbi/careers/job_api_lead_09",
+        "date": "2026-09-08",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [
+          "RBI",
+          "Zero Trust"
+        ],
+        "summary": "Looking for Enterprise API Architect to manage migration of legacy WSO2 API Manager stack to modern high-throughput Zero Trust gateway. Experience with RBI IT governance directions required.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_centre_for_e_governance_",
+    "company_name": "Centre for e-Governance Karnataka (CeG)",
+    "normalized_name": "centre for egovernance karnataka ceg",
+    "industry": "Government / State E-Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 95,
+    "regulatory_body": "Govt of Karnataka",
+    "registry_source": "State E-Governance Body",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_rajcomp_info_services_go",
+    "company_name": "RajCOMP Info Services (Govt of Rajasthan)",
+    "normalized_name": "rajcomp info services govt of rajasthan",
+    "industry": "Government / State E-Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 130,
+    "regulatory_body": "Govt of Rajasthan",
+    "registry_source": "State IT Corporation",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_webel_west_bengal_electr",
+    "company_name": "Webel (West Bengal Electronics Industry Dev Corp)",
+    "normalized_name": "webel west bengal electronics industry dev",
+    "industry": "Government / State E-Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 85,
+    "regulatory_body": "Govt of West Bengal",
+    "registry_source": "State Electronics Corporation",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_oil_and_natural_gas_corp",
+    "company_name": "Oil and Natural Gas Corporation (ONGC)",
+    "normalized_name": "oil and natural gas ongc",
+    "industry": "Energy / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 150,
+    "regulatory_body": "Ministry of Petroleum",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Enterprise API Management Platform for Upstream ERP Integration",
+        "source_url": "https://tenders.ongc.co.in/rfp_api_management_ongc",
+        "date": "2026-08-29",
+        "incumbents_detected": [
+          "Axway"
+        ],
+        "compliance_signals": [
+          "Cert-IN"
+        ],
+        "summary": "ONGC invites bids for on-premise secure API gateway connecting SAP ERP to field automation systems with Cert-IN compliance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Axway"
+  },
+  {
+    "account_id": "acc_indian_oil_corporation_l",
+    "company_name": "Indian Oil Corporation Limited (IOCL)",
+    "normalized_name": "indian oil iocl",
+    "industry": "Energy / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 180,
+    "regulatory_body": "Ministry of Petroleum",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "RFP for Implementation of API Banking Gateway & Open Banking Sandbox",
+        "source_url": "https://indianbank.in/tenders/rfp_open_banking_api",
+        "date": "2026-09-04",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "RBI"
+        ],
+        "summary": "Indian Bank invites bids for secure on-premise API Gateway to replace legacy MuleSoft licensing. Focus on RBI Master Direction for IT Governance.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "tender",
+        "title": "RFP for Enterprise API Management Platform for Upstream ERP Integration",
+        "source_url": "https://tenders.ongc.co.in/rfp_api_management_ongc",
+        "date": "2026-08-29",
+        "incumbents_detected": [
+          "Axway"
+        ],
+        "compliance_signals": [
+          "Cert-IN"
+        ],
+        "summary": "ONGC invites bids for on-premise secure API gateway connecting SAP ERP to field automation systems with Cert-IN compliance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Axway"
+  },
+  {
+    "account_id": "acc_bharat_petroleum_corpora",
+    "company_name": "Bharat Petroleum Corporation (BPCL)",
+    "normalized_name": "bharat petroleum bpcl",
+    "industry": "Energy / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 140,
+    "regulatory_body": "Ministry of Petroleum",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_ntpc_limited",
+    "company_name": "NTPC Limited",
+    "normalized_name": "ntpc",
+    "industry": "Power / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 160,
+    "regulatory_body": "Ministry of Power",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_power_grid_corporation_o",
+    "company_name": "Power Grid Corporation of India",
+    "normalized_name": "power grid of india",
+    "industry": "Power / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 130,
+    "regulatory_body": "Ministry of Power",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_coal_india_limited",
+    "company_name": "Coal India Limited",
+    "normalized_name": "coal india",
+    "industry": "Mining / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 110,
+    "regulatory_body": "Ministry of Coal",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_steel_authority_of_india",
+    "company_name": "Steel Authority of India (SAIL)",
+    "normalized_name": "steel authority of india sail",
+    "industry": "Steel / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 120,
+    "regulatory_body": "Ministry of Steel",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_gail_india_limited",
+    "company_name": "GAIL (India) Limited",
+    "normalized_name": "gail india",
+    "industry": "Gas / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 100,
+    "regulatory_body": "Ministry of Petroleum",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bharat_heavy_electricals",
+    "company_name": "Bharat Heavy Electricals Limited (BHEL)",
+    "normalized_name": "bharat heavy electricals bhel",
+    "industry": "Engineering / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 190,
+    "regulatory_body": "Ministry of Heavy Industries",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hindustan_petroleum_corp",
+    "company_name": "Hindustan Petroleum Corporation (HPCL)",
+    "normalized_name": "hindustan petroleum hpcl",
+    "industry": "Energy / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 125,
+    "regulatory_body": "Ministry of Petroleum",
+    "registry_source": "Central Public Sector Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_airports_authority_of_in",
+    "company_name": "Airports Authority of India (AAI)",
+    "normalized_name": "airports authority of india aai",
+    "industry": "Aviation / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 160,
+    "regulatory_body": "Ministry of Civil Aviation",
+    "registry_source": "Civil Aviation Authority",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_national_highways_author",
+    "company_name": "National Highways Authority of India (NHAI)",
+    "normalized_name": "national highways authority of india nhai",
+    "industry": "Infrastructure / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "2,000 - 5,000",
+    "est_engineering_team": 110,
+    "regulatory_body": "MoRTH",
+    "registry_source": "National Infrastructure Authority",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hindustan_aeronautics_li",
+    "company_name": "Hindustan Aeronautics Limited (HAL)",
+    "normalized_name": "hindustan aeronautics hal",
+    "industry": "Aerospace / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 320,
+    "regulatory_body": "Ministry of Defence",
+    "registry_source": "Defense Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bengaluru_smart_city_lim",
+    "company_name": "Bengaluru Smart City Limited",
+    "normalized_name": "bengaluru smart city",
+    "industry": "Smart City / Urban Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 80,
+    "regulatory_body": "Ministry of Housing and Urban Affairs",
+    "registry_source": "Smart Cities Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Smart City Integrated Command & Control Centre (ICCC) Open Data API Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_smartcity_blr_api",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Supply and deployment of Open Data API Gateway and developer marketplace for city IoT sensors and citizen mobile applications.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_ahmedabad_smart_city_dev",
+    "company_name": "Ahmedabad Smart City Development",
+    "normalized_name": "ahmedabad smart city development",
+    "industry": "Smart City / Urban Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 75,
+    "regulatory_body": "Ministry of Housing and Urban Affairs",
+    "registry_source": "Smart Cities Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Smart City Integrated Command & Control Centre (ICCC) Open Data API Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_smartcity_blr_api",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Supply and deployment of Open Data API Gateway and developer marketplace for city IoT sensors and citizen mobile applications.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_pune_smart_city_developm",
+    "company_name": "Pune Smart City Development",
+    "normalized_name": "pune smart city development",
+    "industry": "Smart City / Urban Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 70,
+    "regulatory_body": "Ministry of Housing and Urban Affairs",
+    "registry_source": "Smart Cities Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Smart City Integrated Command & Control Centre (ICCC) Open Data API Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_smartcity_blr_api",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Supply and deployment of Open Data API Gateway and developer marketplace for city IoT sensors and citizen mobile applications.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_chennai_smart_city_limit",
+    "company_name": "Chennai Smart City Limited",
+    "normalized_name": "chennai smart city",
+    "industry": "Smart City / Urban Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 65,
+    "regulatory_body": "Ministry of Housing and Urban Affairs",
+    "registry_source": "Smart Cities Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Smart City Integrated Command & Control Centre (ICCC) Open Data API Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_smartcity_blr_api",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Supply and deployment of Open Data API Gateway and developer marketplace for city IoT sensors and citizen mobile applications.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_bhopal_smart_city_develo",
+    "company_name": "Bhopal Smart City Development",
+    "normalized_name": "bhopal smart city development",
+    "industry": "Smart City / Urban Gov",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 60,
+    "regulatory_body": "Ministry of Housing and Urban Affairs",
+    "registry_source": "Smart Cities Mission",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "tender",
+        "title": "Tender for Smart City Integrated Command & Control Centre (ICCC) Open Data API Gateway",
+        "source_url": "https://gem.gov.in/tenders/gem_smartcity_blr_api",
+        "date": "2026-09-01",
+        "incumbents_detected": [
+          "WSO2"
+        ],
+        "compliance_signals": [],
+        "summary": "Supply and deployment of Open Data API Gateway and developer marketplace for city IoT sensors and citizen mobile applications.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "WSO2"
+  },
+  {
+    "account_id": "acc_reliance_jio_infocomm",
+    "company_name": "Reliance Jio Infocomm",
+    "normalized_name": "reliance jio infocomm",
+    "industry": "Telecommunications",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 2500,
+    "regulatory_body": "DoT / TRAI",
+    "registry_source": "Telecom Licensee",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Head of API Platform Architecture - 5G Network & Enterprise Cloud",
+        "source_url": "https://jio.com/careers/head_api_platform",
+        "date": "2026-09-16",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead massive-scale API gateway architecture for Jio 5G network exposure functions (NEF) and enterprise B2B partner APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_bharti_airtel",
+    "company_name": "Bharti Airtel",
+    "normalized_name": "bharti airtel",
+    "industry": "Telecommunications",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1800,
+    "regulatory_body": "DoT / TRAI",
+    "registry_source": "Telecom Licensee",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead Platform Engineer - Partner Gateway & Merchant APIs",
+        "source_url": "https://airtel.in/bank/careers/api_lead",
+        "date": "2026-09-06",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Manage API gateway infrastructure handling millions of daily merchant QR and remittance transactions.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Airtel IQ CPaaS & API Gateway",
+        "source_url": "https://airtel.in/careers/arch_airtel_iq",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale Airtel IQ communication and omnichannel APIs with monetization, rate plans, and developer sandbox.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_vodafone_idea_vi",
+    "company_name": "Vodafone Idea (Vi)",
+    "normalized_name": "vodafone idea vi",
+    "industry": "Telecommunications",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 900,
+    "regulatory_body": "DoT / TRAI",
+    "registry_source": "Telecom Licensee",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bharat_sanchar_nigam_lim",
+    "company_name": "Bharat Sanchar Nigam Limited (BSNL)",
+    "normalized_name": "bharat sanchar nigam bsnl",
+    "industry": "Telecommunications / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 400,
+    "regulatory_body": "DoT / TRAI",
+    "registry_source": "Telecom PSU",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_mahanagar_telephone_niga",
+    "company_name": "Mahanagar Telephone Nigam Limited (MTNL)",
+    "normalized_name": "mahanagar telephone nigam mtnl",
+    "industry": "Telecommunications / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "5,000 - 10,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "DoT / TRAI",
+    "registry_source": "Telecom PSU",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tata_communications",
+    "company_name": "Tata Communications",
+    "normalized_name": "tata communications",
+    "industry": "Telecom & Cloud Infra",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 600,
+    "regulatory_body": "DoT / TRAI",
+    "registry_source": "Telecom & Transit Carrier",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_railtel_corporation_of_i",
+    "company_name": "RailTel Corporation of India",
+    "normalized_name": "railtel of india",
+    "industry": "Telecom & Infra / PSU",
+    "tier": 1,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 160,
+    "regulatory_body": "Ministry of Railways",
+    "registry_source": "Railways Telecom PSU",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_postman",
+    "company_name": "Postman",
+    "normalized_name": "postman",
+    "industry": "Developer Tools / SaaS",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 400,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "API Platform Vendor",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_browserstack",
+    "company_name": "BrowserStack",
+    "normalized_name": "browserstack",
+    "industry": "DevOps SaaS",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 450,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "Cloud Testing Infrastructure",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hasura",
+    "company_name": "Hasura",
+    "normalized_name": "hasura",
+    "industry": "Data APIs / GraphQL Infra",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 120,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "Data Engine Vendor",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_innovaccer",
+    "company_name": "Innovaccer",
+    "normalized_name": "innovaccer",
+    "industry": "HealthTech Data Platform",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 350,
+    "regulatory_body": "HIPAA / ABDM",
+    "registry_source": "Healthcare Cloud Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_gupshup",
+    "company_name": "Gupshup",
+    "normalized_name": "gupshup",
+    "industry": "Conversational APIs / CPaaS",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 280,
+    "regulatory_body": "TRAI / DPDP",
+    "registry_source": "Enterprise CPaaS Provider",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_yellow_ai",
+    "company_name": "Yellow.ai",
+    "normalized_name": "yellowai",
+    "industry": "Enterprise AI & Voice APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 220,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "Conversational Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_exotel",
+    "company_name": "Exotel",
+    "normalized_name": "exotel",
+    "industry": "Cloud Telephony APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 180,
+    "regulatory_body": "TRAI / DoT",
+    "registry_source": "Virtual Telecom Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_kaleyra_india",
+    "company_name": "Kaleyra India",
+    "normalized_name": "kaleyra india",
+    "industry": "CPaaS / Communication APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 150,
+    "regulatory_body": "TRAI / DPDP",
+    "registry_source": "Communication Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_clevertap",
+    "company_name": "CleverTap",
+    "normalized_name": "clevertap",
+    "industry": "Customer Engagement SaaS",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 210,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "Retention Cloud SaaS",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_moengage",
+    "company_name": "MoEngage",
+    "normalized_name": "moengage",
+    "industry": "Customer Engagement SaaS",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 200,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "Customer Engagement Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_webengage",
+    "company_name": "WebEngage",
+    "normalized_name": "webengage",
+    "industry": "Marketing Automation SaaS",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 160,
+    "regulatory_body": "Global / DPDP",
+    "registry_source": "Marketing Automation Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_perfios_software_solutio",
+    "company_name": "Perfios Software Solutions",
+    "normalized_name": "perfios software solutions",
+    "industry": "FinTech Data APIs / Analytics",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "1,000 - 5,000",
+    "est_engineering_team": 300,
+    "regulatory_body": "RBI / Account Aggregator",
+    "registry_source": "Bank Statement Analyzer TSP",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Staff Software Engineer - Core API Platform & Traffic Engineering",
+        "source_url": "https://razorpay.com/careers/staff_api_platform",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Manage API gateway routing, rate limiting, and mTLS security for millions of payment transactions daily.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_signzy_technologies",
+    "company_name": "Signzy Technologies",
+    "normalized_name": "signzy technologies",
+    "industry": "RegTech / Digital KYC APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 130,
+    "regulatory_body": "RBI / UIDAI",
+    "registry_source": "Digital Onboarding Engine",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_karza_technologies",
+    "company_name": "Karza Technologies",
+    "normalized_name": "karza technologies",
+    "industry": "RegTech / Fraud & KYC APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "200 - 500",
+    "est_engineering_team": 140,
+    "regulatory_body": "RBI / Perfios",
+    "registry_source": "Due Diligence & Verification",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_idfy_baldor_technologies",
+    "company_name": "IDfy (Baldor Technologies)",
+    "normalized_name": "idfy baldor technologies",
+    "industry": "Identity Verification APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "500 - 1,000",
+    "est_engineering_team": 170,
+    "regulatory_body": "DPDP / UIDAI",
+    "registry_source": "Background Verification TSP",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_bureau_id",
+    "company_name": "Bureau.id",
+    "normalized_name": "bureauid",
+    "industry": "Fraud Prevention & Identity APIs",
+    "tier": 2,
+    "geography": "India",
+    "headcount_range": "100 - 200",
+    "est_engineering_team": 80,
+    "regulatory_body": "DPDP / FinTech",
+    "registry_source": "Risk & Fraud Tech",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tata_consultancy_service",
+    "company_name": "Tata Consultancy Services (TCS)",
+    "normalized_name": "tata consultancy services tcs",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 15000,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Major",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_infosys_limited",
+    "company_name": "Infosys Limited",
+    "normalized_name": "infosys",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 12000,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Major",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_wipro_limited",
+    "company_name": "Wipro Limited",
+    "normalized_name": "wipro",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 8000,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Major",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_hcl_technologies",
+    "company_name": "HCL Technologies",
+    "normalized_name": "hcl technologies",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 7500,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Major",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tech_mahindra",
+    "company_name": "Tech Mahindra",
+    "normalized_name": "tech mahindra",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 5000,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Major",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead DevSecOps Engineer - API Security & Traffic Management",
+        "source_url": "https://kotak.com/careers/devsecops_api_security",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "OWASP"
+        ],
+        "summary": "Implement OWASP API Security Top 10 mitigation policies, mTLS, HMAC, and DDoS protection on API gateway infrastructure.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "API Lead - Rural Lending Partner Integrations",
+        "source_url": "https://mahindrafinance.com/careers/api_lead_rural",
+        "date": "2026-08-26",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "DPDP"
+        ],
+        "summary": "Architect partner APIs for rural tractor and auto loans with strict data privacy under DPDP.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_ltimindtree",
+    "company_name": "LTIMindtree",
+    "normalized_name": "ltimindtree",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 4000,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Major",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_persistent_systems",
+    "company_name": "Persistent Systems",
+    "normalized_name": "persistent systems",
+    "industry": "Digital Product Engineering",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 2200,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "Digital Engineering Major",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_mphasis_limited",
+    "company_name": "Mphasis Limited",
+    "normalized_name": "mphasis",
+    "industry": "IT Services / Cloud & BFSI Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 2800,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "BFSI Tech Major",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_coforge_limited",
+    "company_name": "Coforge Limited",
+    "normalized_name": "coforge",
+    "industry": "IT Services / Travel & BFSI Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 2000,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_birlasoft_limited",
+    "company_name": "Birlasoft Limited",
+    "normalized_name": "birlasoft",
+    "industry": "IT Services / Enterprise Tech",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1600,
+    "regulatory_body": "Global / SEBI",
+    "registry_source": "IT Services Enterprise",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_tata_digital",
+    "company_name": "Tata Digital",
+    "normalized_name": "tata digital",
+    "industry": "Retail & Digital Conglomerate",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 600,
+    "regulatory_body": "DPDP / Tata Group",
+    "registry_source": "Tata Neu Super App Infra",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise API Architect - Digital Lending Modernization",
+        "source_url": "https://tatacapital.com/careers/job_api_architect",
+        "date": "2026-09-05",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [],
+        "summary": "Modernizing legacy MuleSoft integration stack towards lightweight zero-trust API management gateway for customer mobile app and co-lending partners.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "Enterprise Integration Architect - Internal API Sprawl & Governance",
+        "source_url": "https://careers.tatadigital.com/api_architect",
+        "date": "2026-09-12",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [],
+        "summary": "Eliminating shadow APIs across retail, hospitality, and payments business units. Standardizing OpenAPI 3.0 governance and version deprecation headers.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_reliance_retail",
+    "company_name": "Reliance Retail",
+    "normalized_name": "reliance retail",
+    "industry": "Retail & E-commerce",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1200,
+    "regulatory_body": "DPDP / Reliance",
+    "registry_source": "Retail Conglomerate",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Head of API Platform Architecture - 5G Network & Enterprise Cloud",
+        "source_url": "https://jio.com/careers/head_api_platform",
+        "date": "2026-09-16",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Lead massive-scale API gateway architecture for Jio 5G network exposure functions (NEF) and enterprise B2B partner APIs.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_flipkart_private_limited",
+    "company_name": "Flipkart Private Limited",
+    "normalized_name": "flipkart private",
+    "industry": "E-Commerce / Marketplace",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1500,
+    "regulatory_body": "DPDP / Walmart",
+    "registry_source": "Marketplace Platform",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Principal Architect - Distributed API Gateway & Microservices Edge",
+        "source_url": "https://phonepe.com/careers/principal_arch_edge",
+        "date": "2026-09-15",
+        "incumbents_detected": [
+          "Kong"
+        ],
+        "compliance_signals": [],
+        "summary": "Scale private cloud API edge processing over 100M+ UPI and wallet transactions daily. Data localization compliance.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Kong"
+  },
+  {
+    "account_id": "acc_itc_limited",
+    "company_name": "ITC Limited",
+    "normalized_name": "itc",
+    "industry": "Conglomerate / Manufacturing",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 300,
+    "regulatory_body": "SEBI / MCA",
+    "registry_source": "Diversified Conglomerate",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_larsen_toubro_l_t",
+    "company_name": "Larsen & Toubro (L&T)",
+    "normalized_name": "larsen toubro lt",
+    "industry": "Engineering & Technology",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 1100,
+    "regulatory_body": "SEBI / MCA",
+    "registry_source": "Engineering Conglomerate",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_mahindra_group_m_m",
+    "company_name": "Mahindra Group (M&M)",
+    "normalized_name": "mahindra group mm",
+    "industry": "Automotive & Conglomerate",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 450,
+    "regulatory_body": "SEBI / MCA",
+    "registry_source": "Manufacturing Conglomerate",
+    "discovery_date": "2026-09-20",
+    "signals": [
+      {
+        "signal_type": "job_post",
+        "title": "Lead DevSecOps Engineer - API Security & Traffic Management",
+        "source_url": "https://kotak.com/careers/devsecops_api_security",
+        "date": "2026-09-10",
+        "incumbents_detected": [
+          "Apigee"
+        ],
+        "compliance_signals": [
+          "OWASP"
+        ],
+        "summary": "Implement OWASP API Security Top 10 mitigation policies, mTLS, HMAC, and DDoS protection on API gateway infrastructure.",
+        "is_end_user": true
+      },
+      {
+        "signal_type": "job_post",
+        "title": "API Lead - Rural Lending Partner Integrations",
+        "source_url": "https://mahindrafinance.com/careers/api_lead_rural",
+        "date": "2026-08-26",
+        "incumbents_detected": [
+          "MuleSoft"
+        ],
+        "compliance_signals": [
+          "DPDP"
+        ],
+        "summary": "Architect partner APIs for rural tractor and auto loans with strict data privacy under DPDP.",
+        "is_end_user": true
+      }
+    ],
+    "incumbent_tool": "Apigee"
+  },
+  {
+    "account_id": "acc_adani_enterprises_limite",
+    "company_name": "Adani Enterprises Limited",
+    "normalized_name": "adani enterprises",
+    "industry": "Infrastructure & Conglomerate",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 400,
+    "regulatory_body": "SEBI / MCA",
+    "registry_source": "Infrastructure Conglomerate",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  },
+  {
+    "account_id": "acc_aditya_birla_group",
+    "company_name": "Aditya Birla Group",
+    "normalized_name": "aditya birla group",
+    "industry": "Diversified Conglomerate",
+    "tier": 3,
+    "geography": "India",
+    "headcount_range": "10,000+",
+    "est_engineering_team": 500,
+    "regulatory_body": "SEBI / MCA",
+    "registry_source": "Diversified Conglomerate",
+    "discovery_date": "2026-09-20",
+    "signals": [],
+    "incumbent_tool": null
+  }
+]

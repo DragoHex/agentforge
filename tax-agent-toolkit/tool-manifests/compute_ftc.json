@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_compute_ftc",
+  "version": "0.2.0",
+  "description": "Foreign Tax Credit under s.90 and Rule 128: lower of foreign tax paid and Indian tax on that income at the average rate, per country, with the treaty ceiling applied so non-creditable excess withholding is identified rather than claimed. Run after compute_tax, and re-run if compute_tax is re-run.",
+  "command": [
+    "python3",
+    "scripts/compute_ftc.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "regime": {
+        "type": "string",
+        "enum": [
+          "new",
+          "old"
+        ]
+      }
+    },
+    "required": [
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "average_rate_pct": {
+        "type": "number"
+      },
+      "by_country": {
+        "type": "object"
+      },
+      "total_credit": {
+        "type": "number"
+      },
+      "form_67": {
+        "type": "object"
+      },
+      "net_liability": {
+        "type": "number"
+      },
+      "balance": {
+        "type": "number"
+      },
+      "interest_and_fees": {
+        "type": "number"
+      },
+      "total_payable": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

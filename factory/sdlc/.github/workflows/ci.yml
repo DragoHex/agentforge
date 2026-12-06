@@ -1,0 +1,31 @@
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # TODO: set up your toolchain with PINNED versions, e.g. actions/setup-go, setup-python, setup-node
+      - run: make verify
+
+  agent-gate:
+    # Extra deterministic checks for agent-authored branches only.
+    if: startsWith(github.head_ref, 'agent/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - name: gate
+        env:
+          BASE_REF: ${{ github.base_ref }}
+          REQUIRE_LOCK: "1"
+        run: |
+          git fetch origin "$BASE_REF"
+          DIFF_ARGS="origin/${BASE_REF}...HEAD" scripts/gate.sh

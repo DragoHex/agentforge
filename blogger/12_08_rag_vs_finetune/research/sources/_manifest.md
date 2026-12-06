@@ -1,0 +1,27 @@
+- [[2604.23267]]: FT vs ICL formal language perspective. ok. Source: https://arxiv.org/abs/2604.23267
+- [[2305.16938]]: Few-shot FT vs ICL fair comparison. ok. Source: https://arxiv.org/abs/2305.16938
+- [[2312.05934]]: Ovadia et al RAG vs FT knowledge injection. ok. Source: https://arxiv.org/abs/2312.05934
+- [[2504.14117]]: PEFT A2Z survey. ok. Source: https://arxiv.org/abs/2504.14117
+- [[2503.12016]]: Federated FT survey. ok. Source: https://arxiv.org/abs/2503.12016
+- [[2305.11038]]: MetaNER ICL for NER. ok. Source: https://arxiv.org/abs/2305.11038
+- [[acl-2023-findings-779]]: Few-shot FT vs ICL ACL. ok. Source: https://aclanthology.org/2023.findings-acl.779/
+- [[anthropic-glossary]]: Anthropic glossary. ok. Source: https://platform.claude.com/docs/en/about-claude/glossary
+- [[openai-model-optimization]]: OpenAI model optimization. ok. Source: https://developers.openai.com/api/docs/guides/model-optimization
+- [[openai-fine-tuning-hub]]: OpenAI fine-tuning hub. ok. Source: https://developers.openai.com/learn/fine-tuning
+- [[google-gemini-sft-blog]]: Google Gemini supervised fine-tuning blog. ok. Source: https://cloud.google.com/blog/products/ai-machine-learning/supervised-fine-tuning-for-gemini-llm
+- [[google-models-tuning]]: Google Gemini Enterprise tuning docs. ok. Source: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+- [[google-ai-studio-tune-gemini]]: Google AI Studio tune Gemini. ok. Source: https://developers.googleblog.com/en/tune-gemini-pro-in-google-ai-studio-or-with-the-gemini-api/
+- [[hamel-ft-valuable]]: Hamel Husain fine-tuning valuable. ok. Source: https://hamel.dev/blog/posts/fine_tuning_valuable.html
+- [[hamel-ft-notes]]: Hamel Husain fine-tuning notes. failed too little text. Source: https://hamel.dev/notes/llm/finetuning/
+- [[parlance-ft-course]]: Hamel and Dan Becker course. ok. Source: https://parlance-labs.com/education/fine_tuning_course/workshop_1.html
+- [[freddy-when-to-finetune]]: Freddy Boulton when to fine-tune. ok. Source: https://www.freddyboulton.com/blog/when-to-finetune
+- [[aishwarya-ft-vs-prompt]]: Aishwarya Srinivasan fine-tuning vs prompt engineering. ok. Source: https://aishwaryasrinivasan.substack.com/p/fine-tuning-vs-prompt-engineering
+- [[bigdataboutique-rag-isnt-enough]]: Fine-tuning when RAG is not enough. ok. Source: https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough
+- [[winder-rag-vs-ft-2026]]: Winder RAG vs fine-tuning 2026. ok. Source: https://winder.ai/rag-vs-fine-tuning-2026-decision-framework/
+- [[claudeguide-ft-claude]]: Can you fine-tune Claude. ok. Source: https://www.claudeguide.io/can-you-fine-tune-claude
+- [[prompthub-medprompt]]: PromptHub Medprompt. ok. Source: https://www.prompthub.us/blog/prompt-engineering-vs-fine-tuning-the-medprompt-breakthrough
+- [[prompthub-ft-vs-prompt]]: PromptHub fine-tuning vs prompt engineering. ok. Source: https://www.prompthub.us/blog/fine-tuning-vs-prompt-engineering
+- [[openai-community-ft-or-not]]: OpenAI community fine tune or not. ok. Source: https://community.openai.com/t/to-fine-tune-or-not-to-fine-tune-that-is-the-question/22920
+- [[futureagi-rag-vs-ft]]: FutureAGI RAG vs fine-tuning. ok. Source: https://futureagi.com/blog/rag-vs-fine-tuning-which-ai-training-strategy-is-right/
+- [[scalacode-rag-vs-ft]]: Scalacode RAG vs fine-tuning. ok. Source: https://scalacode.com/blog/rag-vs-fine-tuning/
+- [[kunal-ft-vs-rag-prompt]]: Kunal Ganglani fine-tuning vs RAG prompt engineering. ok. Source: https://kunalganglani.com/blog/fine-tuning-vs-rag-prompt-engineering

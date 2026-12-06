@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_extract_text",
+  "version": "0.2.0",
+  "description": "Extract text from a PDF (or pass through CSV/TXT). Uses pdfplumber when installed, otherwise falls back to macOS PDFKit so it works with no Python PDF library and no poppler installed.",
+  "command": [
+    "python3",
+    "scripts/extract_text.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "file": {
+        "type": "string"
+      },
+      "page": {
+        "type": "integer",
+        "description": "Optional single page."
+      }
+    },
+    "required": [
+      "file"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "backend": {
+        "type": "string",
+        "enum": [
+          "pdfplumber",
+          "macos_pdfkit",
+          "plaintext"
+        ]
+      },
+      "page_count": {
+        "type": "integer"
+      },
+      "sha256": {
+        "type": "string"
+      },
+      "pages": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

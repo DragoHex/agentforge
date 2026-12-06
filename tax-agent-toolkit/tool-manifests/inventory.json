@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_inventory",
+  "version": "0.2.0",
+  "description": "Scan a folder of Indian tax documents and create/refresh a TaxPack. Detects document type, PAN and assessment year per file, identifies the primary taxpayer, and flags documents belonging to someone else (A3) or covering a different AY (A1).",
+  "command": [
+    "python3",
+    "scripts/inventory.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "dir": {
+        "type": "string",
+        "description": "Folder containing the documents."
+      },
+      "ay": {
+        "type": "string",
+        "description": "Assessment year, e.g. 2026-27."
+      },
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "pan": {
+        "type": "string",
+        "description": "Optional. Primary PAN; otherwise inferred, preferring individual PANs (4th char 'P') over the company PANs that dominate an AIS."
+      }
+    },
+    "required": [
+      "dir",
+      "ay",
+      "taxpack"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "primary_pan": {
+        "type": "string"
+      },
+      "documents": {
+        "type": "integer"
+      },
+      "by_type": {
+        "type": "object"
+      },
+      "excluded_candidates": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "unreadable": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "findings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "pending_questions": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

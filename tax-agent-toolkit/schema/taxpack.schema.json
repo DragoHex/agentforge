@@ -1,0 +1,1275 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.invalid/tax-agent-toolkit/taxpack.schema.json",
+  "title": "TaxPack",
+  "description": "Single intermediate document that every script in the toolkit reads and merge-writes. The defining rule: a monetary value is an object carrying its own provenance, never a bare number. validate_taxpack.py enforces this between steps, so an un-cited figure cannot survive to the output.",
+  "type": "object",
+  "required": [
+    "taxpack_version",
+    "toolkit_version",
+    "assessment_year",
+    "taxpayer",
+    "documents"
+  ],
+  "definitions": {
+    "Money": {
+      "type": "object",
+      "description": "A monetary figure with mandatory provenance. Either 'source' (read from a document) or 'derived_from' (computed from other TaxPack paths) MUST be present and non-empty.",
+      "required": [
+        "value",
+        "currency"
+      ],
+      "properties": {
+        "value": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "INR",
+            "USD",
+            "EUR",
+            "GBP",
+            "JPY",
+            "AUD",
+            "CAD",
+            "SGD",
+            "CHF"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/Source"
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Dotted TaxPack paths or rule identifiers this figure was computed from, e.g. 'foreign_income.dividends[2].gross_fx' or 'rule:115(1)(d)'."
+        },
+        "confidence": {
+          "type": "string",
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "default": "high"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "source"
+          ]
+        },
+        {
+          "required": [
+            "derived_from"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "Source": {
+      "type": "object",
+      "description": "Where a figure was read from. 'locator' must be specific enough for a human to find it again - a page and field, a box number, a CSV row.",
+      "required": [
+        "file",
+        "locator"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "locator": {
+          "type": "string",
+          "examples": [
+            "Part B item 1(d)",
+            "box 2",
+            "AIS SFT-016(SB) row 1",
+            "row 47"
+          ]
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Finding": {
+      "type": "object",
+      "description": "A gap, conflict or flag raised by a script for the orchestrator to judge. Scripts never resolve these themselves.",
+      "required": [
+        "id",
+        "severity",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "examples": [
+            "A1",
+            "A9",
+            "GAP-COSTBASIS-2026Q4"
+          ]
+        },
+        "severity": {
+          "type": "string",
+          "enum": [
+            "blocking",
+            "material",
+            "disclosable",
+            "info"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        },
+        "pause_point": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "A1-A12 if this must be put to the user, else null."
+        },
+        "bounded_exposure": {
+          "$ref": "#/definitions/Money"
+        },
+        "affects": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "resolution": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "answered_by": {
+              "type": "string",
+              "enum": [
+                "user",
+                "orchestrator",
+                "unresolved"
+              ]
+            },
+            "answer": {
+              "type": "string"
+            },
+            "at": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "CapitalGainLot": {
+      "type": "object",
+      "required": [
+        "asset_class",
+        "quantity",
+        "date_sold"
+      ],
+      "properties": {
+        "symbol": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "asset_class": {
+          "type": "string",
+          "enum": [
+            "listed_equity_india_stt",
+            "listed_security_india",
+            "equity_mutual_fund_india",
+            "unlisted_shares",
+            "foreign_listed_shares",
+            "immovable_property",
+            "other_capital_assets"
+          ]
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "date_acquired": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "date_sold": {
+          "type": "string",
+          "format": "date"
+        },
+        "proceeds_fx": {
+          "$ref": "#/definitions/Money"
+        },
+        "cost_fx": {
+          "$ref": "#/definitions/Money"
+        },
+        "gain_fx": {
+          "$ref": "#/definitions/Money"
+        },
+        "gain_inr": {
+          "$ref": "#/definitions/Money"
+        },
+        "term": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "short",
+            "long",
+            null
+          ]
+        },
+        "term_basis": {
+          "type": "string",
+          "description": "Which config threshold decided it, e.g. 'foreign_listed_shares: 24 months'."
+        },
+        "ambiguous": {
+          "type": "boolean",
+          "default": false
+        },
+        "fx": {
+          "$ref": "#/definitions/FxApplication"
+        }
+      }
+    },
+    "FxApplication": {
+      "type": "object",
+      "description": "Records not just the rate but WHICH DATE'S rate was actually used. SBI does not publish on Sundays and most Saturdays, so the specified date and the effective date frequently differ - that divergence must be visible, never silent.",
+      "required": [
+        "specified_date",
+        "effective_date",
+        "rate",
+        "rate_type"
+      ],
+      "properties": {
+        "specified_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "effective_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "carried_forward_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rate_type": {
+          "type": "string",
+          "enum": [
+            "SBI_TT_BUYING"
+          ]
+        },
+        "pair": {
+          "type": "string",
+          "examples": [
+            "USD/INR"
+          ]
+        },
+        "rule": {
+          "type": "string",
+          "examples": [
+            "Rule 115(1) Expl. (d)",
+            "Rule 128"
+          ]
+        },
+        "source_pdf": {
+          "type": "string",
+          "description": "Archived SBI card-rate PDF URL for the effective date."
+        }
+      }
+    },
+    "Obligation": {
+      "type": "object",
+      "description": "One compliance formality evaluated against the pack. A rule is triggered, not triggered, or UNRESOLVED - the third state exists because a duty that turns on an undeclared fact must never be silently reported as absent.",
+      "required": [
+        "id",
+        "title",
+        "kind",
+        "why"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "itr_schedule",
+            "separate_form",
+            "form_selection",
+            "filing_trigger",
+            "payment_duty",
+            "payer_duty"
+          ]
+        },
+        "why": {
+          "type": "string",
+          "description": "Plain-language statement of what made this fire."
+        },
+        "evidence": {
+          "type": "object",
+          "description": "The metric, its value, the threshold tested and the TaxPack paths the value came from - the same provenance discipline as Money, applied to a yes/no conclusion."
+        },
+        "authority": {
+          "type": "string"
+        },
+        "consequence": {
+          "type": "string"
+        },
+        "deadline": {
+          "type": "object"
+        },
+        "forces_form": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "question": {
+          "type": "string",
+          "description": "Pause point whose answer would resolve this."
+        }
+      }
+    }
+  },
+  "properties": {
+    "taxpack_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "toolkit_version": {
+      "type": "string"
+    },
+    "assessment_year": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "financial_year": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}$"
+    },
+    "rates_config": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "verified_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "taxpayer": {
+      "type": "object",
+      "required": [
+        "pan"
+      ],
+      "properties": {
+        "pan": {
+          "type": "string",
+          "pattern": "^[A-Z]{5}[0-9]{4}[A-Z]$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "date_of_birth": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "residential_status": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "ROR",
+            "RNOR",
+            "NR",
+            null
+          ],
+          "description": "Never inferred. Set only from documents that state it, or from the user at pause point A7."
+        },
+        "regime_elected": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "new",
+            "old",
+            null
+          ],
+          "description": "Never inferred from the regime the employer used for TDS. Set only at pause point A2."
+        },
+        "regime_source": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "user_elected",
+            "unset",
+            null
+          ]
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "file",
+          "sha256",
+          "detected_type"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer"
+          },
+          "detected_type": {
+            "type": "string",
+            "enum": [
+              "form16",
+              "form12ba",
+              "ais",
+              "tis",
+              "26as",
+              "1042s",
+              "broker_txn",
+              "broker_gl",
+              "broker_positions",
+              "itr_ack",
+              "unknown"
+            ]
+          },
+          "detected_pan": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detected_ay": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "owner_match": {
+            "type": "string",
+            "enum": [
+              "primary",
+              "other",
+              "unknown"
+            ]
+          },
+          "excluded": {
+            "type": "boolean",
+            "default": false
+          },
+          "excluded_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "parse_status": {
+            "type": "string",
+            "enum": [
+              "parsed",
+              "partial",
+              "failed",
+              "not_attempted"
+            ]
+          }
+        }
+      }
+    },
+    "salary": {
+      "type": "object",
+      "properties": {
+        "employer_name": {
+          "type": "string"
+        },
+        "employer_tan": {
+          "type": "string"
+        },
+        "gross_17_1": {
+          "$ref": "#/definitions/Money"
+        },
+        "perquisites_17_2": {
+          "$ref": "#/definitions/Money"
+        },
+        "profits_in_lieu_17_3": {
+          "$ref": "#/definitions/Money"
+        },
+        "gross_salary": {
+          "$ref": "#/definitions/Money"
+        },
+        "exempt_section_10": {
+          "$ref": "#/definitions/Money"
+        },
+        "standard_deduction": {
+          "$ref": "#/definitions/Money"
+        },
+        "professional_tax": {
+          "$ref": "#/definitions/Money"
+        },
+        "income_from_salaries": {
+          "$ref": "#/definitions/Money"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "#/definitions/Money"
+              },
+              "restructurable": {
+                "type": "boolean",
+                "description": "Flagged where a fixed allowance could lawfully be an exempt reimbursement."
+              }
+            }
+          }
+        },
+        "perquisite_breakup": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "form12ba_sl_no": {
+                "type": "integer"
+              },
+              "nature": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "#/definitions/Money"
+              }
+            }
+          }
+        }
+      }
+    },
+    "other_sources": {
+      "type": "object",
+      "properties": {
+        "bank_interest": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payer": {
+                "type": "string"
+              },
+              "account": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "#/definitions/Money"
+              }
+            }
+          }
+        },
+        "dividend_india": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payer": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "#/definitions/Money"
+              },
+              "quarter": {
+                "type": "string",
+                "enum": [
+                  "Q1",
+                  "Q2",
+                  "Q3",
+                  "Q4"
+                ],
+                "description": "Needed for the s.234C dividend proviso."
+              }
+            }
+          }
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "total": {
+          "$ref": "#/definitions/Money"
+        }
+      }
+    },
+    "foreign_income": {
+      "type": "object",
+      "properties": {
+        "dividends": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "date_paid",
+              "country"
+            ],
+            "properties": {
+              "date_paid": {
+                "type": "string",
+                "format": "date"
+              },
+              "country": {
+                "type": "string"
+              },
+              "symbol": {
+                "type": "string"
+              },
+              "gross_fx": {
+                "$ref": "#/definitions/Money"
+              },
+              "foreign_tax_fx": {
+                "$ref": "#/definitions/Money"
+              },
+              "withholding_rate": {
+                "type": "number"
+              },
+              "treaty_rate_max": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "treaty_rate_respected": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "gross_inr": {
+                "$ref": "#/definitions/Money"
+              },
+              "foreign_tax_inr": {
+                "$ref": "#/definitions/Money"
+              },
+              "fx": {
+                "$ref": "#/definitions/FxApplication"
+              },
+              "fx_tax": {
+                "$ref": "#/definitions/FxApplication"
+              }
+            }
+          }
+        },
+        "totals_by_country": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "gross_inr": {
+                "$ref": "#/definitions/Money"
+              },
+              "foreign_tax_inr": {
+                "$ref": "#/definitions/Money"
+              }
+            }
+          }
+        }
+      }
+    },
+    "capital_gains": {
+      "type": "object",
+      "properties": {
+        "lots": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/CapitalGainLot"
+          }
+        },
+        "stcg_slab_rate": {
+          "$ref": "#/definitions/Money"
+        },
+        "stcg_111a": {
+          "$ref": "#/definitions/Money"
+        },
+        "ltcg_112a": {
+          "$ref": "#/definitions/Money"
+        },
+        "ltcg_112": {
+          "$ref": "#/definitions/Money"
+        },
+        "net_position": {
+          "$ref": "#/definitions/Money"
+        },
+        "carry_forward": {
+          "type": "object",
+          "properties": {
+            "stcl": {
+              "$ref": "#/definitions/Money"
+            },
+            "ltcl": {
+              "$ref": "#/definitions/Money"
+            },
+            "eligible": {
+              "type": "boolean"
+            },
+            "eligibility_note": {
+              "type": "string",
+              "description": "s.80 r/w s.139(3): forfeited unless the return is filed within the s.139(1) due date."
+            }
+          }
+        }
+      }
+    },
+    "taxes_paid": {
+      "type": "object",
+      "properties": {
+        "tds_salary": {
+          "$ref": "#/definitions/Money"
+        },
+        "tds_other": {
+          "$ref": "#/definitions/Money"
+        },
+        "tcs": {
+          "$ref": "#/definitions/Money"
+        },
+        "advance_tax": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "bsr_code": {
+                "type": "string"
+              },
+              "challan": {
+                "type": "string"
+              },
+              "amount": {
+                "$ref": "#/definitions/Money"
+              }
+            }
+          }
+        },
+        "self_assessment_tax": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "total": {
+          "$ref": "#/definitions/Money"
+        }
+      }
+    },
+    "deductions": {
+      "type": "object",
+      "description": "Old-regime inputs, populated only from documents or pause point A8. Absent means not claimed, never assumed zero silently.",
+      "properties": {
+        "hra": {
+          "type": "object",
+          "properties": {
+            "hra_received": {
+              "$ref": "#/definitions/Money"
+            },
+            "rent_paid": {
+              "$ref": "#/definitions/Money"
+            },
+            "basic_salary": {
+              "$ref": "#/definitions/Money"
+            },
+            "city_is_metro": {
+              "type": "boolean"
+            },
+            "exemption": {
+              "$ref": "#/definitions/Money"
+            },
+            "binding_limb": {
+              "type": "string",
+              "enum": [
+                "a_hra_received",
+                "b_rent_minus_10pct",
+                "c_pct_of_basic"
+              ]
+            }
+          }
+        },
+        "chapter_via": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/definitions/Money"
+          }
+        },
+        "house_property_interest_24b": {
+          "$ref": "#/definitions/Money"
+        }
+      }
+    },
+    "computation": {
+      "type": "object",
+      "description": "Written only by compute_tax.py / compute_ftc.py. The orchestrator must never author or adjust anything under this key.",
+      "properties": {
+        "by_regime": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "total_income": {
+                "$ref": "#/definitions/Money"
+              },
+              "slab_tax": {
+                "$ref": "#/definitions/Money"
+              },
+              "rebate_87a": {
+                "$ref": "#/definitions/Money"
+              },
+              "surcharge": {
+                "$ref": "#/definitions/Money"
+              },
+              "surcharge_rate": {
+                "type": "number"
+              },
+              "marginal_relief": {
+                "$ref": "#/definitions/Money"
+              },
+              "cess": {
+                "$ref": "#/definitions/Money"
+              },
+              "gross_liability": {
+                "$ref": "#/definitions/Money"
+              },
+              "ftc": {
+                "$ref": "#/definitions/Money"
+              },
+              "net_liability": {
+                "$ref": "#/definitions/Money"
+              },
+              "taxes_paid": {
+                "$ref": "#/definitions/Money"
+              },
+              "balance": {
+                "$ref": "#/definitions/Money"
+              },
+              "interest_234a": {
+                "$ref": "#/definitions/Money"
+              },
+              "interest_234b": {
+                "$ref": "#/definitions/Money"
+              },
+              "interest_234c": {
+                "$ref": "#/definitions/Money"
+              },
+              "fee_234f": {
+                "$ref": "#/definitions/Money"
+              },
+              "total_payable": {
+                "$ref": "#/definitions/Money"
+              }
+            }
+          }
+        },
+        "recommended_regime": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "new",
+            "old",
+            null
+          ]
+        },
+        "regime_delta": {
+          "$ref": "#/definitions/Money"
+        },
+        "marginal_rate_analysis": {
+          "type": "object",
+          "description": "Surfaces the surcharge marginal-relief band, where each extra rupee of income can cost more than a rupee.",
+          "properties": {
+            "in_marginal_relief_band": {
+              "type": "boolean"
+            },
+            "effective_marginal_rate": {
+              "type": "number"
+            },
+            "band_exit_income": {
+              "$ref": "#/definitions/Money"
+            }
+          }
+        }
+      }
+    },
+    "ftc": {
+      "type": "object",
+      "properties": {
+        "by_country": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "foreign_income_inr": {
+                "$ref": "#/definitions/Money"
+              },
+              "foreign_tax_paid_inr": {
+                "$ref": "#/definitions/Money"
+              },
+              "indian_tax_on_income": {
+                "$ref": "#/definitions/Money"
+              },
+              "average_rate": {
+                "type": "number"
+              },
+              "credit_allowed": {
+                "$ref": "#/definitions/Money"
+              },
+              "limited_by": {
+                "type": "string",
+                "enum": [
+                  "foreign_tax",
+                  "indian_tax",
+                  "treaty_cap"
+                ]
+              },
+              "excess_not_creditable": {
+                "$ref": "#/definitions/Money"
+              }
+            }
+          }
+        },
+        "total_credit": {
+          "$ref": "#/definitions/Money"
+        },
+        "form_67": {
+          "type": "object",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "deadline": {
+              "type": "string",
+              "format": "date"
+            },
+            "acknowledgement_no": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "filed": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      }
+    },
+    "obligations": {
+      "type": "object",
+      "description": "Written by check_obligations.py --pass evaluate. Thresholds and rules come from config/obligations-AY<ay>.json, never from code.",
+      "properties": {
+        "config": {
+          "type": "string"
+        },
+        "config_verified_on": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "triggered": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Obligation"
+          }
+        },
+        "not_triggered": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/Obligation"
+          }
+        },
+        "forces_form": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "threshold_proximity": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "Thresholds within the configured band of their boundary, with the signed distance. Thresholds cluster: just over Rs 1 crore, Schedule AL and the 15% surcharge switch on together and one deduction turns off both."
+        }
+      }
+    },
+    "declarations": {
+      "type": "object",
+      "description": "Facts no source document can supply, answered by the taxpayer at pause points A13-A16 and keyed by obligation rule id. Absent means unasked, which is NOT the same as false.",
+      "additionalProperties": {
+        "type": "boolean"
+      }
+    },
+    "schedules": {
+      "type": "object",
+      "properties": {
+        "FSI": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "TR": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "FA": {
+          "type": "object"
+        },
+        "CG": {
+          "type": "object"
+        },
+        "CFL": {
+          "type": "object"
+        },
+        "OS": {
+          "type": "object"
+        },
+        "AL": {
+          "type": "object",
+          "description": "Schedule AL skeleton. Deliberately never populated with amounts: every figure is a cost the taxpayer knows and no ITR source document carries. `complete` is therefore always false and the rows are a checklist for entry in the official offline utility.",
+          "properties": {
+            "required": {
+              "type": "boolean"
+            },
+            "complete": {
+              "type": "boolean"
+            },
+            "as_on": {
+              "type": "string",
+              "description": "Last day of the financial year."
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "cost"
+              ],
+              "description": "Cost, not market value (ITR-2 instruction clause (v))."
+            },
+            "threshold": {
+              "type": "number"
+            },
+            "total_income": {
+              "type": "number"
+            },
+            "scope": {
+              "type": "string",
+              "description": "Worldwide for an ROR; assets in India only for RNOR/NR."
+            },
+            "rows": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "definitions": {
+              "type": "object"
+            },
+            "rules": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "user_decision": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The answer given at pause point A17."
+            }
+          },
+          "required": [
+            "required",
+            "complete",
+            "rows"
+          ]
+        }
+      }
+    },
+    "itr": {
+      "type": "object",
+      "properties": {
+        "form": {
+          "type": "string",
+          "enum": [
+            "ITR-1",
+            "ITR-2",
+            "ITR-3",
+            "ITR-4"
+          ]
+        },
+        "form_reason": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "json_emitted": {
+          "type": "boolean",
+          "default": false
+        },
+        "json_validated_against_official_schema": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/Finding"
+      }
+    },
+    "pending_questions": {
+      "type": "array",
+      "description": "Unanswered pause points. A non-empty array means the computation is not final.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "options"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          },
+          "multiSelect": {
+            "type": "boolean",
+            "default": false
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "required": [
+                "label",
+                "description"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "audit_log": {
+      "type": "array",
+      "description": "Append-only record of which script touched the pack. Deliberately excludes timestamps so runs stay byte-reproducible.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "script": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "wrote": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

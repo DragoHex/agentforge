@@ -1,0 +1,81 @@
+{
+  "_README": "Column and vocabulary map for Charles Schwab exports. Add a sibling file per broker; parse_doc.py --broker <name> selects it. Nothing here is Schwab-specific in the code - only in this file.",
+  "schema_version": "1.0",
+  "broker": "Charles Schwab & Co., Inc.",
+  "country": "US",
+
+  "transactions_csv": {
+    "detect": ["Date", "Action", "Symbol", "Description", "Quantity", "Price", "Fees & Comm", "Amount"],
+    "date_field": "Date",
+    "date_formats": ["%m/%d/%Y"],
+    "date_cleanup_regex": "^(\\d{2}/\\d{2}/\\d{4})(?: as of \\d{2}/\\d{2}/\\d{4})?$",
+    "_date_cleanup_note": "Schwab writes settlement 'as of' trade dates like '03/18/2026 as of 03/17/2026'. Group 1 is the posting date; the 'as of' date is the trade date and is captured separately.",
+    "as_of_regex": "as of (\\d{2}/\\d{2}/\\d{4})",
+    "amount_field": "Amount",
+    "amount_cleanup": ["$", ",", " "],
+    "action_map": {
+      "Qualified Dividend": "dividend",
+      "Cash Dividend": "dividend",
+      "Special Qual Div": "dividend",
+      "Non-Qualified Div": "dividend",
+      "NRA Tax Adj": "foreign_tax_withheld",
+      "Sell": "sale",
+      "Buy": "purchase",
+      "Stock Plan Activity": "vest_or_delivery",
+      "Security Transfer": "transfer",
+      "Journal": "journal",
+      "Wire Sent": "cash_out",
+      "Cash In Lieu": "cash_in_lieu"
+    },
+    "pairing": {
+      "withholding_to_income": {
+        "match_on": ["date", "symbol"],
+        "income_action": "dividend",
+        "tax_action": "foreign_tax_withheld",
+        "_note": "Schwab posts the NRA withholding as a separate same-date line against the same symbol. Pair them to recover the gross dividend and the effective withholding rate."
+      }
+    },
+    "flags": {
+      "unlabelled_cash_on_transfer": {
+        "when_action": "transfer",
+        "and_symbol_blank": true,
+        "and_amount_nonzero": true,
+        "raise": "A9",
+        "_why": "A cash amount arriving with an account transfer may be residual cash (not income) or accumulated dividends (taxable). The CSV does not say which."
+      }
+    }
+  },
+
+  "realized_gain_loss_pdf": {
+    "detect": ["Realized Gain or (Loss)", "Total Proceeds", "Cost Basis"],
+    "section_markers": {
+      "short_term": "Short-Term Realized Gain or (Loss)",
+      "long_term": "Long-Term Realized Gain or (Loss)"
+    },
+    "row_regex": "^(?P<desc>.+?)\\s+(?P<cusip>[0-9A-Z]{9})\\s+(?P<qty>[\\d,.]+)\\s+(?P<acquired>\\d{2}/\\d{2}/\\d{2})\\s+(?P<sold>\\d{2}/\\d{2}/\\d{2})\\s+\\$\\s*(?P<proceeds>[\\d,.]+)\\s+\\$\\s*(?P<basis>[\\d,.]+)",
+    "coverage": "calendar_year",
+    "_coverage_note": "Schwab year-end summaries cover the CALENDAR year. An Indian FY needs two of them (Apr-Dec from year N, Jan-Mar from year N+1), and the later one is not published until ~February. Expect a gap for Jan-Mar and raise it rather than assuming zero.",
+    "us_holding_period_is_not_indian": true,
+    "_holding_note": "The broker's short/long-term split follows US rules (12 months). India applies 24 months to foreign listed shares. Always reclassify with classify_cg.py; never trust the broker's label."
+  },
+
+  "positions_csv": {
+    "detect": ["Symbol", "Qty (Quantity)", "Mkt Val (Market Value)", "Cost Basis"],
+    "as_of_regex": "as of [\\d:]+ [AP]M ET, (\\d{4}/\\d{2}/\\d{2})",
+    "usable_for_schedule_fa_only_if_dated": "12-31",
+    "_fa_note": "Schedule FA needs closing AND PEAK value for the calendar year. A positions file dated any other day cannot be used - see pause point A4."
+  },
+
+  "form_1042s": {
+    "income_codes": {
+      "06": "Dividends paid by U.S. corporations - general",
+      "01": "Interest paid by U.S. obligors - general",
+      "09": "Capital gains",
+      "51": "Interest on actively traded securities",
+      "52": "Dividends paid on actively traded securities"
+    },
+    "amounts_in_whole_dollars": true,
+    "_rounding_note": "1042-S reports whole dollars, so it will differ by cents from the transaction ledger. Reconcile and explain rather than treating it as a conflict.",
+    "coverage": "calendar_year"
+  }
+}

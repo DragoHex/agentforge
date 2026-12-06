@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_check_obligations",
+  "version": "0.2.0",
+  "description": "Evaluate the compliance formalities that switch on at a threshold (Schedule AL above Rs 1 crore, ITR-1 ineligibility, advance tax, the seventh proviso to s.139(1)) or on a fact no document reveals (directorship, unlisted shares, Form 26QB on a property purchase, Form 26QC on rent, LRS TCS, VDA, clubbing, Form 10E). Thresholds come from config/obligations-AY<ay>.json, never from code. Run --pass declare after reconcile to raise the declaration questions, then --pass evaluate after compute_tax to test the thresholds.",
+  "command": [
+    "python3",
+    "scripts/check_obligations.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "taxpack": {
+        "type": "string",
+        "description": "Path to the TaxPack JSON that every step reads and merge-writes."
+      },
+      "pass": {
+        "type": "string",
+        "enum": ["declare", "evaluate"],
+        "description": "declare raises the user-declared pause points (A13-A16) early so they batch with the other questions; evaluate tests the thresholds once compute_tax has produced total income, and raises A17."
+      },
+      "today": {
+        "type": "string",
+        "description": "Optional YYYY-MM-DD override for deadline and staleness checks, so tests and re-runs are deterministic."
+      }
+    },
+    "required": [
+      "taxpack",
+      "pass"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "pass": {
+        "type": "string"
+      },
+      "questions_raised": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "triggered": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "title": {"type": "string"},
+            "deadline": {"type": ["string", "null"]}
+          }
+        }
+      },
+      "unresolved": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {"type": "string"},
+            "question": {"type": ["string", "null"]}
+          }
+        },
+        "description": "Obligations that cannot be decided without an answer. Never treated as not-applicable."
+      },
+      "forces_form": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "ITR forms compelled by the triggered rules. build_schedules.py takes the form from here rather than testing income itself."
+      },
+      "threshold_proximity": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "description": "Thresholds within the configured band of their boundary, with the signed distance. Thresholds cluster: just over Rs 1 crore, Schedule AL and the 15% surcharge band switch on together."
+      },
+      "config_stale": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "Threshold rules name a metric from a CLOSED registry defined in check_obligations.py; verify_rates.py fails on any name that registry does not define. There is no expression language, deliberately: an arbitrary expression in config would be a computation nobody tested and nothing traces."
+}

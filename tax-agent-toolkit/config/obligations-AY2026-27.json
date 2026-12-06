@@ -1,0 +1,350 @@
+{
+  "_README": "VERIFY BEFORE EACH FILING SEASON. Compliance formalities that switch on when a threshold is crossed or a fact is declared. Thresholds move with the Finance Act and with each year's ITR form design - the Schedule AL trigger alone went from Rs 50 lakh to Rs 1 crore - so they live here as data, never as literals in code. check_obligations.py evaluates these rules; the `metric` of every threshold rule must name an entry in that script's closed METRIC registry, and verify_rates.py fails on any name it does not recognise. That closed registry is deliberate: an arbitrary expression language here would let a config author smuggle in an unauditable computation, which is exactly what the provenance rule forbids.",
+
+  "schema_version": "1.0",
+  "assessment_year": "2026-27",
+  "financial_year": "2025-26",
+
+  "verified": true,
+  "verified_on": "2026-07-29",
+  "verified_by": "rule-by-rule check against the sources below; the Schedule AL scope, cost-basis and jewellery definitions were read from the text of the ITR-2 instructions rather than from a summary",
+  "sources": [
+    "Finance Act 2025 - s.206C(1G) LRS threshold raised from Rs 7 lakh to Rs 10 lakh w.e.f. 01-Apr-2025",
+    "ITR forms notified for AY 2026-27 - Schedule AL applicability raised to total income above Rs 1 crore (previously Rs 50 lakh)",
+    "Rule 12AB read with the seventh proviso to s.139(1) - additional conditions for compulsory filing",
+    "Instructions to Form ITR-2, Schedule AL - text of clauses (i) to (vi): applicability, asset categories, the non-resident/RNOR scope limitation, cost-price basis and the s.49(1) previous-owner rule",
+    "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns"
+  ],
+  "_reverify_next_season": [
+    "The Schedule AL threshold changed once already. Re-read the AY 2027-28 ITR-2 instructions rather than assuming Rs 1 crore carries forward.",
+    "The Schedule AL scope wording ('in the case of non-resident and resident but not ordinarily resident, the details of assets located in India are to be mentioned') has been stable across ITR-2 instruction sets for a decade, and the AY 2026-27 text was read from a mirrored instruction PDF rather than downloaded from the portal. Re-confirm against the portal copy for the new year.",
+    "Rule 12AB thresholds and the s.206C(1G) LRS threshold are both Finance Act levers.",
+    "Check whether any new schedule was added to ITR-2 (Schedule VDA and the TDS section-code column both arrived this way)."
+  ],
+
+  "proximity_band_pct": 5.0,
+  "_proximity_note": "A threshold rule reports how far the metric sits from its boundary. Within this band either way, the run flags it: a taxpayer just over Rs 1 crore has both Schedule AL and the 15% surcharge switch on together, and one deduction can turn both off.",
+
+  "questions": {
+    "A13": {
+      "question": "Were you a director in any company, or did you hold unlisted equity shares, at any time during FY 2025-26? Neither appears in a Form 16, AIS or broker statement, and either one changes the ITR form.",
+      "multiSelect": true,
+      "options": [
+        {"label": "Director in a company", "description": "Any company, Indian or foreign, listed or unlisted, for any part of the year - including a dormant one you forgot resigning from. You must report the company name, its PAN, the DIN and whether its shares are listed."},
+        {"label": "Held unlisted equity shares", "description": "Shares in a company not listed on a recognised stock exchange, held at any time in the year - startup ESOPs, a private company, a delisted company, shares received by gift, bonus or merger. Reported opening/acquired/transferred/closing with cost."},
+        {"label": "Neither", "description": "No directorship and no unlisted shares at any point during the year."}
+      ]
+    },
+    "A14": {
+      "question": "Did any of these transactions happen during FY 2025-26? Each one makes you the payer of a tax, not just the taxpayer - a duty that survives independently of your own return.",
+      "multiSelect": true,
+      "options": [
+        {"label": "Bought property over Rs 50 lakh", "description": "s.194-IA: the buyer must deduct 1% and file Form 26QB within 30 days of the end of the month of payment. Missing it draws interest plus a s.234E fee of Rs 200 a day."},
+        {"label": "Paid rent over Rs 50,000/month", "description": "s.194-IB: a tenant paying above this to a resident landlord must deduct tax once a year and file Form 26QC. It applies even to a salaried individual with no TAN."},
+        {"label": "Sent over Rs 10 lakh abroad", "description": "s.206C(1G): remittances under the LRS above Rs 10 lakh in the year attract 20% TCS (lower for education and medical). The TCS is not a cost - it is claimable in this return."},
+        {"label": "None of these", "description": "No property purchase, no rent above the 194-IB line, no LRS remittance above the threshold."}
+      ]
+    },
+    "A15": {
+      "question": "Did you have any of these during FY 2025-26? Each adds a schedule that the documents in the folder cannot reveal.",
+      "multiSelect": true,
+      "options": [
+        {"label": "Crypto or other VDA", "description": "Any transfer of a virtual digital asset. Schedule VDA is mandatory, s.115BBH taxes the gain at 30% with no set-off and no deduction beyond cost, and 1% TDS applies under s.194S."},
+        {"label": "Agricultural income over Rs 5,000", "description": "Exempt, but above Rs 5,000 it must be reported in Schedule EI with land detail, it rules out ITR-1, and it is used to rate-aggregate the rest of your income."},
+        {"label": "Spouse or minor income to club", "description": "Income of a spouse or minor child that s.60-64 requires to be taxed in your hands. Reported in Schedule SPI; s.10(32) exempts Rs 1,500 per child."},
+        {"label": "None of these", "description": "No VDA, no agricultural income above the limit, nothing to club."}
+      ]
+    },
+    "A16": {
+      "question": "Did you receive salary arrears, advance salary, or any amount relating to an earlier year during FY 2025-26?",
+      "multiSelect": false,
+      "options": [
+        {"label": "Yes - want s.89 relief", "description": "Form 10E must be filed on the portal BEFORE the return. Relief claimed without it is disallowed outright and the return is processed with a demand - this is one of the most common avoidable notices."},
+        {"label": "Yes - not claiming relief", "description": "The arrears are taxed in the year of receipt with no spreading. No Form 10E needed."},
+        {"label": "No arrears", "description": "Salary related only to FY 2025-26."}
+      ]
+    },
+    "A17": {
+      "question": "Total income crosses the Schedule AL threshold, so the schedule is mandatory. It needs assets at COST as on 31-Mar-2026, not market value. How do you want to handle it?",
+      "multiSelect": false,
+      "options": [
+        {"label": "Give me the checklist", "description": "Emit the full Schedule AL row list with the cost-basis rules, to be typed into the official offline utility. The toolkit will not invent any figure."},
+        {"label": "Skip and flag incomplete", "description": "Proceed without it. The return will be recorded as incomplete: omitting a mandatory schedule makes it defective under s.139(9), curable within 15 days of the notice."},
+        {"label": "Recheck - income looks wrong", "description": "Stop and re-examine the computation before treating the threshold as crossed."}
+      ]
+    }
+  },
+
+  "rules": [
+    {
+      "id": "OBL-SCH-AL",
+      "title": "Schedule AL - statement of assets and liabilities",
+      "kind": "itr_schedule",
+      "trigger": {"type": "threshold", "metric": "total_income", "op": ">", "value": 10000000},
+      "question": "A17",
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "ITR-2 form and instructions for AY 2026-27, Schedule AL",
+      "consequence": "Omitting a mandatory schedule makes the return defective under s.139(9). The notice allows 15 days to cure; an uncured defect means the return is treated as never filed, which would also destroy the s.139(3) loss carry-forward.",
+      "sources": [
+        "ITR forms for AY 2026-27 - threshold raised from Rs 50 lakh to Rs 1 crore",
+        "Instructions to Form ITR-2, Schedule AL clauses (i)-(vi)"
+      ],
+      "notes": [
+        "Reported at COST, not market value. Instruction clause (v): 'the cost price of such asset to the assessee'.",
+        "Gifted or inherited assets take the previous owner's cost under s.49(1); where that is unascertainable, the circle rate or bullion rate on the date of acquisition.",
+        "Scope follows residential status. Instruction clause (iii): 'In the case of non-resident and resident but not ordinarily resident, the details of assets located in India are to be mentioned.' A resident and ordinarily resident therefore reports assets wherever located - including the foreign brokerage account already disclosed in Schedule FA, which is a separate schedule on a different basis (calendar year, peak value) and does not discharge this one.",
+        "Liabilities are only those incurred in relation to the assets reported."
+      ],
+      "checklist": [
+        "A(1) Immovable - land: description, full address, cost",
+        "A(2) Immovable - building: description, full address, cost",
+        "B(1)(a) Movable - jewellery, bullion, precious metals and stones (see the jewellery definition below): cost",
+        "B(1)(b) Movable - archaeological collections, drawings, paintings, sculpture, any work of art: cost",
+        "B(1)(c) Movable - vehicles, yachts, boats and aircraft: cost",
+        "B(2)(a) Financial - bank balances, all accounts including deposits: balance as on 31-Mar-2026",
+        "B(2)(b) Financial - shares and securities: cost (include the foreign brokerage holding if you are ROR)",
+        "B(2)(c) Financial - insurance policies: premium paid to date",
+        "B(2)(d) Financial - loans and advances given: amount outstanding",
+        "B(2)(e) Financial - cash in hand: amount",
+        "C Liabilities in relation to the assets at A and B: amount outstanding"
+      ],
+      "definitions": {
+        "jewellery": "Instruction clause (iv): (a) ornaments made of gold, silver, platinum or any other precious metal or any alloy containing one or more of such precious metals, whether or not containing any precious or semi-precious stone, and whether or not worked or sewn into any wearing apparel; (b) precious or semi-precious stones, whether or not set in any furniture, utensil or other article or worked or sewn into any wearing apparel."
+      }
+    },
+    {
+      "id": "OBL-ITR1-INELIGIBLE-INCOME",
+      "title": "ITR-1 not available - total income above Rs 50 lakh",
+      "kind": "form_selection",
+      "trigger": {"type": "threshold", "metric": "total_income", "op": ">", "value": 5000000},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Rule 12 - ITR-1 (Sahaj) eligibility",
+      "consequence": "Filing on the wrong form makes the return defective under s.139(9).",
+      "notes": ["Rs 50 lakh is the ITR-1 ceiling. It is NOT the Schedule AL trigger - conflating the two is why v0.1.0 of this toolkit tested the wrong number."]
+    },
+    {
+      "id": "OBL-ITR1-INELIGIBLE-CG",
+      "title": "ITR-1 not available - capital gains present",
+      "kind": "form_selection",
+      "trigger": {"type": "presence", "metric": "capital_gains_lots"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Rule 12 - ITR-1 (Sahaj) eligibility",
+      "consequence": "Filing on the wrong form makes the return defective under s.139(9)."
+    },
+    {
+      "id": "OBL-ITR1-INELIGIBLE-FOREIGN",
+      "title": "ITR-1 not available - foreign income or foreign assets",
+      "kind": "form_selection",
+      "trigger": {"type": "presence", "metric": "foreign_income_streams"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Rule 12 - ITR-1 is barred for a resident with any asset outside India or signing authority in a foreign account",
+      "consequence": "Filing on the wrong form makes the return defective under s.139(9)."
+    },
+    {
+      "id": "OBL-SCH-FA",
+      "title": "Schedule FA - foreign assets and income",
+      "kind": "itr_schedule",
+      "trigger": {"type": "presence", "metric": "foreign_assets"},
+      "precondition": {"residential_status": "ROR"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.139 read with the ITR-2 Schedule FA; Black Money (Undisclosed Foreign Income and Assets) Act 2015",
+      "consequence": "The exposure is a penalty under the Black Money Act and is unrelated to the amount of tax payable. Reported on a CALENDAR year with the peak value, so an Indian FY statement cannot supply it.",
+      "notes": ["build_schedules.py raises SCHEDULE-FA-INCOMPLETE separately when the 31-December valuation is absent."]
+    },
+    {
+      "id": "OBL-FORM-67",
+      "title": "Form 67 - statement of foreign tax credit",
+      "kind": "separate_form",
+      "trigger": {"type": "presence", "metric": "foreign_tax_paid"},
+      "deadline_key": "form_67_deadline",
+      "authority": "Rule 128(9) as amended by CBDT Notification 100/2022",
+      "consequence": "No Form 67, no FTC. Due by the end of the assessment year, but the acknowledgement number is needed inside the return, so it is filed first in practice.",
+      "notes": ["compute_ftc.py raises FORM67-REQUIRED with the computed figures."]
+    },
+    {
+      "id": "OBL-SCH-EI",
+      "title": "Schedule EI - exempt income",
+      "kind": "itr_schedule",
+      "trigger": {"type": "threshold", "metric": "exempt_income_s10", "op": ">", "value": 5000},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Rule 12 - exempt income above Rs 5,000 bars ITR-1; ITR-2 Schedule EI",
+      "consequence": "Exempt income is reported, not taxed. Leaving it out invites an AIS mismatch notice."
+    },
+    {
+      "id": "OBL-ADVANCE-TAX",
+      "title": "Advance tax was payable in instalments",
+      "kind": "payment_duty",
+      "trigger": {"type": "threshold", "metric": "tax_payable_after_tds", "op": ">=", "value": 10000},
+      "deadline_key": "fy_end",
+      "authority": "s.208, s.211; interest under s.234B and s.234C",
+      "consequence": "Interest under s.234B and s.234C accrues until payment. A challan that allocates the whole amount to the tax head and nothing to interest leaves the return showing a shortfall.",
+      "notes": ["compute_tax.py computes the actual 234B/234C figures; this rule exists so the duty appears in the obligations list even when the interest happens to be nil."]
+    },
+    {
+      "id": "OBL-TCS-CREDIT",
+      "title": "Claim the TCS collected from you",
+      "kind": "itr_schedule",
+      "trigger": {"type": "presence", "metric": "tcs_collected"},
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.206C(4); Schedule TCS of the ITR",
+      "consequence": "TCS is an advance collection against your PAN, not a cost. Unclaimed, it is simply lost - and LRS collections at 20% are large.",
+      "notes": ["For AY 2026-27 Schedule TDS also carries a section-code column, so each credit must tie to the section the payer actually used."]
+    },
+    {
+      "id": "OBL-FILING-7TH-PROVISO",
+      "title": "Return filing is compulsory regardless of income level",
+      "kind": "filing_trigger",
+      "trigger": {"type": "threshold", "metric": "tds_tcs_aggregate", "op": ">=", "value": 25000},
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Seventh proviso to s.139(1) read with Rule 12AB",
+      "consequence": "Filing is mandatory even where total income is below the basic exemption limit and no tax is payable.",
+      "notes": [
+        "Rule 12AB threshold is Rs 25,000 of aggregate TDS+TCS, or Rs 50,000 for a senior citizen.",
+        "The other Rule 12AB and seventh-proviso conditions - business turnover above Rs 60 lakh, professional receipts above Rs 10 lakh, savings deposits of Rs 50 lakh or more, current-account deposits above Rs 1 crore, foreign travel spending above Rs 2 lakh, electricity above Rs 1 lakh - cannot be derived from the documents this toolkit reads and are not asked, because a taxpayer who is already filing gains nothing from the answer. If total income is below the exemption limit, ask them explicitly."
+      ]
+    },
+    {
+      "id": "OBL-REGIME-ELECTION-TIMELY",
+      "title": "The old-regime election is only valid in a timely return",
+      "kind": "filing_trigger",
+      "trigger": {"type": "always"},
+      "precondition": {"regime": "old"},
+      "deadline_key": "regime_election_deadline",
+      "authority": "s.115BAC(6)",
+      "consequence": "A non-business taxpayer can opt out of the new regime only in a return filed within s.139(1). A belated return under s.139(4) is locked into the new regime, and every old-regime deduction in the working is lost."
+    },
+    {
+      "id": "OBL-FORM-10IEA",
+      "title": "Form 10-IEA to opt out of the new regime",
+      "kind": "separate_form",
+      "trigger": {"type": "presence", "metric": "business_income"},
+      "precondition": {"regime": "old"},
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.115BAC(6) read with Rule 21AGA",
+      "consequence": "Only a taxpayer WITH business or professional income files Form 10-IEA to leave the new regime, and it must be filed before the return. A salaried filer with no business income elects in the return itself and must not file it.",
+      "notes": ["Business income is outside this toolkit's scope, so this rule documents the boundary rather than firing in practice."]
+    },
+    {
+      "id": "OBL-DIRECTORSHIP",
+      "title": "Directorship disclosure",
+      "kind": "itr_schedule",
+      "trigger": {"type": "user_declared", "question": "A13", "option_label": "Director in a company"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Rule 12 - a director in any company cannot file ITR-1 or ITR-4; ITR-2 Part A-General directorship table",
+      "consequence": "Filing ITR-1 as a director makes the return defective. The disclosure is cross-checked against MCA data.",
+      "checklist": [
+        "Company name",
+        "Company PAN",
+        "Whether its shares are listed or unlisted",
+        "Your Director Identification Number (DIN)"
+      ],
+      "notes": ["Applies to a directorship held at ANY time during the year, including one resigned mid-year and including a dormant company."]
+    },
+    {
+      "id": "OBL-UNLISTED-SHARES",
+      "title": "Unlisted equity shares disclosure",
+      "kind": "itr_schedule",
+      "trigger": {"type": "user_declared", "question": "A13", "option_label": "Held unlisted equity shares"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "Rule 12 - holding unlisted equity shares bars ITR-1 and ITR-4; ITR-2 'Details of unlisted equity shares held' table",
+      "consequence": "A reporting requirement only - it changes no tax figure - but omitting it makes the return defective.",
+      "checklist": [
+        "Company name, type and PAN",
+        "Opening balance: number of shares and cost of acquisition",
+        "Shares acquired during the year: number, date, face value, issue price, purchase price",
+        "Shares transferred during the year: number and sale consideration",
+        "Closing balance: number of shares and cost"
+      ],
+      "notes": ["Covers foreign companies, delisted companies, and shares received by gift, bonus, merger or ESOP in an unlisted company."]
+    },
+    {
+      "id": "OBL-FORM-26QB",
+      "title": "Form 26QB - TDS on the purchase of immovable property",
+      "kind": "payer_duty",
+      "trigger": {"type": "user_declared", "question": "A14", "option_label": "Bought property over Rs 50 lakh"},
+      "deadline_text": "within 30 days of the end of the month in which the payment was made - each instalment separately",
+      "authority": "s.194-IA read with Rule 30(2A) and Rule 31A(4A)",
+      "consequence": "This is a duty as the BUYER, independent of your own return. Late deduction or deposit draws interest under s.201(1A) and a fee of Rs 200 a day under s.234E, capped at the tax. The threshold is tested on the higher of consideration and stamp-duty value, and it applies to the aggregate of all instalments, not each one."
+    },
+    {
+      "id": "OBL-FORM-26QC",
+      "title": "Form 26QC - TDS on rent paid by an individual",
+      "kind": "payer_duty",
+      "trigger": {"type": "user_declared", "question": "A14", "option_label": "Paid rent over Rs 50,000/month"},
+      "deadline_text": "within 30 days of the end of the month in which the deduction was made - normally March, or the month the tenancy ended",
+      "authority": "s.194-IB read with Rule 30(2B) and Rule 31A(4B)",
+      "consequence": "Applies to an individual tenant with no TAN, so it is routinely missed. Deducted once a year on the whole year's rent. A fee of Rs 200 a day under s.234E applies, and where the landlord's PAN is unavailable the rate rises sharply.",
+      "notes": ["Independent of whether HRA exemption is claimed - the HRA rules and the 194-IB duty have different thresholds and neither implies the other."]
+    },
+    {
+      "id": "OBL-LRS-TCS",
+      "title": "TCS on foreign remittances under the LRS",
+      "kind": "itr_schedule",
+      "trigger": {"type": "user_declared", "question": "A14", "option_label": "Sent over Rs 10 lakh abroad"},
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.206C(1G); threshold raised from Rs 7 lakh to Rs 10 lakh by the Finance Act 2025 w.e.f. 01-Apr-2025",
+      "consequence": "The bank has already collected 20% against your PAN on the excess (lower rates for education and medical purposes, nil where an education loan funded it). It is fully creditable in this return and refundable if it exceeds the liability - but only if claimed.",
+      "checklist": [
+        "Collect Form 27D from each authorised dealer",
+        "Confirm the collection appears in Form 26AS",
+        "Enter it in Schedule TCS with the correct section code"
+      ]
+    },
+    {
+      "id": "OBL-SCH-VDA",
+      "title": "Schedule VDA - virtual digital assets",
+      "kind": "itr_schedule",
+      "trigger": {"type": "user_declared", "question": "A15", "option_label": "Crypto or other VDA"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.2(47A), s.115BBH, s.194S; ITR-2 Schedule VDA",
+      "consequence": "Gains are taxed at a flat 30% under s.115BBH with no deduction except cost of acquisition, no set-off of losses against any other income, and no carry-forward. Every transfer is reported date-wise. 1% TDS under s.194S will already be in the AIS, so an omission is visible to the department.",
+      "notes": ["The toolkit does not compute VDA gains. If this fires, the figures must be prepared separately."]
+    },
+    {
+      "id": "OBL-AGRI-INCOME",
+      "title": "Agricultural income above Rs 5,000",
+      "kind": "itr_schedule",
+      "trigger": {"type": "user_declared", "question": "A15", "option_label": "Agricultural income over Rs 5,000"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.10(1); Rule 12; ITR-2 Schedule EI; partial integration under the Finance Act rate schedule",
+      "consequence": "Exempt but not ignorable: above Rs 5,000 it bars ITR-1, needs land detail in Schedule EI, and is aggregated with total income to fix the RATE on the rest - so it can increase tax without itself being taxed.",
+      "notes": ["Rate aggregation applies only under the old regime's rate schedule mechanics; the toolkit does not model it."]
+    },
+    {
+      "id": "OBL-SCH-SPI",
+      "title": "Schedule SPI - income of a spouse or minor to be clubbed",
+      "kind": "itr_schedule",
+      "trigger": {"type": "user_declared", "question": "A15", "option_label": "Spouse or minor income to club"},
+      "forces_form": ["ITR-2"],
+      "deadline_key": "due_date_139_1_non_audit",
+      "authority": "s.60 to s.64; s.10(32); ITR-2 Schedule SPI",
+      "consequence": "Clubbed income is taxed in your hands at your marginal rate - which, inside the surcharge marginal-relief band, can exceed 100%.",
+      "checklist": [
+        "Name and PAN of the spouse or minor",
+        "Relationship",
+        "Amount and the head it falls under",
+        "Apply the s.10(32) exemption of Rs 1,500 per child"
+      ]
+    },
+    {
+      "id": "OBL-FORM-10E",
+      "title": "Form 10E - relief under s.89 for arrears",
+      "kind": "separate_form",
+      "trigger": {"type": "user_declared", "question": "A16", "option_label": "Yes - want s.89 relief"},
+      "deadline_text": "before filing the return - the return will not carry the relief otherwise",
+      "authority": "s.89 read with Rule 21A and Rule 21AA; s.89 proviso requiring Form 10E",
+      "consequence": "Relief claimed without Form 10E on record is disallowed at processing under s.143(1) and a demand is raised. This is one of the most common avoidable notices, and the cure is simply filing the form first.",
+      "notes": ["The toolkit does not compute s.89 relief. If this fires, prepare the spread-back working separately."]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_note": "Golden summary for sample-data/docs (synthetic, fake PAN AAAPA0000A). Regenerate after any change to parsers, rates or the engine pin.",
+  "total_income": 1962100.0,
+  "slab_tax": 192419.0,
+  "gross_liability": 200120.0,
+  "ftc": 1818.12,
+  "cg_net_inr": 8770.0,
+  "cg_term": "short",
+  "foreign_dividend_inr": 17826.0,
+  "itr_form": "ITR-2",
+  "form16_control_agrees": true,
+  "schedules": [
+    "CG",
+    "FA",
+    "FSI",
+    "OS",
+    "TR"
+  ]
+}

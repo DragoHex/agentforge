@@ -1,0 +1,52 @@
+{
+  "_README": "Treaty withholding ceilings used to sanity-check what a foreign payer actually deducted, and to flag excess withholding that must be reclaimed abroad rather than credited in India. VERIFY against the operative treaty text and any Protocol/MLI change before relying on a row.",
+  "schema_version": "1.0",
+  "verified_on": "2026-07-29",
+  "sources": [
+    "India-USA DTAA (notified 1990) Articles 10, 13, 25",
+    "https://incometaxindia.gov.in/pages/international-taxation/dtaa.aspx"
+  ],
+
+  "countries": {
+    "US": {
+      "name": "United States of America",
+      "itr_country_name": "UNITED STATES OF AMERICA",
+      "_country_code_note": "The ITR utility supplies the numeric country code from its own dropdown. Do NOT hardcode a number here - select the country by name in the form and let the utility fill the code.",
+      "relief_method": "credit",
+      "relief_section": "90",
+      "articles": {
+        "dividend": {
+          "article": "10",
+          "max_rate_portfolio": 0.25,
+          "max_rate_substantial_holding": 0.15,
+          "_substantial_note": "15% applies where the beneficial owner is a company holding at least 10% of the voting stock. An individual portfolio investor gets the 25% ceiling.",
+          "us_statutory_default": 0.30,
+          "_check": "If the payer withheld 30%, the treaty rate was NOT applied - usually a missing or expired Form W-8BEN. The excess above 25% is NOT creditable in India; it must be reclaimed from the IRS."
+        },
+        "interest": { "article": "11", "max_rate": 0.15 },
+        "capital_gains": {
+          "article": "13",
+          "_note": "Article 13 leaves gains taxable per each country's domestic law. The US generally does not tax a non-resident alien's gains on US securities, so there is usually no US tax and therefore no FTC on foreign share sales - only Indian tax applies."
+        },
+        "relief_from_double_taxation": { "article": "25" }
+      }
+    }
+  },
+
+  "ftc_rules": {
+    "governing_rule": "128",
+    "credit_basis": "lower_of_foreign_tax_paid_or_indian_tax_on_that_income",
+    "indian_tax_method": "average_rate",
+    "_average_rate_note": "Indian tax on the doubly-taxed income = total tax liability / total income x doubly-taxed income. Computed per country and per income stream.",
+    "excess_over_treaty_rate_creditable": false,
+    "surcharge_and_cess_included_in_indian_tax": true,
+    "form": "67",
+    "evidence_rule": "128(8)",
+    "evidence_accepted": [
+      "certificate or statement from the tax authority of the foreign country",
+      "certificate or statement from the person deducting the tax",
+      "signed statement by the assessee accompanied by proof of payment or deduction"
+    ],
+    "_evidence_note": "The third route exists precisely for the case where the foreign year-end certificate (e.g. Form 1042-S for a later calendar year) cannot yet exist. A broker statement showing the withholding line supports it - see pause point A10."
+  }
+}

@@ -1,0 +1,7 @@
+YEAR-END SUMMARY
+TAX YEAR 2025
+Realized Gain or (Loss)
+Short-Term Realized Gain or (Loss)
+Description OR CUSIP Quantity/Par Date Date Total Proceeds (-)Cost Basis (+)Wash Sale (=)Realized
+EXAMPLE CORP 000000000 10.00 09/15/25 09/15/25 $ 1,100.00 $ 1,000.00 -- $ 100.00
+Total Short-Term $ 1,100.00 $ 1,000.00 -- $ 100.00

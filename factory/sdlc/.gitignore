@@ -1,0 +1,5 @@
+.agent/logs/
+.agent/verify.log
+.agent/gate.log
+.agent/last_failure.txt
+.agent/metrics.csv

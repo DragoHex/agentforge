@@ -1,0 +1,1805 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- prettier-ignore -->
+    <script nonce="10d7e9a8b6394f17c14a77c92f4b653b">dataLayer = [];</script>
+    <script id="gtmScript" nonce="10d7e9a8b6394f17c14a77c92f4b653b" type="text/javascript">
+      (function (w, d, s, l, i) {
+        var n = d.querySelector("[nonce]");
+        w[l] = w[l] || [];
+        w[l].push({ nonce: n.nonce || n.getAttribute("nonce") });
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        n && j.setAttribute("nonce", n.nonce || n.getAttribute("nonce"));
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-PJDLG3H");
+    </script>
+    
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+    
+    <title>Fine-Tuning LLMs in 2026: When RAG Isn&#x27;t Enough (and When It Still Is)</title>
+    <meta name="title" content="Fine-Tuning LLMs in 2026: When RAG Isn&#x27;t Enough (and When It Still Is)" />
+    
+    <meta
+      name="description"
+      content="Most teams should not fine-tune. This guide explains when fine-tuning actually beats prompting and RAG, why LoRA and QLoRA are the only realistic paths in 2026, and how to decide between SFT, DPO, ORPO, and OpenAI&#x27;s RFT."
+    />
+    <meta
+      name="keywords"
+      content="BigData, Cloud, Software Architecture, ענן, ביג דאטה, קורסים, Elasticsearch, Google Cloud, AWS, Amazon Web Services, Apache Spark, Apache Kafka, CQRS"
+    />
+    <meta property="og:title" content="Fine-Tuning LLMs in 2026: When RAG Isn&#x27;t Enough (and When It Still Is)" />
+    <meta property="og:description" content="Most teams should not fine-tune. This guide explains when fine-tuning actually beats prompting and RAG, why LoRA and QLoRA are the only realistic paths in 2026, and how to decide between SFT, DPO, ORPO, and OpenAI&#x27;s RFT." />
+    <meta property="og:url" content="https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough" />
+    <meta property="og:image" content="https://bigdataboutique.com/assets-blog/fine-tuning-llms-2026.webp" />
+    <meta property="og:type" content="article" />
+    <meta property="twitter:title" content="Fine-Tuning LLMs in 2026: When RAG Isn&#x27;t Enough (and When It Still Is)" />
+    <meta property="twitter:description" content="Most teams should not fine-tune. This guide explains when fine-tuning actually beats prompting and RAG, why LoRA and QLoRA are the only realistic paths in 2026, and how to decide between SFT, DPO, ORPO, and OpenAI&#x27;s RFT." />
+    <meta property="twitter:url" content="https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough" />
+    <meta property="twitter:image" content="https://bigdataboutique.com/assets-blog/fine-tuning-llms-2026.webp" />
+    <meta property="twitter:card" content="summary_large_image" />
+    
+    <meta name="last-modified" content="2026-05-10T08:00:00.000Z" />
+    
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" href="/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/favicon-16x16.png" sizes="16x16" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#f09132" />
+    <link rel="canonical" href="https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough" />
+    <meta name="theme-color" content="#ffffff" />
+    
+    <link rel="preload" as="image" type="image/webp" href="/assets-blog/fine-tuning-llms-2026.webp"   fetchpriority="high" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://www.gravatar.com" />
+    <link rel="preconnect" href="https://secure.gravatar.com" />
+    
+    <!-- Critical CSS: inline minimal styles to prevent FOUC while external CSS loads async -->
+    <style>
+      :root{--header-height:60px;--font-family-sans-serif:"Source Sans Pro","ssp-fallback";--color-brand:#f09132;--color-secondary:#5a63b0;--container-padding:15px;--rolling-banner-height:50px}
+      @font-face{font-family:"ssp-fallback";src:local("Arial");size-adjust:98%;ascent-override:100%;descent-override:28%;line-gap-override:0%}
+      *{box-sizing:border-box}
+      body{margin:0;padding:0;overflow-x:hidden;width:100%;font-family:var(--font-family-sans-serif);font-weight:400;font-size:16px;color:#262626;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+      img{max-width:100%}
+      main{position:relative;z-index:1}
+      h1{font-size:48px;font-weight:600}
+      h2{font-size:42px;font-weight:600}
+      a{color:var(--color-secondary)}
+      .container{width:100%;padding-right:var(--container-padding);padding-left:var(--container-padding);margin-right:auto;margin-left:auto}
+      header{position:sticky;top:0;left:0;right:0;z-index:1000;padding:.625rem 0}
+      header .tw-container{width:100%;max-width:1140px;margin:0 auto;padding:0 1rem}
+      header a{text-decoration:none}
+      header img{display:block}
+    </style>
+    
+    <link
+      id="fonts-css"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap"
+      rel="stylesheet"
+      media="print"
+    />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet"></noscript>    <link href="/bootstrap.813bd914eab1c3ae1919.css" rel="stylesheet" />
+<link href="/common.cc9abe3b1dad956248d5.css" rel="stylesheet" />
+    
+    <link href="/blog.8ef3c06855a93a813fe6.css" rel="stylesheet" />
+  <!-- Activate async Google Fonts stylesheet after load -->
+  <script nonce="10d7e9a8b6394f17c14a77c92f4b653b">
+    var fl=document.getElementById('fonts-css');
+    if(fl){fl.onload=function(){fl.media="all"};if(fl.sheet||fl.styleSheet){fl.media="all";}}
+  </script>
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"Article","mainEntityOfPage":"https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough","headline":"Fine-Tuning LLMs in 2026: When RAG Isn't Enough (and When It Still Is)","description":"Most teams should not fine-tune. This guide explains when fine-tuning actually beats prompting and RAG, why LoRA and QLoRA are the only realistic paths in 2026, and how to decide between SFT, DPO, ORPO, and OpenAI's RFT.","url":"https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough","image":"https://bigdataboutique.com/assets-blog/fine-tuning-llms-2026.webp","datePublished":"2026-05-10T08:00:00.000Z","dateModified":"2026-05-10T08:00:00.000Z","author":{"@type":"Person","name":"BigData Boutique"},"publisher":{"@type":"Organization","name":"BigData Boutique","url":"https://bigdataboutique.com","logo":{"@type":"ImageObject","url":"https://bigdataboutique.com/images/logo.png"}}}
+    </script>
+  </head>
+
+<body>
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-PJDLG3H"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      >
+      </iframe>
+    </noscript>
+  
+    <header
+      data-expanded="false"
+      data-sticky="false"
+      class="data-[sticky=true]:blur-saturate tw-group tw-sticky tw-left-0 tw-right-0 tw-top-0 tw-mb-[calc(var(--header-height)*-1)] tw-py-2.5 tw-transition-colors data-[expanded=true]:tw-bg-white data-[sticky=true]:tw-bg-white/80 data-[sticky=true]:tw-shadow-[inset_0_-1px_0_0_rgba(0,0,0,0.05)]"
+      style="transform: translateZ(0); z-index: 1000"
+    >
+      <div class="tw-container">
+        <div
+          class="tw-flex tw-flex-col lg:tw-flex-row lg:tw-items-center"
+          style="
+            max-height: calc(100% - var(--rolling-banner-height) - 20px);
+            max-height: calc(100vh - var(--rolling-banner-height) - 20px);
+            max-height: calc(100dvh - var(--rolling-banner-height) - 20px);
+            max-height: calc(100svh - var(--rolling-banner-height) - 20px);
+          "
+        >
+          <a
+            class="tw-inline-flex tw-h-10 tw-flex-none tw-items-center tw-self-start md:tw-h-[60px]"
+            href="/"
+          >
+            <img
+              width="248"
+              height="55"
+              src="/images/horizontal-logo-dark.svg"
+              alt="bigdata boutique"
+              class="tw-hidden md:tw-mb-0.5 md:tw-w-[206px]"
+            />
+            <img
+              width="248"
+              height="55"
+              src="/images/horizontal-logo.svg"
+              alt="bigdata boutique"
+              class="tw-w-[154px] md:tw-mb-0.5 md:tw-w-[206px]"
+            />
+          </a>
+          <div
+            class="tw-absolute tw-right-[100px] tw-top-0 tw-hidden tw-h-20 md:tw-flex md:tw-items-center lg:tw-hidden"
+          >
+            <a
+              class="btn-outline-icon-primary tw-relative tw-h-[46px] tw-w-[46px] tw-justify-center tw-p-0"
+              href="/contact"
+              data-gtm="WebContactButton"
+              title="Let's Talk"
+            >
+              <svg
+                width="20"
+                height="19"
+                viewBox="0 0 20 19"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M1 18.5L2.25484 13.7126C1.49269 12.4155 1 10.9381 1 9.28049C1 4.45122 5.05 0.5 10 0.5C14.95 0.5 19 4.45122 19 9.28049C19 14.1098 14.95 18.061 10 18.061C8.53916 18.061 7.13711 17.7168 5.95 17.1301L1 18.5Z"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+          </div>
+          <button
+            id="menu-toggle"
+            type="button"
+            aria-label="Menu"
+            class="tw-absolute tw-right-2.5 tw-top-2.5 tw-flex tw-h-10 tw-w-10 tw-items-center tw-justify-center tw-border-none tw-bg-transparent tw-p-0 md:tw-right-[30px] md:tw-top-5 lg:tw-hidden"
+          >
+            <svg
+              width="32"
+              height="19"
+              viewBox="0 0 32 19"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="group-data-[expanded=true]:tw-hidden"
+            >
+              <path
+                d="M1 1.5H31"
+                stroke="#5a63b0"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1 9.5H31"
+                stroke="#5a63b0"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1 17.5H31"
+                stroke="#5a63b0"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <svg
+              width="24"
+              height="25"
+              viewBox="0 0 24 25"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              class="tw-hidden group-data-[expanded=true]:tw-block"
+            >
+              <path
+                d="M1.39258 2L22.6058 23.2132"
+                stroke="#5a63b0"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M1.39258 22.9998L22.6058 1.78655"
+                stroke="#5a63b0"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <nav
+            class="-mx-container-padding px-container-padding tw-hidden tw-overflow-y-auto tw-py-5 group-data-[expanded=true]:tw-block lg:tw-ml-auto lg:tw-mr-0 lg:tw-block lg:tw-overflow-visible lg:tw-p-0"
+          >
+            <ul
+              class="tw-m-0 tw-max-h-full tw-flex-1 tw-list-none lg:tw-flex lg:tw-gap-5 xl:tw-gap-7"
+            >
+              <li class="tw-group/menu lg:tw-relative">
+                <div
+                  class="mobile-submenu-toggle tw-flex tw-cursor-pointer tw-items-center tw-justify-between tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-hidden"
+                >
+                  Services
+                  <svg
+                    width="10"
+                    height="6"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="tw-transition-transform tw-duration-200"
+                  >
+                    <path
+                      d="M7 1L4 4L1 1"
+                      stroke="#5a63b0"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <a
+                  href="#"
+                  class="tw-hidden tw-items-center tw-gap-2 tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex lg:tw-py-4 lg:tw-text-[15px]/none"
+                  tabindex="-1"
+                >
+                  Services
+                  <svg
+                    width="8"
+                    height="5"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="tw-translate-y-[1px]"
+                  >
+                    <path
+                      d="M7 1L4 4L1 1"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+                <ul
+                  class="tw-hidden tw-ml-4 lg:tw-ml-0 lg:tw-pointer-events-none lg:tw-absolute lg:tw-left-1/2 lg:tw-top-[calc(100%+20px)] lg:-tw-translate-x-1/2 lg:tw-grid lg:tw-w-[540px] lg:tw-grid-cols-3 lg:tw-gap-2.5 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.05)] lg:tw-bg-white lg:tw-p-3 lg:tw-shadow-lg lg:tw-opacity-0 before:lg:tw-absolute before:lg:tw-left-1/2 before:lg:tw-top-[-9px] before:lg:tw-block before:lg:tw-h-[15px] before:lg:tw-w-[15px] before:lg:-tw-translate-x-1/2 before:lg:tw-rotate-45 before:lg:tw-border-l before:lg:tw-border-t before:lg:tw-border-solid before:lg:tw-border-[rgba(0,0,0,.05)] before:lg:tw-bg-white before:lg:tw-content-[''] after:lg:tw-absolute after:lg:tw-left-0 after:lg:tw-top-[-21px] after:lg:tw-block after:lg:tw-h-[21px] after:lg:tw-w-full after:lg:tw-content-[''] focus-within:lg:tw-pointer-events-auto focus-within:lg:tw-opacity-100 group-hover/menu:lg:tw-pointer-events-auto group-hover/menu:lg:tw-opacity-100"
+                >
+                <li class="tw-hidden lg:tw-col-span-3 lg:tw-block lg:tw-rounded-lg lg:tw-bg-[#eef2ff] lg:tw-px-4 lg:tw-py-3 lg:tw-text-center lg:tw-text-[13px]/relaxed lg:tw-font-medium lg:tw-text-[#3b4590]">
+                  We are World-Class Experts who build, optimize and support production-grade Big Data platforms
+                </li>
+                <li>
+                  <a
+                    href="/services"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <img src="/images/header-service-bigdata.svg" alt="Big Data" style="width: 36px" />
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">Big Data Consulting</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/elasticsearch-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2.498 15c0 1.081.151 2.124.41 3.125h15.216a3.125 3.125 0 0 0 0-6.25H2.906c-.258 1-.41 2.043-.41 3.125Z" fill="#343741"/>
+                        <mask id="a" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="3" y="2" width="22" height="8">
+                          <path d="M3.781 2.5h20.966v7.032H3.781V2.5Z" fill="#fff"/>
+                        </mask>
+                        <g mask="url(#a)">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M23.532 8.485c.437-.402.843-.834 1.216-1.297-2.292-2.856-5.805-4.688-9.75-4.688-4.939 0-9.19 2.873-11.217 7.032h17.085c.989 0 1.94-.376 2.666-1.047Z" fill="#FEC514"/>
+                        </g>
+                        <mask id="b" style="mask-type: alpha" maskUnits="userSpaceOnUse" x="3" y="20" width="22" height="8">
+                          <path d="M3.781 20.469h20.966V27.5H3.781v-7.031Z" fill="#fff"/>
+                        </mask>
+                        <g mask="url(#b)">
+                          <path fill-rule="evenodd" clip-rule="evenodd" d="M20.866 20.469H3.78C5.81 24.627 10.06 27.5 14.997 27.5c3.946 0 7.46-1.833 9.75-4.687a11.88 11.88 0 0 0-1.215-1.299 3.93 3.93 0 0 0-2.666-1.045Z" fill="#00BFB3"/>
+                        </g>
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">Elasticsearch</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/opensearch-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21.034 17.143c.841-1.37 1.648-3.192 1.493-5.746-.33-5.29-5.124-9.3-9.647-8.865-1.771.172-3.587 1.615-3.426 4.198.073 1.125.62 1.788 1.516 2.295.852.484 1.943.79 3.181 1.14 1.498.424 3.23.893 4.567 1.877 1.597 1.187 2.688 2.55 2.316 5.1Z" fill="#003B5C"/>
+                        <path d="M4.01 7.9c-.84 1.37-1.647 3.19-1.493 5.745.328 5.29 5.124 9.298 9.647 8.865 1.772-.172 3.587-1.615 3.426-4.198-.073-1.125-.619-1.788-1.516-2.295-.852-.484-1.943-.79-3.18-1.14-1.499-.423-3.23-.893-4.568-1.877-1.595-1.187-2.688-2.55-2.315-5.1ZM12.523 27.5a.758.758 0 1 1 0-1.515c7.425 0 13.463-6.037 13.463-13.458a.758.758 0 0 1 1.516 0c.005 8.252-6.72 14.973-14.979 14.973Z" fill="#005EB8"/>
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">OpenSearch</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/apache-kafka-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19.742 16.44a3.51 3.51 0 0 0-2.608 1.157l-1.627-.95c.197-.512.317-1.069.317-1.658 0-.578-.11-1.124-.306-1.637l1.605-.95a3.534 3.534 0 0 0 2.619 1.157 3.535 3.535 0 1 0 0-7.072 3.535 3.535 0 0 0-3.35 4.66l-1.605.94a4.556 4.556 0 0 0-2.783-1.605V8.496a3.537 3.537 0 1 0-1.462 0v1.997a4.553 4.553 0 0 0-3.82 4.485 4.553 4.553 0 0 0 3.82 4.486v2.04a3.535 3.535 0 0 0 .731 6.996 3.535 3.535 0 0 0 .72-6.996v-2.03a4.502 4.502 0 0 0 2.772-1.582l1.627.95a3.535 3.535 0 0 0 3.35 4.67 3.535 3.535 0 1 0 0-7.071Zm0-8.064a1.658 1.658 0 1 1 .001 3.316 1.658 1.658 0 0 1-.001-3.316ZM9.614 5.036a1.658 1.658 0 1 1 3.316-.002 1.658 1.658 0 0 1-3.316.002Zm3.318 19.939a1.658 1.658 0 1 1-3.316.002 1.658 1.658 0 0 1 3.316-.002Zm-1.659-7.596a2.39 2.39 0 1 1-.001-4.779 2.39 2.39 0 0 1 .001 4.78Zm8.469 4.256a1.658 1.658 0 1 1-.002-3.316 1.658 1.658 0 0 1 .002 3.316Z" fill="#231F20"/>
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">Apache Kafka</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/apache-flink-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <img
+                        class=""
+                        srcset="/images/header-service-flink.webp, /images/header-service-flink@2x.webp 2x"
+                        src="/images/header-service-flink.webp"
+                        alt="flink"
+                        
+                        
+                        style="width: 30px"
+                        loading="lazy"
+                        
+                        decoding="async"
+                      />    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">Apache Flink</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/apache-spark-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="m7.407 27.027.996-7.416 3.362-2.118-.936 6.929.026.026 5.13-5.505.582 3.118-4.539 4.685-1.645 1.686c-1.148 1.2-3.184.23-2.976-1.38v-.025Z" fill="#3C3A3E"/>
+                        <path d="m22 20.054-.13-.256-2.637-4.904a.284.284 0 0 1 .052-.409l4.176-4.828c.053-.05.105-.127.105-.204l-1.227.332-5.064 1.328c-.157.051-.235 0-.314-.127L14.064 6.26a.608.608 0 0 0-.209-.23l-.235 1.252-.81 4.444-.078.486c0 .153-.104.204-.234.255l-5.978 1.84-.022.006a.438.438 0 0 0-.24.146l4.59 1.782-3.39 2.135-3.497-1.515a3.774 3.774 0 0 1-1.435-1.022c-.862-1.047-.705-2.223.47-2.938a5.76 5.76 0 0 1 1.226-.536l5.874-1.814c.157-.05.235-.127.287-.306l.81-4.445c.038-.188.07-.38.102-.575.1-.597.202-1.21.498-1.75.156-.28.34-.561.548-.791.783-.843 1.853-.869 2.689-.077.287.281.522.588.73.92l2.69 4.342c.052.153.208.23.365.179h.026l6.552-1.712a3.153 3.153 0 0 1 1.384-.076c1.018.179 1.461.945 1.096 1.89a3.343 3.343 0 0 1-.73 1.15l-4.57 5.262c-.13.153-.13.255-.051.408l2.715 5.058c.208.409.391.818.391 1.277 0 1.048-.783 1.916-1.853 2.07-.6.076-1.149-.026-1.723-.205L18.116 22l-.59-3.167L22 20.053Z" fill="#E15A1C"/>
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">Apache Spark</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/databricks-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <img src="/images/header-service-databricks.webp" alt="Databricks" style="width: 30px" />
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">Databricks</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/clickhouse-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg viewBox="0 0 9 8" xmlns="http://www.w3.org/2000/svg" style="width: 28px">
+                        <path d="m0 7h1v1h-1z" fill="#f00" />
+                        <path d="m0 0h1v7h-1zm2 0h1v8h-1zm2 0h1v8h-1zm2 0h1v8h-1zm2 3.25h1v1.5h-1z" fill="#fc0" />
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">ClickHouse</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/postgresql-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg viewBox="0 0 25.6 25.6" xmlns="http://www.w3.org/2000/svg" style="width: 30px">
+                        <g fill="#336791">
+                          <path d="M18.983 18.636c.163-1.357.114-1.555 1.124-1.336l.257.023c.777.035 1.793-.125 2.4-.404 1.285-.588 2.046-1.564.796-1.307-2.864.591-3.076-.343-3.076-.343 3.039-4.464 4.311-10.131 3.214-11.517-2.986-3.773-8.157-1.992-8.25-1.941l-.03.005c-.565-.118-1.2-.2-1.91-.212-1.29-.022-2.269.339-2.995.907 0 0-9.103-3.71-8.677 4.666.091 1.783 2.599 13.49 5.593 9.953 1.093-1.293 2.15-2.386 2.15-2.386.525.344 1.154.505 1.814.44l.051-.044c-.016.159-.009.313.022.494-1.217 1.346-.86 1.582-3.294 2.078-2.464.502-.997 1.396-.07 1.63 1.126.284 3.733.685 5.494-1.803l-.046.178c.307.247.522 1.609.486 2.841-.036 1.232-.06 2.078.253 2.741.313.664.616 2.155 3.24 1.713 2.193-.37 3.329-.675 3.479-3.053"/><path d="M23.535 15.6c-2.864.59-3.076-.344-3.076-.344 3.04-4.463 4.312-10.131 3.214-11.516-2.986-3.774-8.157-1.993-8.25-1.941l-.03.005a7.66 7.66 0 0 0-1.91-.213c-1.29-.022-2.269.34-2.995.908 0 0-9.103-3.71-8.677 4.666.091 1.783 2.599 13.49 5.593 9.952 1.093-1.292 2.15-2.386 2.15-2.386.525.344 1.154.505 1.814.44l.051-.043c-.016.158-.009.312.022.493-1.217 1.346-.86 1.582-3.294 2.078-2.464.502-.997 1.396-.07 1.63 1.126.285 3.733.686 5.494-1.803l-.046.178c.307.247.586 1.615.544 2.854-.042 1.24-.03 2.085.283 2.748.313.664.616 2.155 3.24 1.713 2.194-.37 3.438-1.332 3.6-2.94.115-1.14.334-1.073.35-2.199l.186-.558c.214-1.768-.035-2.34.895-2.073l.257.023c.777.035 1.793-.125 2.4-.404 1.285-.588 2.046-1.564.796-1.307z" fill="#336791"/><path d="M12.814 16.467c-.047 2.828-.196 5.472-.576 6.174-.381.703-1.017 1.566-3.637 1.166-2.127-.325-1.878-.895-1.814-2.063.047-.861-.163-1.858-.163-1.858s-1.756-7.036-1.877-9.122c-.087-1.488.289-2.557 1.277-3.152 2.087-1.257 4.082-.085 4.082-.085s1.59-.32 3.347-.2c1.878.128 2.458.397 2.91.656l-.273-.132c-1.244-.66-5.433-.42-7.276 1.378-1.166 1.138-.556 6.04.62 9.937" fill="#fff" fill-opacity=".3"/></g>
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">PostgreSQL</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/ai-consulting"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/>
+                        <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">AI Consulting</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/services/elasticsearch-to-opensearch-migration"
+                    class="tw-m-0 tw-flex tw-items-center tw-gap-2 tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex-col lg:tw-gap-3 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.06)] lg:tw-bg-[#fafbfd] lg:tw-px-3 lg:tw-py-5 lg:tw-text-[13px]/tight lg:hover:tw-border-[rgba(90,99,176,.2)] lg:hover:tw-bg-[#f0f4ff]"
+                  >
+                    <div class="tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-10 lg:tw-w-auto">
+                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="17 1 21 5 17 9" />
+                        <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                        <polyline points="7 23 3 19 7 15" />
+                        <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                      </svg>
+                    </div>
+                    <span class="lg:tw-text-center lg:tw-font-medium">ES → OpenSearch</span>
+                  </a>
+                </li>
+                </ul>
+              </li>
+              <li class="tw-group/menu lg:tw-relative">
+                <div
+                  class="mobile-submenu-toggle tw-flex tw-cursor-pointer tw-items-center tw-justify-between tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-hidden"
+                >
+                  Solutions
+                  <svg
+                    width="10"
+                    height="6"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="tw-transition-transform tw-duration-200"
+                  >
+                    <path
+                      d="M7 1L4 4L1 1"
+                      stroke="#5a63b0"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <a
+                  href="#"
+                  class="tw-hidden tw-items-center tw-gap-2 tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex lg:tw-py-4 lg:tw-text-[15px]/none"
+                  tabindex="-1"
+                >
+                  Solutions
+                  <svg
+                    width="8"
+                    height="5"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="tw-translate-y-[1px]"
+                  >
+                    <path
+                      d="M7 1L4 4L1 1"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+                <ul
+                  class="tw-hidden tw-ml-4 lg:tw-ml-0 lg:tw-pointer-events-none lg:tw-absolute lg:tw-left-1/2 lg:tw-top-[calc(100%+20px)] lg:-tw-translate-x-[55%] lg:tw-grid lg:tw-w-[min(960px,calc(100vw-3rem))] lg:tw-grid-cols-3 lg:tw-gap-2 lg:tw-rounded-xl lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.05)] lg:tw-bg-white lg:tw-p-3 lg:tw-shadow-lg lg:tw-opacity-0 xl:-tw-translate-x-1/2 before:lg:tw-absolute before:lg:tw-left-[55%] before:lg:tw-top-[-9px] before:lg:tw-block before:lg:tw-h-[15px] before:lg:tw-w-[15px] before:lg:-tw-translate-x-1/2 before:lg:tw-rotate-45 before:lg:tw-border-l before:lg:tw-border-t before:lg:tw-border-solid before:lg:tw-border-[rgba(0,0,0,.05)] before:lg:tw-bg-white before:lg:tw-content-[''] before:xl:tw-left-1/2 after:lg:tw-absolute after:lg:tw-left-0 after:lg:tw-top-[-21px] after:lg:tw-block after:lg:tw-h-[21px] after:lg:tw-w-full after:lg:tw-content-[''] focus-within:lg:tw-pointer-events-auto focus-within:lg:tw-opacity-100 group-hover/menu:lg:tw-pointer-events-auto group-hover/menu:lg:tw-opacity-100"
+                >
+                <li>
+                  <a
+                    href="/solutions/semantic-search"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="11" cy="11" r="8" />
+                          <path d="m21 21-4.3-4.3" />
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Semantic Search</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          Go beyond keyword search, make your search AI and Agentic ready
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/data-platform-modernization"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <ellipse cx="12" cy="5" rx="9" ry="3" />
+                          <path d="M3 5v7c0 1.66 4.03 3 9 3s9-1.34 9-3V5" />
+                          <path d="M3 12v7c0 1.66 4.03 3 9 3s9-1.34 9-3v-7" />
+                          <path d="M20 1l.5 1.5L22 3l-1.5.5L20 5l-.5-1.5L18 3l1.5-.5z" fill="#5a63b0" stroke="none"/>
+                          <path d="M23 5.5l.3.8.7.3-.7.3-.3.8-.3-.8-.7-.3.7-.3z" fill="#5a63b0" stroke="none"/>
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Data Platform Modernization</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          Apache Spark, Flink, Kafka, Databricks, ClickHouse and more
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/data-to-analytics-ai"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="4" y="14" width="4" height="7" rx="1"/>
+                          <rect x="10" y="9" width="4" height="12" rx="1"/>
+                          <rect x="16" y="4" width="4" height="17" rx="1"/>
+                          <path d="M2 21h20"/>
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Data to Analytics &amp; AI</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          Make operational databases accessible to analytics and AI workloads
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/data-platform-migrations"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="17 1 21 5 17 9" />
+                          <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                          <polyline points="7 23 3 19 7 15" />
+                          <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Data Platform Migrations</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          Apache Spark, Flink, Kafka, Databricks, ClickHouse and more
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/build-agentic-workloads"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="4" y="7" width="16" height="13" rx="3"/>
+                          <circle cx="9" cy="13.5" r="1.5"/>
+                          <circle cx="15" cy="13.5" r="1.5"/>
+                          <path d="M10 17.5h4"/>
+                          <path d="M12 2v5"/>
+                          <circle cx="12" cy="2" r="1"/>
+                          <path d="M1 11v6"/>
+                          <path d="M23 11v6"/>
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Build Agentic Workloads</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          From POC to production-ready AI agents on your data
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/ecommerce-search"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="9" cy="21" r="1"/>
+                          <circle cx="20" cy="21" r="1"/>
+                          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">eCommerce Search</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          AI-powered product search that converts and engages
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/real-time-analytics"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Real-Time Analytics</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          Sub-second insights on billions of events with Kafka &amp;amp; ClickHouse
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="/solutions/migrate-from-hadoop"
+                    class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                  >
+                    <div class="tw-flex tw-items-center tw-gap-2 lg:tw-mb-1.5 lg:tw-gap-5">
+                      <div
+                        class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-mt-1 lg:tw-h-10 lg:tw-w-10 lg:tw-rounded-lg lg:tw-bg-[#f2f8ff] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                      >
+                        <img src="/images/hadoop-logo.svg" width="24" height="24" alt="Hadoop" />
+                      </div>
+                      <div class="tw-flex tw-flex-col tw-gap-1">
+                        <div class="tw-whitespace-nowrap lg:tw-font-semibold">Migrate from Hadoop</div>
+                        <div
+                          class="tw-hidden tw-max-w-xs tw-text-xs tw-text-[#1a1a1a]/60 lg:tw-block"
+                        >
+                          Move to Databricks, AWS EMR, or Apache Iceberg cloud-native platforms
+                        </div>
+                      </div>
+                    </div>
+                  </a>
+                </li>
+                </ul>
+              </li>
+              <li class="tw-group/menu lg:tw-relative">
+                <div
+                  class="mobile-submenu-toggle tw-flex tw-cursor-pointer tw-items-center tw-justify-between tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-hidden"
+                >
+                  Enterprise Support
+                  <svg
+                    width="10"
+                    height="6"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="tw-transition-transform tw-duration-200"
+                  >
+                    <path
+                      d="M7 1L4 4L1 1"
+                      stroke="#5a63b0"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <a
+                  href="/enterprise-support"
+                  class="tw-hidden tw-items-center tw-gap-2 tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex lg:tw-py-4 lg:tw-text-[15px]/none"
+                  tabindex="-1"
+                >
+                  Enterprise Support
+                  <svg
+                    width="8"
+                    height="5"
+                    viewBox="0 0 8 5"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    class="tw-translate-y-[1px]"
+                  >
+                    <path
+                      d="M7 1L4 4L1 1"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+                <ul
+                  class="tw-hidden tw-ml-4 lg:tw-ml-0 lg:tw-block lg:tw-pointer-events-none lg:tw-absolute lg:tw-left-1/2 lg:tw-top-[calc(100%+20px)] lg:-tw-translate-x-1/2 lg:tw-rounded lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.05)] lg:tw-bg-white lg:tw-py-3 lg:tw-shadow-lg lg:tw-opacity-0 before:lg:tw-absolute before:lg:tw-left-1/2 before:lg:tw-top-[-9px] before:lg:tw-block before:lg:tw-h-[15px] before:lg:tw-w-[15px] before:lg:-tw-translate-x-1/2 before:lg:tw-rotate-45 before:lg:tw-border-l before:lg:tw-border-t before:lg:tw-border-solid before:lg:tw-border-[rgba(0,0,0,.05)] before:lg:tw-bg-white before:lg:tw-content-[''] after:lg:tw-absolute after:lg:tw-left-0 after:lg:tw-top-[-21px] after:lg:tw-block after:lg:tw-h-[21px] after:lg:tw-w-full after:lg:tw-content-[''] focus-within:lg:tw-pointer-events-auto focus-within:lg:tw-opacity-100 group-hover/menu:lg:tw-pointer-events-auto group-hover/menu:lg:tw-opacity-100"
+                >
+                  <li>
+                    <a
+                      href="/enterprise-support/elasticsearch"
+                      class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                    >
+                      <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+                        <div
+                          class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                        >
+                          <svg width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              fill-rule="evenodd"
+                              clip-rule="evenodd"
+                              d="M2.498 15c0 1.081.151 2.124.41 3.125h15.216a3.125 3.125 0 0 0 0-6.25H2.906c-.258 1-.41 2.043-.41 3.125Z"
+                              fill="#343741"
+                            />
+                            <mask
+                              id="es-a"
+                              style="mask-type: alpha"
+                              maskUnits="userSpaceOnUse"
+                              x="3"
+                              y="2"
+                              width="22"
+                              height="8"
+                            >
+                              <path d="M3.781 2.5h20.966v7.032H3.781V2.5Z" fill="#fff" />
+                            </mask>
+                            <g mask="url(#es-a)">
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M23.532 8.485c.437-.402.843-.834 1.216-1.297-2.292-2.856-5.805-4.688-9.75-4.688-4.939 0-9.19 2.873-11.217 7.032h17.085c.989 0 1.94-.376 2.666-1.047Z"
+                                fill="#FEC514"
+                              />
+                            </g>
+                            <mask
+                              id="es-b"
+                              style="mask-type: alpha"
+                              maskUnits="userSpaceOnUse"
+                              x="3"
+                              y="20"
+                              width="22"
+                              height="8"
+                            >
+                              <path d="M3.781 20.469h20.966V27.5H3.781v-7.031Z" fill="#fff" />
+                            </mask>
+                            <g mask="url(#es-b)">
+                              <path
+                                fill-rule="evenodd"
+                                clip-rule="evenodd"
+                                d="M20.866 20.469H3.78C5.81 24.627 10.06 27.5 14.997 27.5c3.946 0 7.46-1.833 9.75-4.687a11.88 11.88 0 0 0-1.215-1.299 3.93 3.93 0 0 0-2.666-1.045Z"
+                                fill="#00BFB3"
+                              />
+                            </g>
+                          </svg>
+                        </div>
+                        <div class="tw-whitespace-nowrap">Elasticsearch Support</div>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/enterprise-support/opensearch"
+                      class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                    >
+                      <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+                        <div
+                          class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                        >
+                          <svg width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M21.034 17.143c.841-1.37 1.648-3.192 1.493-5.746-.33-5.29-5.124-9.3-9.647-8.865-1.771.172-3.587 1.615-3.426 4.198.073 1.125.62 1.788 1.516 2.295.852.484 1.943.79 3.181 1.14 1.498.424 3.23.893 4.567 1.877 1.597 1.187 2.688 2.55 2.316 5.1Z"
+                              fill="#003B5C"
+                            />
+                            <path
+                              d="M4.01 7.9c-.84 1.37-1.647 3.19-1.493 5.745.328 5.29 5.124 9.298 9.647 8.865 1.772-.172 3.587-1.615 3.426-4.198-.073-1.125-.619-1.788-1.516-2.295-.852-.484-1.943-.79-3.18-1.14-1.499-.423-3.23-.893-4.568-1.877-1.595-1.187-2.688-2.55-2.315-5.1ZM12.523 27.5a.758.758 0 1 1 0-1.515c7.425 0 13.463-6.037 13.463-13.458a.758.758 0 0 1 1.516 0c.005 8.252-6.72 14.973-14.979 14.973Z"
+                              fill="#005EB8"
+                            />
+                          </svg>
+                        </div>
+                        <div class="tw-whitespace-nowrap">OpenSearch Support</div>
+                      </div>
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="/enterprise-support/clickhouse"
+                      class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+                    >
+                      <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+                        <div
+                          class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+                        >
+                          <svg
+                            viewBox="0 0 9 8"
+                            width="2500"
+                            xmlns="http://www.w3.org/2000/svg"
+                            style="width: 26px; transform: translateX(3px)"
+                          >
+                            <path d="m0 7h1v1h-1z" fill="#f00" />
+                            <path
+                              d="m0 0h1v7h-1zm2 0h1v8h-1zm2 0h1v8h-1zm2 0h1v8h-1zm2 3.25h1v1.5h-1z"
+                              fill="#fc0"
+                            />
+                          </svg>
+                        </div>
+                        <div class="tw-whitespace-nowrap">ClickHouse Support</div>
+                      </div>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li>
+                <a
+                  href="/blog"
+                  target="_blank"
+                  rel="noreferrer"
+                  class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-4 lg:tw-text-[15px]/none"
+                >
+                  Blog
+                </a>
+              </li>
+    <li class="tw-group/menu lg:tw-relative">
+      <div
+        class="mobile-submenu-toggle tw-flex tw-cursor-pointer tw-items-center tw-justify-between tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-hidden"
+      >
+        Company
+        <svg
+          width="10"
+          height="6"
+          viewBox="0 0 8 5"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="tw-transition-transform tw-duration-200"
+        >
+          <path
+            d="M7 1L4 4L1 1"
+            stroke="#5a63b0"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+      <a
+        href="#"
+        class="tw-hidden tw-items-center tw-gap-2 tw-text-[#1a1a1a] tw-opacity-90 lg:tw-flex lg:tw-py-4 lg:tw-text-[15px]/none"
+        tabindex="-1"
+      >
+        Company
+        <svg
+          width="8"
+          height="5"
+          viewBox="0 0 8 5"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          class="tw-translate-y-[1px]"
+        >
+          <path
+            d="M7 1L4 4L1 1"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <ul
+        class="tw-hidden tw-ml-4 lg:tw-ml-0 lg:tw-block lg:tw-pointer-events-none lg:tw-absolute lg:tw-left-1/2 lg:tw-top-[calc(100%+20px)] lg:-tw-translate-x-1/2 lg:tw-rounded lg:tw-border lg:tw-border-solid lg:tw-border-[rgba(0,0,0,.05)] lg:tw-bg-white lg:tw-py-3 lg:tw-shadow-lg lg:tw-opacity-0 before:lg:tw-absolute before:lg:tw-left-1/2 before:lg:tw-top-[-9px] before:lg:tw-block before:lg:tw-h-[15px] before:lg:tw-w-[15px] before:lg:-tw-translate-x-1/2 before:lg:tw-rotate-45 before:lg:tw-border-l before:lg:tw-border-t before:lg:tw-border-solid before:lg:tw-border-[rgba(0,0,0,.05)] before:lg:tw-bg-white before:lg:tw-content-[''] after:lg:tw-absolute after:lg:tw-left-0 after:lg:tw-top-[-21px] after:lg:tw-block after:lg:tw-h-[21px] after:lg:tw-w-full after:lg:tw-content-[''] focus-within:lg:tw-pointer-events-auto focus-within:lg:tw-opacity-100 group-hover/menu:lg:tw-pointer-events-auto group-hover/menu:lg:tw-opacity-100"
+      >
+        <li>
+          <a
+            href="/about-us"
+            class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+          >
+            <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+              <div
+                class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+              >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                          </svg>
+              </div>
+              <div class="tw-whitespace-nowrap">About Us</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/customers"
+            class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+          >
+            <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+              <div
+                class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+              >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                            <line x1="9" y1="14" x2="15" y2="14"/>
+                          </svg>
+              </div>
+              <div class="tw-whitespace-nowrap">Case Studies</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/partners"
+            class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+          >
+            <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+              <div
+                class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+              >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="M9 12l2 2 4-4"/>
+                          </svg>
+              </div>
+              <div class="tw-whitespace-nowrap">Partners</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/careers"
+            class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+          >
+            <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+              <div
+                class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+              >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                          </svg>
+              </div>
+              <div class="tw-whitespace-nowrap">Careers</div>
+            </div>
+          </a>
+        </li>
+        <li>
+          <a
+            href="/contact"
+            class="tw-m-0 tw-block tw-py-1 tw-text-lg tw-font-normal tw-text-[#1a1a1a] tw-opacity-90 lg:tw-py-2.5 lg:tw-pl-5 lg:tw-pr-8 lg:tw-text-[15px]/none"
+          >
+            <div class="tw-flex tw-items-center tw-gap-2 lg:tw-gap-5">
+              <div
+                class="tw-relative tw-flex tw-h-7 tw-w-7 tw-flex-none tw-items-center tw-justify-center lg:tw-h-[34px] lg:tw-w-[34px] [&:has(span:empty)]:lg:-tw-mr-2 [&:has(span:empty)]:lg:tw-h-5 [&:has(span:empty)]:lg:tw-w-0"
+              >
+                          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a63b0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                          </svg>
+              </div>
+              <div class="tw-whitespace-nowrap">Contact Us</div>
+            </div>
+          </a>
+        </li>
+      </ul>
+    </li>
+              <li class="tw-pt-4 md:tw-hidden md:tw-pt-0 lg:tw-block">
+                <a
+                  class="btn-outline-icon-primary tw-relative tw-h-[46px] tw-w-[46px] tw-justify-center tw-p-0"
+                  href="/contact"
+                  data-gtm="WebContactButton"
+                  title="Let's Talk"
+                >
+                  <svg
+                    width="20"
+                    height="19"
+                    viewBox="0 0 20 19"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M1 18.5L2.25484 13.7126C1.49269 12.4155 1 10.9381 1 9.28049C1 4.45122 5.05 0.5 10 0.5C14.95 0.5 19 4.45122 19 9.28049C19 14.1098 14.95 18.061 10 18.061C8.53916 18.061 7.13711 17.7168 5.95 17.1301L1 18.5Z"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <main class="content">
+    <div class="container">
+      <div class="post-header">
+        <div class="post-header__time">
+          <time datetime="2026-05-10T08:00:00.000Z">
+            May 10th, 2026
+          </time>
+            <span>10 min read</span>
+        </div>
+        <div class="post-header__social">
+          <a href="https://facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbigdataboutique.com%2Fblog%2Ffine-tuning-llms-when-rag-isnt-enough" target="_blank" rel="noopener" aria-label="Share on Facebook">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+              <path
+                fill="#3b5998"
+                d="M16,0A16,16,0,1,0,32,16,16,16,0,0,0,16,0Zm4.736,9.413H18.5c-.789,0-.954.323-.954,1.141v1.973h3.19l-.307,3.464H17.546V26.338H13.413v-10.3H11.264V12.526h2.149V9.763c0-2.592,1.387-3.946,4.462-3.946h2.861v3.6Z"
+              />
+            </svg>
+          </a>
+          <a href="https://twitter.com/intent/tweet/?text=Fine-Tuning%20LLMs%20in%202026%3A%20When%20RAG%20Isn&#x27;t%20Enough%20(and%20When%20It%20Still%20Is)&amp;url=https%3A%2F%2Fbigdataboutique.com%2Fblog%2Ffine-tuning-llms-when-rag-isnt-enough" target="_blank" rel="noopener" aria-label="Share on X">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+              <path
+                fill="#00acee"
+                d="M16,0A16,16,0,1,0,32,16,16,16,0,0,0,16,0Zm8.046,13.243A10.555,10.555,0,0,1,7.81,22.614,7.464,7.464,0,0,0,13.3,21.078,3.713,3.713,0,0,1,9.838,18.5a3.7,3.7,0,0,0,1.675-.064,3.713,3.713,0,0,1-2.976-3.685,3.7,3.7,0,0,0,1.68.464A3.715,3.715,0,0,1,9.07,10.261a10.528,10.528,0,0,0,7.648,3.878,3.713,3.713,0,0,1,6.323-3.386,7.426,7.426,0,0,0,2.357-.9,3.712,3.712,0,0,1-1.632,2.053,7.364,7.364,0,0,0,2.133-.584A7.53,7.53,0,0,1,24.046,13.243Z"
+              />
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fbigdataboutique.com%2Fblog%2Ffine-tuning-llms-when-rag-isnt-enough&amp;title=Fine-Tuning%20LLMs%20in%202026%3A%20When%20RAG%20Isn&#x27;t%20Enough%20(and%20When%20It%20Still%20Is)&amp;summary=Fine-Tuning%20LLMs%20in%202026%3A%20When%20RAG%20Isn&#x27;t%20Enough%20(and%20When%20It%20Still%20Is)&amp;source=https%3A%2F%2Fbigdataboutique.com%2Fblog" target="_blank" rel="noopener" aria-label="Share on LinkedIn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+              <path
+                fill="#0077b5"
+                d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm-2 16h-2v-6h2v6zm-1-6.891c-.607 0-1.1-.496-1.1-1.109 0-.612.492-1.109 1.1-1.109s1.1.497 1.1 1.109c0 .613-.493 1.109-1.1 1.109zm8 6.891h-1.998v-2.861c0-1.881-2.002-1.722-2.002 0v2.861h-2v-6h2v1.093c.872-1.616 4-1.736 4 1.548v3.359z"
+              />
+            </svg>
+          </a>
+          <a href="javascript:void(0)" onclick="copyText('https://bigdataboutique.com/blog/fine-tuning-llms-when-rag-isnt-enough')" aria-label="Copy URL">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 512 512" >
+              <title>copy url</title>
+              <path fill="currentColor" d="M314.222 197.78c51.091 51.091 54.377 132.287 9.75 187.16-6.242 7.73-2.784 3.865-84.94 86.02-54.696 54.696-143.266 54.745-197.99 0-54.711-54.69-54.734-143.255 0-197.99 32.773-32.773 51.835-51.899 63.409-63.457 7.463-7.452 20.331-2.354 20.486 8.192a173.31 173.31 0 0 0 4.746 37.828c.966 4.029-.272 8.269-3.202 11.198L80.632 312.57c-32.755 32.775-32.887 85.892 0 118.8 32.775 32.755 85.892 32.887 118.8 0l75.19-75.2c32.718-32.725 32.777-86.013 0-118.79a83.722 83.722 0 0 0-22.814-16.229c-4.623-2.233-7.182-7.25-6.561-12.346 1.356-11.122 6.296-21.885 14.815-30.405l4.375-4.375c3.625-3.626 9.177-4.594 13.76-2.294 12.999 6.524 25.187 15.211 36.025 26.049zM470.958 41.04c-54.724-54.745-143.294-54.696-197.99 0-82.156 82.156-78.698 78.29-84.94 86.02-44.627 54.873-41.341 136.069 9.75 187.16 10.838 10.838 23.026 19.525 36.025 26.049 4.582 2.3 10.134 1.331 13.76-2.294l4.375-4.375c8.52-8.519 13.459-19.283 14.815-30.405.621-5.096-1.938-10.113-6.561-12.346a83.706 83.706 0 0 1-22.814-16.229c-32.777-32.777-32.718-86.065 0-118.79l75.19-75.2c32.908-32.887 86.025-32.755 118.8 0 32.887 32.908 32.755 86.025 0 118.8l-45.848 45.84c-2.93 2.929-4.168 7.169-3.202 11.198a173.31 173.31 0 0 1 4.746 37.828c.155 10.546 13.023 15.644 20.486 8.192 11.574-11.558 30.636-30.684 63.409-63.457 54.733-54.735 54.71-143.3-.001-197.991z"/>
+            </svg>
+          </a>
+        </div>
+        <h1 class="post-header__title">
+          Fine-Tuning LLMs in 2026: When RAG Isn&#x27;t Enough (and When It Still Is)
+        </h1>
+        <div class="post-header__badges post-badges">
+            <a class="tag tag-solid" href="/blog/tagged/llm">
+              LLM
+            </a>
+            <a class="tag tag-solid" href="/blog/tagged/fine-tuning">
+              Fine-Tuning
+            </a>
+            <a class="tag tag-solid" href="/blog/tagged/lora">
+              LoRA
+            </a>
+            <a class="tag tag-solid" href="/blog/tagged/qlora">
+              QLoRA
+            </a>
+            <a class="tag tag-solid" href="/blog/tagged/gen ai">
+              Gen AI
+            </a>
+            <a class="tag tag-solid" href="/blog/tagged/rag">
+              RAG
+            </a>
+        </div>
+        <div class="post-header__author">
+          
+        </div>
+      </div>    <div class="post-row">
+        <article class="post-row__content">
+          <div class="post-row__inner">
+            <div class="post-content">
+              <p class="mb-3 excerpt">Most teams should not fine-tune. This guide explains when fine-tuning actually beats prompting and RAG, why LoRA and QLoRA are the only realistic paths in 2026, and how to decide between SFT, DPO, ORPO, and OpenAI&#x27;s RFT.</p>
+              <div class="post-hero-img">
+                <img
+                  src="/assets-blog/fine-tuning-llms-2026.webp"
+                  
+                  alt="Fine-Tuning LLMs in 2026: When RAG Isn&#x27;t Enough (and When It Still Is)"
+                  width="1280"
+                  height="720"
+                  fetchpriority="high"
+                />
+              </div>
+              <p>Most teams asking us about fine-tuning should not fine-tune. They should fix their prompts, build a real <a href="/blog/rag-architecture-explained-how-retrieval-augmented-generation-works">RAG pipeline</a>, and write evals - in that order. The question &quot;should we fine-tune?&quot; almost always arrives before the prerequisite work is done, and the honest answer is usually &quot;not yet.&quot;</p>
+  <p>Fine-tuning is for <em>form</em>, not <em>facts</em>. You use it to shape behavior, style, structured output, and refusal patterns - not to inject knowledge that changes weekly. The right sequence in 2026 is Prompt -&gt; RAG -&gt; Fine-tune -&gt; Distill, and the highest-ROI fine-tuning is a thin LoRA or QLoRA adapter on top of a strong base model, paired with retrieval rather than replacing it. This post lays out when that calculation flips, what techniques are actually worth using, and the operational tax nobody quotes you upfront.</p>
+  <h2 id="the-2026-state-of-quot-do-i-even-need-to-fine-tune-quot">The 2026 State of &quot;Do I Even Need to Fine-Tune?&quot;<a href="#the-2026-state-of-quot-do-i-even-need-to-fine-tune-quot"><i></i></a></h2>
+  <p>Base models in 2026 closed most of the gaps that motivated fine-tuning two years ago. Long-context windows, native tool use, structured-output decoding, and instruction-following improvements across the current model frontier mean prompting plus retrieval covers a much wider surface than it did. Before reaching for a training run, the question to ask is whether the failure mode is even a fine-tuning problem.</p>
+  <p>There are four places where fine-tuning genuinely moves the needle today: structured output reliability when prompt-only solutions still hallucinate fields, domain vocabulary or jargon that base models hedge on, refusal and tone control where prompt instructions get overridden, and cost compression through small-model distillation from a working large-model pipeline. Notice what&#39;s missing from that list: knowledge injection.</p>
+  <p><a href="https://arxiv.org/abs/2312.05934">Ovadia et al. (arXiv 2312.05934)</a> showed that RAG consistently outperforms fine-tuning for factual recall. Baking facts into weights produces stale, unverifiable answers and erodes the model&#39;s general capability through <a href="https://arxiv.org/abs/2308.08747">catastrophic forgetting</a>. If your problem is &quot;the model doesn&#39;t know our docs,&quot; fine-tuning is the wrong tool.</p>
+  <p>A narrower new entry deserves a callout: <a href="https://platform.openai.com/docs/guides/reinforcement-fine-tuning">OpenAI&#39;s Reinforcement Fine-Tuning</a> (RFT) is now generally available on o-series reasoning models, currently scoped to <code>o4-mini</code>. RFT trains a model against a custom grader rather than labeled outputs, which fits verifiable-reward tasks - code, math, structured extraction - well, but most product teams don&#39;t have a grader yet, and that prerequisite is where projects stall.</p>
+  <p>The single biggest mistake to avoid: fine-tuning before you have a written eval. If you can&#39;t tell whether a checkpoint is better than the previous one, you don&#39;t have a fine-tuning problem - you have an evaluation problem. Fix that first.</p>
+  <h2 id="fine-tuning-is-for-form-not-facts-a-decision-framework">Fine-Tuning Is for Form, Not Facts: A Decision Framework<a href="#fine-tuning-is-for-form-not-facts-a-decision-framework"><i></i></a></h2>
+  <p>The cleanest way to decide is to put your problem in a 2x2 grid: is the failure <em>knowledge-bound</em> or <em>behavior-bound</em>, and is the underlying signal <em>stable</em> or <em>volatile</em>?</p>
+  <table>
+  <thead>
+  <tr>
+  <th>Failure type</th>
+  <th>Stable signal</th>
+  <th>Volatile signal</th>
+  </tr>
+  </thead>
+  <tbody><tr>
+  <td><strong>Knowledge-bound</strong></td>
+  <td>Continued pretraining (rare)</td>
+  <td>RAG</td>
+  </tr>
+  <tr>
+  <td><strong>Behavior-bound</strong></td>
+  <td>Fine-tune (LoRA/QLoRA)</td>
+  <td>Prompt engineering + few-shot</td>
+  </tr>
+  </tbody></table>
+  <p>Knowledge-bound and volatile is the common case for enterprise apps - your docs, tickets, products, prices change. RAG is correct here, period. Knowledge-bound and stable is rare: think specialized scientific corpora with vocabulary the base model has never seen. That&#39;s the only legitimate case for continued pretraining, and it&#39;s almost never the answer for product teams.</p>
+  <p>Behavior-bound and stable is where fine-tuning earns its keep: you want every response in a specific JSON schema, every refusal phrased the same way, every citation formatted identically. These are properties of <em>form</em> that don&#39;t churn week to week. Behavior-bound and volatile - &quot;we keep changing how we want the model to respond&quot; - means you don&#39;t have a stable target yet, so prompt engineering is more honest than locking the current preference into weights.</p>
+  <p>Once you&#39;ve decided fine-tuning is the right move, the next question is <em>which</em> fine-tuning. The decision tree is short.</p>
+  <h2 id="peft-the-only-fine-tuning-most-teams-should-do">PEFT: The Only Fine-Tuning Most Teams Should Do<a href="#peft-the-only-fine-tuning-most-teams-should-do"><i></i></a></h2>
+  <p>Full fine-tuning - updating all of a base model&#39;s parameters - is almost never the right answer in 2026. It&#39;s expensive, risks catastrophic forgetting, and locks you to a single base-model checkpoint. Parameter-Efficient Fine-Tuning (PEFT) trains a small set of additional parameters while freezing the base, and for most product use cases it matches full FT quality at a fraction of the cost.</p>
+  <p><a href="https://arxiv.org/abs/2106.09685">LoRA</a> (Hu et al., 2021) is the workhorse. It inserts low-rank adapter matrices into attention and MLP layers, training roughly 0.1-1% of the original parameter count. Typical ranks are 8 to 64; comparable quality to full fine-tuning at a small fraction of the GPU hours. <a href="https://arxiv.org/abs/2305.14314">QLoRA</a> (Dettmers et al., 2023) goes further - it quantizes the base model to 4-bit while keeping adapters in higher precision, which is what made 70B-class fine-tuning viable on a single GPU. <a href="https://arxiv.org/abs/2402.09353">DoRA</a> (Liu et al., 2024) decomposes weight updates into magnitude and direction components and shows marginal gains over LoRA on some benchmarks.</p>
+  <p>The 2026 tooling is consolidated and stable:</p>
+  <ul>
+  <li><a href="https://huggingface.co/docs/peft">HuggingFace PEFT</a> and <a href="https://huggingface.co/docs/trl">TRL</a> cover SFT, DPO, ORPO, and KTO loops; this is the de facto stack.</li>
+  <li><a href="https://github.com/unslothai/unsloth">Unsloth</a> delivers roughly <a href="https://unsloth.ai/docs/basics/unsloth-benchmarks">2-5x faster training and ~70% lower VRAM</a> for single-GPU QLoRA.</li>
+  <li><a href="https://github.com/axolotl-ai-cloud/axolotl">Axolotl</a> provides config-driven multi-GPU pipelines.</li>
+  <li><a href="https://github.com/pytorch/torchtune">Torchtune</a> is the PyTorch-native option.</li>
+  </ul>
+  <p>A non-obvious cost lever: multi-adapter serving. One base model in memory, many tenant or task adapters loaded and routed at request time. <a href="https://docs.vllm.ai/en/latest/features/lora/">vLLM&#39;s LoRA support</a>, <a href="https://github.com/predibase/lorax">LoRAX</a>, and SGLang all support this pattern, which is the only economically viable architecture for multi-tenant SaaS that wants per-customer specialization.</p>
+  <h3 id="beyond-sft-preference-optimization-in-plain-english">Beyond SFT: Preference Optimization in Plain English<a href="#beyond-sft-preference-optimization-in-plain-english"><i></i></a></h3>
+  <p>For tone, refusal behavior, and &quot;which answer is better&quot; judgments, supervised fine-tuning isn&#39;t the right loss function. You don&#39;t have one perfect output - you have a preference between options. This is where preference optimization sits.</p>
+  <p>Classic RLHF is overkill for most product teams: a separate reward model, PPO instability, expensive annotation. The field has moved to implicit-reward methods, and <a href="https://arxiv.org/abs/2305.18290">DPO</a> (Rafailov et al., 2023) is the workhorse. It optimizes directly from preference pairs without a separate reward model and is cheap and stable. <a href="https://arxiv.org/abs/2403.07691">ORPO</a> (Hong et al., 2024) folds SFT and preference optimization into one step, which is useful when your dataset is small. <a href="https://arxiv.org/abs/2402.01306">KTO</a> (Ethayarajh et al., 2024) works with binary thumbs-up/thumbs-down signals - much easier to collect in-product than ranked pairs.</p>
+  <p>Pick by the data you have. Pairwise rankings -&gt; DPO. Small dataset, no separate SFT pass -&gt; ORPO. Only thumbs-up/down -&gt; KTO. Verifiable reward (math, code, structured tasks) on o-series models -&gt; RFT. Don&#39;t reach for full RLHF unless you have a research team and a reason.</p>
+  <h2 id="data-preparation-and-the-operational-tax-nobody-talks-about">Data Preparation and the Operational Tax Nobody Talks About<a href="#data-preparation-and-the-operational-tax-nobody-talks-about"><i></i></a></h2>
+  <p>Most fine-tuning projects fail in data, not training. The single most predictive variable is whether the schema and distribution of your training data match production exactly. Mismatches between training format and inference format are the silent killer.</p>
+  <p><a href="https://arxiv.org/abs/2305.11206">LIMA</a> (Zhou et al., 2023) is the canonical reference for the principle: 500-2,000 curated examples typically beat 50,000 scraped ones. Quality, schema fidelity, and aggressive deduplication matter more than volume. Synthetic data from a stronger teacher model is powerful but risky - <a href="https://www.nature.com/articles/s41586-024-07566-y">Shumailov et al. (Nature 2024)</a> documented model collapse from recursive synthetic training. Use synthetic data as augmentation, not as the sole source.</p>
+  <p>The eval harness must exist before training starts. Define pass/fail criteria upfront, build a held-out test set with no leakage from training data, and include regression slices on general capability so you catch catastrophic forgetting before shipping. LLM-as-judge with rubric anchoring works for scale; human spot-checks on 5-10% of samples calibrate it.</p>
+  <p>Then comes the part nobody quotes you on: the operational tax. Adapter versioning, rollback plans, retraining cadence, and base-model drift management are recurring costs, not one-time work. When a hosted provider updates their base model, your adapter may degrade silently. Plan quarterly revalidation. Treat training configs, seeds, and dataset snapshots as code. Budget 3-5x the training cost for ongoing lifecycle ownership over the next 12 months.</p>
+  <p>Serving choices follow naturally. Hosted: <a href="https://platform.openai.com/docs/guides/fine-tuning">OpenAI</a>, <a href="https://aws.amazon.com/blogs/machine-learning/fine-tune-anthropics-claude-3-haiku-in-amazon-bedrock-to-boost-model-accuracy-and-quality/">Anthropic via Bedrock</a>, <a href="https://docs.together.ai/docs/fine-tuning-overview">Together AI</a>, <a href="https://docs.databricks.com/aws/en/machine-learning/foundation-model-fine-tuning/">Databricks Mosaic AI</a>, <a href="https://docs.fireworks.ai/fine-tuning/fine-tuning-models">Fireworks</a>. Self-hosted: vLLM, TGI, or SGLang with LoRAX for multi-adapter routing. The real cost decision isn&#39;t training compute - it&#39;s eval, data curation, and lifecycle ownership.</p>
+  <h2 id="the-pattern-that-actually-wins-fine-tune-the-interface-retrieve-the-content">The Pattern That Actually Wins: Fine-Tune the Interface, Retrieve the Content<a href="#the-pattern-that-actually-wins-fine-tune-the-interface-retrieve-the-content"><i></i></a></h2>
+  <p>The 2026 production default isn&#39;t fine-tune <em>or</em> RAG. It&#39;s fine-tune <em>and</em> RAG, with each doing what it&#39;s best at. Tune the interface; retrieve the content.</p>
+  <p>What to fine-tune: the query rewriter that converts user questions into retrieval queries; the grounded-answer format with structured citations; the refusal behavior when context is insufficient; the reranker on accumulated production feedback. These are stable, behavior-bound, and small enough to specify with a few hundred good examples.</p>
+  <p>What to retrieve: everything that changes, everything customer-specific, everything that needs to be cited. Knowledge stays in the retrieval layer, where you can update it without retraining.</p>
+  <p>A concrete sketch: a domain support assistant where a LoRA adapter handles tone and structured citations and a <a href="/blog/rag-architecture-explained-how-retrieval-augmented-generation-works">RAG pipeline</a> handles the knowledge base. The format compliance lift is measurable. The knowledge stays current. Adapter updates happen quarterly; the index updates continuously.</p>
+  <p>When does this break down? Highly specialized domains - parts of legal, biomedical, code - where the base model&#39;s vocabulary is genuinely inadequate. There, continued pretraining followed by adapter tuning is sometimes justified. Even then, the pattern is: pretrain or fine-tune the <em>language</em>, retrieve the <em>facts</em>. Don&#39;t bake in what changes.</p>
+  <h2 id="should-you-fine-tune-a-checklist">Should You Fine-Tune? A Checklist<a href="#should-you-fine-tune-a-checklist"><i></i></a></h2>
+  <p>Run this list before approving a fine-tuning project. All five must be &quot;yes.&quot;</p>
+  <ol>
+  <li><strong>Eval exists and the prompt + RAG baseline fails it.</strong> No eval means no way to know whether training worked.</li>
+  <li><strong>The failure is about behavior, not missing knowledge.</strong> Schema compliance, tone, refusal patterns, structured output - yes. &quot;The model doesn&#39;t know our docs&quot; - no.</li>
+  <li><strong>You have at least a few hundred high-quality examples</strong> that match production format exactly, or a credible plan to curate them.</li>
+  <li><strong>You have an owner for the adapter lifecycle for 12+ months.</strong> Quarterly revalidation, base-model drift checks, rollback plans.</li>
+  <li><strong>You&#39;ve estimated the ongoing ops cost</strong> and the performance gain justifies it.</li>
+  </ol>
+  <p>If any answer is &quot;no,&quot; don&#39;t fine-tune yet. Go back to prompt engineering, improve your retrieval pipeline, or invest in better evals - in that order.</p>
+  <h3 id="key-takeaways">Key Takeaways<a href="#key-takeaways"><i></i></a></h3>
+  <ul>
+  <li>Fine-tuning is for form, not facts. Use RAG for knowledge that changes; use fine-tuning for stable behavior, schema, and tone.</li>
+  <li>LoRA and QLoRA are the only fine-tuning approaches most teams should consider in 2026. Full fine-tuning is rarely the right call.</li>
+  <li>Pick the technique by the data you have: SFT for labeled outputs, DPO/ORPO/KTO for preferences, RFT for verifiable-reward tasks on o-series models.</li>
+  <li>The eval harness must exist before training starts. Without it, you cannot tell if a checkpoint is better than the last.</li>
+  <li>The real cost is not training compute - it&#39;s data curation, evaluation, and the 12-month lifecycle ownership.</li>
+  <li>The winning pattern is fine-tune + RAG combined: tune the interface, retrieve the content.</li>
+  </ul>
+  <p>If you&#39;re weighing whether fine-tuning is the right next investment for your team, <a href="/solutions/aws-genai-rag-fast-track-production">our AI consulting team</a> can help you map the failure modes against the right technique - and avoid the projects that should never have started.</p>
+  
+            </div>
+            <div id="postCTA">
+              <div
+                class="post-cta"
+                data-keywords="llm,fine-tuning,lora,qlora,gen ai,rag"
+              >
+                <div class="post-cta__text"></div>
+                <div class="post-cta__actions">
+                  <a
+                    class="button-cta secondary"
+                    href="https://bigdataboutique.com/solutions/aws-genai-rag-fast-track-production"
+                    style="min-width: 218px"
+                    data-gtm="BlogCtaLearnMore"
+                  >
+                    Learn More
+                  </a>
+                  <button
+                    class="button-outline secondary"
+                    type="button"
+                    data-bs-toggle="modal"
+                    data-bs-target="#calendlyModal"
+                    style="min-width: 218px"
+                    data-gtm="BlogCalendlyButton"
+                  >
+                    Schedule a Meeting
+                  </button>
+                </div>
+              </div>          </div>
+          </div>
+        </article>
+        <div class="post-row__sidebar">
+          <div class="post-row__subscribe">
+            <button type="button" class="button-cta secondary" data-bs-toggle="modal" data-bs-target="#subscribeModal">Subscribe to Newsletter</button>
+            <a
+              class="btn rss-button"
+              href="/blog/rss.xml"
+              target="_blank"
+            >
+              <img src="/images/blog/rss.svg" alt="rss" width="16" height="16" />
+            </a>
+          </div>
+            <a class="vertical-banner tw-flex lg:tw-hidden tw-justify-center" href="/?utm_source=blog&utm_medium=banner300x300&utm_campaign=es&utm_content=WCE" target="_blank" rel="noopener nofollow noreferrer">
+              <img src="/banners-blog/bigdata-success-square.png" alt="LLM,Fine-Tuning,LoRA,QLoRA,Gen AI,RAG" width="300" height="300" loading="lazy" />
+            </a>
+            <a id="vertical-banner-desktop" class="vertical-banner tw-hidden lg:tw-flex tw-justify-center" href="/solutions/aws-genai-rag-fast-track-production?utm_source=blog&utm_medium=banner300x600&utm_campaign=es&utm_content=ete" target="_blank" rel="noopener nofollow noreferrer">
+              <img src="/banners-blog/ad_genai_ai_and_agentic_workflows_08.webp" alt="LLM,Fine-Tuning,LoRA,QLoRA,Gen AI,RAG" width="300" height="600" loading="lazy" />
+            </a>
+        </div>
+      </div>
+    </div>
+    <div class="container">
+      <nav class="post-row__related" aria-label="More Like This">
+        <h4>More Like This</h4>
+        <ul>
+          <li>
+            <a href="/blog/opensearch-vs-elasticsearch-compared">
+              <div>
+                <time datetime="2026-04-13T09:00:00.000Z">
+                  April 13th, 2026
+                </time>
+                <span>OpenSearch vs Elasticsearch Compared (2026): Performance, Cost, AI</span>
+              </div>
+              <img src="/blog-images/5b5c81.webp" alt="OpenSearch vs Elasticsearch Compared (2026): Performance, Cost, AI" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a href="/blog/multimodal-rag-retrieval-over-images-pdfs-and-text">
+              <div>
+                <time datetime="2026-05-12T08:00:00.000Z">
+                  May 12th, 2026
+                </time>
+                <span>Multimodal RAG in 2026: Retrieval Over Images, PDFs, and Text</span>
+              </div>
+              <img src="/assets-blog/multi-modal-rag.webp" alt="Multimodal RAG in 2026: Retrieval Over Images, PDFs, and Text" loading="lazy" />
+            </a>
+          </li>
+          <li>
+            <a href="/blog/how-to-run-llms-locally-a-practical-guide-for-developers">
+              <div>
+                <time datetime="2026-03-09T14:00:00.000Z">
+                  March 9th, 2026
+                </time>
+                <span>Run LLMs Locally: Hardware Tiers, Tools Compared &amp; Setup Guide</span>
+              </div>
+              <img src="/blog-images/running-llms-locally.webp" alt="Run LLMs Locally: Hardware Tiers, Tools Compared &amp; Setup Guide" loading="lazy" />
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="divider"></div>
+    <div class="container">
+      <form
+        id="bdb-blog-contact-form"
+        name="bdb-blog-contact-form"
+        action="/api/blog/contact"
+        method="POST"
+        class="contact-form post-cta"
+        data-gtm="BlogContactForm"
+        data-keywords="llm,fine-tuning,lora,qlora,gen ai,rag"
+      >
+        <h3 class="contact-form__title">Contact Us</h3>
+        <p class="contact-form__description post-cta__text"></p>
+        <div class="tw-grid tw-grid-cols-1 tw-gap-x-3 tw-gap-y-4 md:tw-grid-cols-2 tw-max-w-[768px] tw-mx-auto tw-mb-5">
+          <div class="tw-relative">
+            <input
+              type="text"
+              name="name"
+              placeholder=" "
+              required
+              class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+            />
+            <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Your Full Name</label>
+          </div>
+          <div class="tw-relative">
+            <input
+              type="email"
+              name="email"
+              placeholder=" "
+              required
+              class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+            />
+            <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Email</label>
+          </div>
+          <div class="tw-relative">
+            <input
+              type="tel"
+              name="phone"
+              placeholder=" "
+              class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+            />
+            <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Phone (optional)</label>
+          </div>
+          <div class="tw-relative">
+            <input
+              type="text"
+              name="company"
+              placeholder=" "
+              class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+            />
+            <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Company (optional)</label>
+          </div>
+        </div>
+        <input type="hidden" name="_csrf" value="bc0983fa1368c584baf423db6780e663f7282cc9d2481208d28ab2d69611cb79" />
+        <input
+          name="b_13b9659b659dcce482526ea2d_11a1b7987b"
+          type="text"
+          tabindex="-1"
+          value=""
+          hidden
+        />
+        <input name="privacy" type="checkbox" tabindex="-1" checked="checked" hidden />
+        <div class="tw-flex tw-justify-center mb-3">
+          <div class="g-recaptcha" data-sitekey="6LftQ6QUAAAAAHa14t4Qm18l7qTPefPqiQODchXp"></div>
+        </div>
+        <div class="contact-form__privacy">
+          By clicking the button below you're agreeing to our
+          <a href="/privacy" target="_blank">Privacy Policy</a>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-12">
+            <button class="button-cta secondary" style="min-width: 200px" type="submit" data-gtm="BlogContactForm">
+              Send
+            </button>
+          </div>
+        </div>
+      </form>
+    </div></main>
+  
+  <dialog class="modal" id="subscribeModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-body">
+          <div class="content">
+            <button
+              type="button"
+              class="close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg></span>
+            </button>
+            <div class="loader-container">
+              <span class="loader"></span>
+            </div>
+            <div
+              class="subscribe-form"
+              style="min-width: 320px; min-height: 630px"
+            >
+              <h4 class="tw-mb-2 tw-text-2xl tw-font-semibold">
+                Subscribe to Monthly Newsletter
+              </h4>
+              <p class="tw-mb-5" style="color: #33475b">
+                Keep up-to-date with important changes in big data technologies;
+                discover new features and tools for your business.
+              </p>
+              <div id="hubspot-subscribe-form"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog><dialog class="modal" id="calendlyModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-body">
+          <div class="content">
+            <button
+              type="button"
+              class="close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            >
+              <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg></span>
+            </button>
+            <div class="loader-container">
+              <span class="loader"></span>
+            </div>
+            <div
+              class="calendly-inline-widget"
+              data-url="https://calendly.com/synhershko/elasticsearch-support?hide_event_type_details=1&hide_gdpr_banner=1&primary_color=5a63b0"
+              style="min-width: 320px; height: 630px"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog><dialog class="modal contact-modal" id="contactModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-body">
+          <div class="container">
+            <form
+              id="bdb-blog-contact-form"
+              name="bdb-blog-contact-form"
+              action="/api/blog/contact"
+              method="POST"
+              class="contact-form post-cta"
+              data-gtm="BlogContactForm"
+              data-keywords="llm,fine-tuning,lora,qlora,gen ai,rag"
+            >
+              <h3 class="contact-form__title">Contact Us</h3>
+              <p class="contact-form__description post-cta__text"></p>
+              <div class="tw-grid tw-grid-cols-1 tw-gap-x-3 tw-gap-y-4 md:tw-grid-cols-2 tw-max-w-[768px] tw-mx-auto tw-mb-5">
+                <div class="tw-relative">
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder=" "
+                    required
+                    class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+                  />
+                  <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Your Full Name</label>
+                </div>
+                <div class="tw-relative">
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder=" "
+                    required
+                    class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+                  />
+                  <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Email</label>
+                </div>
+                <div class="tw-relative">
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder=" "
+                    class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+                  />
+                  <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Phone (optional)</label>
+                </div>
+                <div class="tw-relative">
+                  <input
+                    type="text"
+                    name="company"
+                    placeholder=" "
+                    class="tw-peer tw-h-[55px] tw-w-full tw-border tw-border-solid tw-border-[#DDDCF5] tw-rounded-[5px] tw-px-5 tw-pb-[11px] tw-pt-[18px] tw-text-lg tw-text-[#292929] focus:tw-border-primary focus:tw-outline-none"
+                  />
+                  <label class="tw-pointer-events-none tw-absolute tw-left-[21px] tw-top-[14px] tw-origin-left -tw-translate-y-3.5 tw-scale-[0.66] tw-text-lg tw-font-normal tw-text-[#C7C8CC] tw-transition-transform peer-placeholder-shown:tw-translate-y-0 peer-placeholder-shown:tw-scale-100 peer-focus:-tw-translate-y-3.5 peer-focus:tw-scale-[0.66]">Company (optional)</label>
+                </div>
+              </div>
+              <input type="hidden" name="_csrf" value="bc0983fa1368c584baf423db6780e663f7282cc9d2481208d28ab2d69611cb79" />
+              <input
+                name="b_13b9659b659dcce482526ea2d_11a1b7987b"
+                type="text"
+                tabindex="-1"
+                value=""
+                hidden
+              />
+              <input name="privacy" type="checkbox" tabindex="-1" checked="checked" hidden />
+              <div class="tw-flex tw-justify-center mb-3">
+                <div class="g-recaptcha" data-sitekey="6LftQ6QUAAAAAHa14t4Qm18l7qTPefPqiQODchXp"></div>
+              </div>
+              <div class="contact-form__privacy">
+                By clicking the button below you're agreeing to our
+                <a href="/privacy" target="_blank">Privacy Policy</a>
+              </div>
+              <div class="form-row">
+                <div class="form-group col-md-12">
+                  <button class="button-cta secondary" style="min-width: 200px" type="submit" data-gtm="BlogContactForm">
+                    Send
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>        <button
+            type="button"
+            class="close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          >
+            <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+    <footer>
+      <div class="container">
+        <nav class="row sitemap">
+          <div class="col-lg-12">
+            <div
+              class="tw-mb-10 tw-flex tw-w-full tw-flex-col tw-items-center tw-justify-between tw-gap-8 md:tw-flex-row md:tw-items-end lg:tw-mb-12"
+            >
+              <a href="/">
+                <img
+                  src="/images/logo-greyscale.svg"
+                  alt="bigdata boutique"
+                  width="170"
+                  height="37"
+                />
+              </a>
+              <div class="md:tw-flex md:tw-flex-col md:tw-items-end">
+                <p
+                  class="tw-text-balance tw-mb-6 tw-text-center tw-text-xl/tight md:tw-text-right"
+                  style="color: rgba(255, 255, 255, 0.7)"
+                >
+                  Never Miss an Update<br />Subscribe to our Newsletter
+                </p>
+                <button
+                  type="button"
+                  data-bs-toggle="modal"
+                  data-bs-target="#subscribeModal"
+                  class="btn-filled-icon-secondary md:tw-max-w-52 tw-flex tw-items-center tw-justify-center tw-whitespace-nowrap tw-px-14 tw-py-4 tw-text-xl/6 lg:tw-mb-1"
+                >
+                  Subscribe
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-3">
+            <ul>
+              <li>
+                <p>Services</p>
+              </li>
+              <li>
+                <a href="/services">Big Data Consulting</a>
+              </li>
+              <li>
+                <a href="/elasticsearch-support">Elasticsearch Support</a>
+              </li>
+                <li>
+                    <a href="/services/opensearch-consulting">Enterprise OpenSearch Support</a>
+                </li>
+              <li>
+                <a href="/services/elasticsearch-consulting"
+                  >Elasticsearch Consultants</a
+                >
+              </li>
+              <li>
+                <a href="/services/opensearch-consulting"
+                  >OpenSearch Support &amp; Consulting</a
+                >
+              </li>
+              <li>
+                <a href="/services/apache-kafka-consulting"
+                  >Apache Kafka Consulting</a
+                >
+              </li>
+              <li>
+                <a href="/services/apache-flink-consulting"
+                  >Apache Flink Consulting</a
+                >
+              </li>
+              <li>
+                <a href="/services/apache-spark-consulting"
+                  >Apache Spark Consulting</a
+                >
+              </li>
+              <li>
+                <a href="/services/databricks-consulting">Databricks Consulting</a>
+              </li>
+              <li>
+                <a href="/services/clickhouse-consulting">ClickHouse Consulting</a>
+              </li>
+            <li>
+                <a href="/amazon-bedrock-genai-consulting">Amazon Bedrock Consulting</a>
+            </li>
+            <li>
+                <a href="/services/elasticsearch-to-opensearch-migration">ES to OpenSearch Migration</a>
+            </li>
+            <li>
+                <a href="/services/apache-kafka-performance-tuning">Kafka Performance Tuning</a>
+            </li>
+            <li>
+                <a href="/services/apache-iceberg-consulting">Apache Iceberg Consulting</a>
+            </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <ul>
+              <li>
+                <p>Solutions</p>
+              </li>
+              <li><a href="/solutions/ecommerce-search">eCommerce Search</a></li>
+              <li><a href="/solutions/real-time-analytics">Real-Time Analytics</a></li>
+              <li><a href="/solutions/migrate-from-splunk">Migrate from Splunk</a></li>
+              <li><a href="/solutions/migrate-to-clickhouse">Migrate to ClickHouse</a></li>
+              <li><a href="/solutions/migrate-from-hadoop">Migrate from Hadoop</a></li>
+              <li><a href="/solutions/pulse">Pulse: Elasticsearch Operations Done Right</a></li>
+              <li>
+                <a href="/solutions/elasticsearch-query-analytics"
+                  >Elasticsearch Query Analytics</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <ul>
+              <li>
+                <a href="/training">Training</a>
+              </li>
+              <li>
+                <a href="/ask-me-anything">Ask Me Anything</a>
+              </li>
+              <li>
+                <a href="/customers">Customers</a>
+              </li>
+              <li>
+                <a href="/partners">Partners</a>
+              </li>
+              <li>
+                &nbsp;
+              </li>
+              <li>
+                <a href="/glossary">Glossary</a>
+              </li>
+              <li>
+                <a href="/what-is-elasticsearch">Elasticsearch</a>
+              </li>
+              <li>
+                <a href="/what-is-opensearch">OpenSearch</a>
+              </li>
+              <li>
+                <a href="/what-is-aws-elasticsearch">AWS Elasticsearch</a>
+              </li>
+              <li>
+                <a href="/what-is-apache-flink">Apache Flink</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-lg-3">
+            <ul>
+              <li>
+                <a href="/blog">Blog</a>
+              </li>
+              <li>
+                <a href="/about-us">About Us</a>
+              </li>
+              <li>
+                <a href="/careers">Careers</a>
+              </li>
+              <li>
+                <a href="/contact">Contact</a>
+              </li>
+              <li>
+                <a href="/privacy">Privacy Policy</a>
+              </li>
+            </ul>
+          </div>
+        </nav>
+        <div class="trademarks">
+          <p>
+            Elasticsearch, Kibana, Logstash, and Beats are trademarks of
+            Elasticsearch BV, registered in the U.S. and in other countries.<br />
+            BigData Boutique, Inc. is not affiliated with Elasticsearch BV.
+          </p>
+        </div>
+        <div class="socials">
+          <div class="copyright">
+            <p>© 2026 BigData Boutique <br /></p>
+          </div>
+          <div class="icons">
+            <a
+              href="https://github.com/BigDataBoutique/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit our GitHub"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>        </a>
+            <a
+              href="https://www.facebook.com/bigdataboutique/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit our Facebook"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg>        </a>
+            <a
+              href="https://twitter.com/bigdataboutique"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit our Twitter"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"/></svg>        </a>
+            <a
+              href="https://www.linkedin.com/company/bigdata-boutique"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit our LinkedIn"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>        </a>
+            <a
+              href="https://www.youtube.com/c/bigdataboutique"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Visit our YouTube"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></svg>        </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    
+    <dialog class="modal" id="subscribeModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="content">
+              <button
+                type="button"
+                class="close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              >
+                <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 352 512" fill="currentColor" aria-hidden="true" style="width: 1em; height: 1em; vertical-align: -0.125em;"><path d="M242.72 256l100.07-100.07c12.28-12.28 12.28-32.19 0-44.48l-22.24-22.24c-12.28-12.28-32.19-12.28-44.48 0L176 189.28 75.93 89.21c-12.28-12.28-32.19-12.28-44.48 0L9.21 111.45c-12.28 12.28-12.28 32.19 0 44.48L109.28 256 9.21 356.07c-12.28 12.28-12.28 32.19 0 44.48l22.24 22.24c12.28 12.28 32.2 12.28 44.48 0L176 322.72l100.07 100.07c12.28 12.28 32.2 12.28 44.48 0l22.24-22.24c12.28-12.28 12.28-32.19 0-44.48L242.72 256z"/></svg></span>
+              </button>
+              <div class="loader-container">
+                <span class="loader"></span>
+              </div>
+              <div
+                class="subscribe-form"
+                style="min-width: 320px; min-height: 630px"
+              >
+                <h4 class="tw-mb-2 tw-text-2xl tw-font-semibold">
+                  Subscribe to Monthly Newsletter
+                </h4>
+                <p class="tw-mb-5" style="color: #33475b">
+                  Keep up-to-date with important changes in big data technologies;
+                  discover new features and tools for your business.
+                </p>
+                <div id="hubspot-subscribe-form"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  
+    <div id="cookiesPolicy">
+        <div class="container">
+            <span>We use cookies to provide an optimized user experience and understand our traffic. To learn more, read our <a href='/privacy' target='_blank' rel='noopener noreferrer'>use of cookies</a>; otherwise, please choose 'Accept Cookies' to continue using our website.</span>
+            <button type="button" id="acceptCookiesPolicy" data-timestamp="1614080717293">Accept Cookies</button>
+        </div>
+    </div>
+  
+    <script defer nonce="10d7e9a8b6394f17c14a77c92f4b653b" src="https://static.claydar.com/init.v1.js?id=cpqIa7oYNh"></script>
+    <script defer nonce="10d7e9a8b6394f17c14a77c92f4b653b" src="https://analytics.ahrefs.com/analytics.js" data-key="CfQ3HcAl7WJFdlsrAcjpTw"></script>
+    <script defer src="/common.cc9abe3b1dad956248d5.js"></script>
+    <script defer src="/blog.8ef3c06855a93a813fe6.js"></script>
+</body>
+</html>

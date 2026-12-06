@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "name": "india_itr_verify_rates",
+  "version": "0.2.0",
+  "description": "Pre-season verification. Checks the rate config for completeness and the verified flag, diffs it against the pinned engine's own constants to catch drift, and validates the compliance-obligations config: every metric against the registry in code, every deadline key against statutory_dates, every option label against a question that actually offers it.",
+  "command": [
+    "python3",
+    "scripts/verify_rates.py"
+  ],
+  "invocation": "argv in, JSON on stdout - runs standalone with no agent",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "ay": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "ay"
+    ],
+    "additionalProperties": false
+  },
+  "output_schema": {
+    "type": "object",
+    "properties": {
+      "status": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "error",
+          "missing",
+          "clarification_needed"
+        ]
+      },
+      "verified": {
+        "type": "boolean"
+      },
+      "verified_on": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "problems": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "warnings": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "engine_diffs": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        }
+      },
+      "checklist": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "status"
+    ]
+  },
+  "exit_codes": {
+    "0": "ok",
+    "1": "error",
+    "2": "missing data (explicit, never a guessed value)",
+    "3": "clarification_needed - a pause point must be put to the user"
+  },
+  "notes": "All monetary values are objects carrying provenance (source or derived_from), not bare numbers. See schema/taxpack.schema.json."
+}

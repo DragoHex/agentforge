@@ -1,0 +1,7 @@
+scripts/.cache/
+*.pyc
+__pycache__/
+pack.json
+*.taxpack.json
+itr2.json
+schema/itr2/*.json

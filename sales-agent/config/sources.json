@@ -1,0 +1,172 @@
+{
+  "registries": [
+    {
+      "id": "sec_edgar_global",
+      "regulator": "SEC / FINRA",
+      "name": "US & Global Public Enterprise Filings (EDGAR)",
+      "url": "https://www.sec.gov/edgar/searchedgar/companysearch",
+      "industry": "Commercial Banking, Tech, Healthcare, Retail",
+      "geography": "United States & Global",
+      "tier": 1
+    },
+    {
+      "id": "fca_uk_register",
+      "regulator": "FCA / PRA",
+      "name": "UK Financial Conduct Authority Financial Services Register",
+      "url": "https://register.fca.org.uk",
+      "industry": "BFSI - Banking & FinTech",
+      "geography": "United Kingdom",
+      "tier": 1
+    },
+    {
+      "id": "bafin_eu_register",
+      "regulator": "BaFin / ECB",
+      "name": "European Financial Regulators & Supervised Credit Institutions",
+      "url": "https://www.bafin.de",
+      "industry": "BFSI - Banking & Insurance",
+      "geography": "European Union",
+      "tier": 1
+    },
+    {
+      "id": "mas_sg_directory",
+      "regulator": "MAS",
+      "name": "Monetary Authority of Singapore Financial Institutions Directory",
+      "url": "https://eservices.mas.gov.sg/fid",
+      "industry": "BFSI - Banking & Payments",
+      "geography": "Singapore / ASEAN",
+      "tier": 1
+    },
+    {
+      "id": "apra_au_register",
+      "regulator": "APRA / ASIC",
+      "name": "Australian Prudential Regulation Authority Register",
+      "url": "https://www.apra.gov.au/register-of-general-insurance",
+      "industry": "BFSI - Banking & Insurance",
+      "geography": "Australia",
+      "tier": 1
+    },
+    {
+      "id": "rbi_banks",
+      "regulator": "RBI",
+      "name": "Scheduled Commercial Banks and Small Finance Banks",
+      "url": "https://www.rbi.org.in/scripts/bankinfo_display.aspx",
+      "industry": "BFSI - Banking",
+      "geography": "India",
+      "tier": 1
+    },
+    {
+      "id": "rbi_nbfcs",
+      "regulator": "RBI",
+      "name": "List of Non-Banking Financial Companies (NBFCs)",
+      "url": "https://www.rbi.org.in/scripts/BS_NBFCList.aspx",
+      "industry": "BFSI - NBFC",
+      "geography": "India",
+      "tier": 1
+    },
+    {
+      "id": "irdai_insurers",
+      "regulator": "IRDAI",
+      "name": "Registered Life and General Insurance Companies",
+      "url": "https://irdai.gov.in/list-of-insurers",
+      "industry": "BFSI - Insurance",
+      "geography": "India",
+      "tier": 1
+    },
+    {
+      "id": "npci_members",
+      "regulator": "NPCI",
+      "name": "NPCI Live Member Banks and UPI TPAPs",
+      "url": "https://www.npci.org.in/what-we-do/upi/live-members",
+      "industry": "BFSI - Payments",
+      "geography": "India",
+      "tier": 1
+    },
+    {
+      "id": "gem_psus",
+      "regulator": "GeM",
+      "name": "Central and State Public Sector Undertakings",
+      "url": "https://gem.gov.in",
+      "industry": "Government / PSU",
+      "geography": "India",
+      "tier": 1
+    }
+  ],
+  "tenders": {
+    "portal_search_urls": [
+      "https://sam.gov/content/opportunities",
+      "https://www.find-tender.service.gov.uk",
+      "https://ted.europa.eu",
+      "https://gem.gov.in/search_tenders",
+      "https://eprocure.gov.in/cppp/tendersearch"
+    ],
+    "keywords": [
+      "API management",
+      "API gateway",
+      "API security",
+      "open API platform",
+      "developer portal",
+      "enterprise service bus API",
+      "Zero Trust API",
+      "data sovereignty API",
+      "on-premise API gateway"
+    ]
+  },
+  "job_boards": {
+    "portals": [
+      "Indeed US / UK / Global",
+      "LinkedIn Jobs (Public Index)",
+      "Naukri",
+      "Totaljobs UK",
+      "StepStone Europe",
+      "eFinancialCareers"
+    ],
+    "keywords": [
+      "API gateway",
+      "API platform",
+      "API architect",
+      "DevSecOps API",
+      "Kong Gateway",
+      "Apigee",
+      "WSO2 API Manager",
+      "MuleSoft integration",
+      "Zero Trust API",
+      "Developer Portal lead"
+    ]
+  },
+  "filter_rules": {
+    "recruiter_exclusion_keywords": [
+      "recruitment",
+      "staffing",
+      "consulting services",
+      "placement",
+      "hr solutions",
+      "client of",
+      "leading bank (confidential)",
+      "undisclosed client",
+      "talent hunt",
+      "manpower"
+    ],
+    "competitor_exclusion_names": [
+      "google apigee",
+      "kong inc",
+      "wso2",
+      "salesforce",
+      "mulesoft",
+      "axway",
+      "tyk technologies",
+      "software ag",
+      "ibm",
+      "gravitee.io"
+    ]
+  },
+  "xray_query_templates": {
+    "executives": [
+      "site:linkedin.com/in \"{company}\" (\"{persona_ciso}\" OR \"{persona_cto}\" OR \"{persona_cio}\") \"{geography}\"",
+      "site:linkedin.com/in \"{company}\" (\"{persona_digital}\" OR \"{persona_arch}\") \"API\" \"{geography}\""
+    ],
+    "tenders_and_incumbents": [
+      "\"{company}\" \"API gateway\" (\"Apigee\" OR \"WSO2\" OR \"Kong\" OR \"MuleSoft\") filetype:pdf",
+      "(\"{company}\") (\"RFP\" OR \"tender\") (\"API management\" OR \"API gateway\")"
+    ]
+  }
+}

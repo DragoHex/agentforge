@@ -1,0 +1,96 @@
+{
+ "_README": "Maps TaxPack paths to ITR-2 JSON paths for AY 2026-27. The official schema is version-locked per AY and changes mid-season (v1.0 released 26-May-2026, v1.1 on 30-Jun-2026), so this file is data rather than code and must be re-checked against each schema release. emit_itr_json.py validates its output against the cached official schema and refuses to claim filing-readiness without it.",
+ "schema_version": "1.1",
+ "assessment_year": "2026-27",
+ "form": "ITR-2",
+ "official_schema_source": "https://www.incometax.gov.in/iec/foportal/downloads/income-tax-returns",
+ "verified_against_official_schema": false,
+ "_verified_note": "Set true only after emit_itr_json.py has validated a real output against the downloaded schema AND the file has imported cleanly into the official offline utility.",
+ "root": "ITR.ITR2",
+ "mappings": {
+  "PersonalInfo.PAN": "taxpayer.pan",
+  "PersonalInfo.AssesseeName.SurNameOrOrgName": "taxpayer.name",
+  "PersonalInfo.DOB": "taxpayer.date_of_birth",
+  "FilingStatus.OptOutNewTaxRegime": {
+   "from": "taxpayer.regime_elected",
+   "transform": "regime_to_optout",
+   "_note": "'Y' means opting OUT of the new regime, i.e. electing the old one. Inverted relative to the field name, and a frequent source of mis-filing."
+  },
+  "PartB-TI.Salaries": "salary.income_from_salaries",
+  "PartB-TI.IncomeFromOS.TotIncFromOS": "schedules.OS.total",
+  "PartB-TI.CapGain.ShortTerm.ShortTermAtRate": "schedules.CG.stcg_slab_rate",
+  "PartB-TI.CapGain.ShortTerm.ShortTerm15Per": "schedules.CG.stcg_111a",
+  "PartB-TI.CapGain.LongTerm.LongTerm10Per": "schedules.CG.ltcg_112a",
+  "PartB-TI.CapGain.LongTerm.LongTerm20Per": "schedules.CG.ltcg_112",
+  "PartB-TI.GrossTotalIncome": "computation.by_regime.$regime.total_income",
+  "PartB-TI.TotalIncome": "computation.by_regime.$regime.total_income",
+  "PartB-TTI.ComputationOfTaxLiability.TaxPayableOnTI.TaxAtNormalRatesOnAggrInc": "computation.by_regime.$regime.slab_tax",
+  "PartB-TTI.ComputationOfTaxLiability.Surcharge": "computation.by_regime.$regime.surcharge",
+  "PartB-TTI.ComputationOfTaxLiability.EducationCess": "computation.by_regime.$regime.cess",
+  "PartB-TTI.ComputationOfTaxLiability.GrossTaxLiability": "computation.by_regime.$regime.gross_liability",
+  "PartB-TTI.ComputationOfTaxLiability.TaxRelief.Section90": "ftc.total_credit",
+  "PartB-TTI.ComputationOfTaxLiability.NetTaxLiability": "computation.by_regime.$regime.net_liability",
+  "PartB-TTI.ComputationOfTaxLiability.IntrstPay.IntrstPayUs234A": "computation.by_regime.$regime.interest_234a",
+  "PartB-TTI.ComputationOfTaxLiability.IntrstPay.IntrstPayUs234B": "computation.by_regime.$regime.interest_234b",
+  "PartB-TTI.ComputationOfTaxLiability.IntrstPay.IntrstPayUs234C": "computation.by_regime.$regime.interest_234c",
+  "PartB-TTI.TaxPaid.TaxesPaid.TDS": "taxes_paid.tds_salary",
+  "PartB-TTI.TaxPaid.TaxesPaid.SelfAssessmentTax": "computation.by_regime.$regime.taxes_paid"
+ },
+ "repeating": {
+  "ScheduleFSI": {
+   "from": "schedules.FSI",
+   "fields": {
+    "CountryCodeExcludingIndia": {
+     "from": "country",
+     "transform": "country_name_only"
+    },
+    "TaxpayerIdentificationNo": "taxpayer_identification_number",
+    "IncOtherSources.IncFrmOutsideInd": "income_from_outside_india",
+    "IncOtherSources.TaxPaidOutsideInd": "tax_paid_outside_india",
+    "IncOtherSources.TaxPayableinInd": "tax_payable_under_normal_provisions",
+    "IncOtherSources.TaxReliefinInd": "tax_relief_available",
+    "IncOtherSources.ReliefClaimedUsSection": "relevant_article_of_dtaa"
+   }
+  },
+  "ScheduleTR1": {
+   "from": "schedules.TR",
+   "fields": {
+    "CountryCodeExcludingIndia": {
+     "from": "country",
+     "transform": "country_name_only"
+    },
+    "TaxpayerIdentificationNo": "taxpayer_identification_number",
+    "TaxPaidOutsideIndia": "total_taxes_paid_outside_india",
+    "TaxReliefOutsideIndia": "total_tax_relief_available",
+    "ReliefClaimedUsSection": "section_under_which_relief_claimed"
+   }
+  },
+  "ScheduleCFL": {
+   "from": "schedules.CFL",
+   "single": true,
+   "fields": {
+    "CurrentAYloss.CapitalLoss.LossFromShortTermCapitalGain": "stcl_carried_forward",
+    "CurrentAYloss.CapitalLoss.LossFromLongTermCapitalGain": "ltcl_carried_forward"
+   }
+  }
+ },
+ "requires_manual_entry": {
+  "ScheduleFA": "Schedule FA needs 31-December closing and PEAK values that the toolkit cannot derive from FY documents. Enter it directly in the utility.",
+  "ScheduleAL": "Assets and liabilities, mandatory above Rs 1 crore total income for AY 2026-27 (raised from Rs 50 lakh). check_obligations.py detects the trigger and build_schedules.py emits the row list and the valuation rules, but the amounts are costs known only to the taxpayer - enter them in the utility. Reported at COST as on 31-Mar-2026, not market value.",
+  "ScheduleCG_lotwise": "Lot-level capital-gains rows require the utility's own sub-schedule layout; the toolkit supplies the aggregates and the working.",
+  "UnlistedEquityShares": "Reported when pause point A13 declares unlisted shares. Needs opening/acquired/transferred/closing counts with cost, face value and issue price per company - none of it derivable from the documents this toolkit reads.",
+  "DirectorshipDetails": "Reported when pause point A13 declares a directorship. Needs company name, PAN, listed/unlisted status and your DIN.",
+  "ScheduleVDA": "Reported when pause point A15 declares a VDA transfer. The toolkit does not compute s.115BBH gains.",
+  "ScheduleSPI": "Reported when pause point A15 declares income to be clubbed."
+ },
+ "transforms": {
+  "regime_to_optout": {
+   "old": "Y",
+   "new": "N",
+   "_null": "N"
+  },
+  "country_name_only": {
+   "_note": "Emits the country NAME. The numeric code list is not stable across assessment years and the utility fills it from its dropdown - emitting a guessed code would look authoritative and be wrong."
+  }
+ }
+}

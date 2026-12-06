@@ -102,10 +102,12 @@ Examples:
 ### Environment overrides
 
 ```bash
-PI_MODEL=qwen3.6:27b-mlx ./run.sh all     # use heavier model
-PI_THINKING=medium ./run.sh teaching      # more deliberate reasoning
-  PI_THINKING=off ./run.sh linkedin         # fastest, prose only
-PI_TIMEOUT=1200 ./run.sh teaching         # extend timeout (default: 900s)
+PI_MODEL=qwen3.6:27b-mlx ./run.sh all              # use heavier model
+PI_THINKING=medium ./run.sh teaching               # more deliberate reasoning
+PI_THINKING=off ./run.sh linkedin                  # fastest, prose only (default for linkedin)
+PI_TIMEOUT=1200 ./run.sh teaching                  # extend timeout (default: 900s)
+BLOG_OUT=blogs/21_06_2026_MyTopic ./run.sh all paper.pdf  # per-blog output directory
+FORCE=1 ./run.sh all paper.pdf                     # regenerate even if outputs already exist
 ```
 
 ---
@@ -245,10 +247,10 @@ Extracts text from PDFs, webpages, and text documents. Saves to `output/extracte
 **CRITICAL: Never use the `read` tool on a `.pdf` file. PDFs are binary. Always run the extraction script first.**
 
 ### generate-teaching-article
-Creates educational deep-dives: learning objectives, prerequisites, algorithm walkthrough, benchmark tables, glossary, exercises. Writes `output/teaching-article.md` and `output/compact-for-substack.md`.
+Creates educational deep-dives: learning objectives, prerequisites, algorithm walkthrough, benchmark tables, glossary, exercises. Writes `output/teaching-article.md`.
 
 ### generate-substack-article
-Creates narrative long-form content with a scene-setting opener, mechanism explanation, evidence section, and counter-argument. Writes `output/substack-article.md` and `output/compact-for-linkedin.md`.
+Creates narrative long-form content with a scene-setting opener, mechanism explanation, evidence section, and counter-argument. Writes `output/substack-article.md`.
 
 ### generate-linkedin-post
 Creates a plain-text LinkedIn post (180-250 words). No markdown headers or bold. Writes `output/linkedin-post.md`.

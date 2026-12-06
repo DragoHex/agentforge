@@ -3,6 +3,13 @@
 Create a DRAFT post on Substack from a local markdown article.
 **Never publish.** The word "publish" must not appear in any API call body.
 
+## Preferred Approach
+
+For scripted use, run `./run.sh draft [file]` instead of the steps below. It handles
+preprocessing and publishing through tested Python scripts and is the canonical
+implementation. The steps below are a fallback for interactive Pi sessions where
+`run.sh` is not available.
+
 ## When to Use
 When the user asks to draft a Substack post, create a draft, or publish-as-draft
 from an article file.
